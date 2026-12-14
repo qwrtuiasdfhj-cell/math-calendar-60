@@ -122,7 +122,7 @@
         background: #ffffff !important;
         color: #0f172a !important;
       }
-      .screen-view, #modal-day, #modal-logout-confirm, #modal-sheets-setup, #toast, header, button, .no-print {
+      .screen-view, #modal-day, #modal-logout-confirm, #toast, header, button, .no-print {
         display: none !important;
       }
       #modal-learning-report {
@@ -219,24 +219,14 @@
         </div>
         <h2 id="auth-main-title" class="text-2xl font-bold text-white mb-1.5">เข้าสู่ระบบการเรียน</h2>
         <p id="auth-sub-title" class="text-xs sm:text-sm text-slate-300">
-          บันทึกและซิงก์ความคืบหน้าการเรียนรู้ 60 วัน ผ่าน Google Sheets
+          ติดตามความคืบหน้าการเรียนคณิตศาสตร์ 60 วันของคุณ
         </p>
       </div>
 
-      <!-- Database Connection Status Badge -->
-      <div id="db-status-bar" class="mb-4 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/70 flex items-center justify-between text-xs backdrop-blur-sm">
-        <div class="flex items-center gap-2">
-          <span id="db-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-          <span id="db-status-text" class="text-slate-300">ฐานข้อมูล: <strong class="text-white">LocalStorage</strong> (ในเครื่อง)</span>
-        </div>
-        <button
-          type="button"
-          onclick="openGoogleSheetsSetupModal()"
-          class="text-indigo-400 hover:text-indigo-300 underline text-[11px] font-medium cursor-pointer inline-flex items-center gap-1 hover:text-white transition"
-        >
-          <i data-lucide="settings" class="w-3 h-3"></i>
-          <span>ตั้งค่า Sheets</span>
-        </button>
+      <!-- Local storage note -->
+      <div class="mb-4 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/70 flex items-center gap-2 text-[11px] text-slate-300 backdrop-blur-sm">
+        <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-indigo-400 shrink-0"></i>
+        <span>บัญชีและความคืบหน้าเก็บไว้ในเบราว์เซอร์นี้ ใช้เครื่องและเบราว์เซอร์เดิมเพื่อเรียนต่อ</span>
       </div>
 
       <!-- Auth Mode Switcher Tabs -->
@@ -306,7 +296,7 @@
           </div>
         </div>
 
-        <!-- Demo Mode (ไม่ใช้รหัสผ่าน และไม่ส่งข้อมูลเข้า Google Sheets) -->
+        <!-- Demo Mode (ไม่ใช้รหัสผ่าน) -->
         <div class="p-2.5 rounded-xl bg-slate-950/60 border border-indigo-500/20 text-[11px] text-slate-300 flex items-center justify-between">
           <div class="flex items-center gap-1.5 overflow-hidden">
             <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400 shrink-0"></i>
@@ -483,18 +473,9 @@
       </form>
 
       <!-- Footer Privacy note -->
-      <div class="mt-5 pt-4 border-t border-white/10 text-center flex items-center justify-between text-[11px] text-slate-400">
-        <span class="flex items-center gap-1 text-emerald-400">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-          <span>รหัสผ่านเก็บแบบ Salted Hash</span>
-        </span>
-        <button
-          type="button"
-          onclick="openGoogleSheetsSetupModal()"
-          class="text-indigo-400 hover:text-indigo-300 underline cursor-pointer"
-        >
-          ตั้งค่าเชื่อมต่อ
-        </button>
+      <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-center gap-1.5 text-[11px] text-emerald-400">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+        <span>รหัสผ่านเก็บแบบ Hash ไม่มีใครเห็นรหัสจริง</span>
       </div>
     </div>
   </section>
@@ -707,7 +688,7 @@
         <div class="mt-3 flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-white/5">
           <span class="flex items-center gap-1.5">
             <i data-lucide="award" class="w-3.5 h-3.5 text-amber-400"></i>
-            <span id="sync-hint-text">ความคืบหน้าบันทึกไว้ในเบราว์เซอร์นี้</span>
+            <span id="sync-hint-text">ความคืบหน้าบันทึกอัตโนมัติในเบราว์เซอร์นี้</span>
           </span>
           <button
             type="button"
@@ -938,7 +919,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase tracking-wider">
-                Official Math Progress Report
+                Math Progress Report
               </span>
               <span class="text-xs text-slate-400" id="report-date-text">วันที่: -</span>
             </div>
@@ -991,14 +972,14 @@
             <span id="report-stat-percent" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0%</span>
           </div>
           <div class="bg-slate-950/60 p-3.5 sm:p-4 rounded-2xl border border-slate-800 text-center">
-            <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider block mb-1">เวลาเรียนสะสม</span>
+            <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider block mb-1">เวลาเรียน (โดยประมาณ)</span>
             <span id="report-stat-hours" class="text-2xl sm:text-3xl font-extrabold text-purple-400">0</span>
             <span class="text-xs text-slate-400 font-light"> ชม.</span>
           </div>
           <div class="bg-slate-950/60 p-3.5 sm:p-4 rounded-2xl border border-slate-800 text-center">
-            <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider block mb-1">วันที่คงเหลือ</span>
+            <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider block mb-1">บทที่เหลือ</span>
             <span id="report-stat-remaining" class="text-2xl sm:text-3xl font-extrabold text-amber-400">60</span>
-            <span class="text-xs text-slate-400 font-light"> วัน</span>
+            <span class="text-xs text-slate-400 font-light"> บท</span>
           </div>
         </div>
 
@@ -1043,28 +1024,7 @@
       </div>
 
       <!-- Footer Buttons (no-print) -->
-      <div class="no-print pt-4 mt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            onclick="syncReportToGoogleSheetsNow()"
-            id="btn-sync-report-sheets"
-            class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 shadow-md shadow-emerald-900/30 cursor-pointer"
-          >
-            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
-            <span id="btn-sync-report-text">ซิงค์รายงานเข้า Google Sheets</span>
-          </button>
-          <button
-            type="button"
-            onclick="openGoogleSheetsSetupModal()"
-            class="px-3 py-2.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5 border border-slate-700 cursor-pointer"
-            title="ตั้งค่าและดูโค้ด Google Apps Script"
-          >
-            <i data-lucide="sheet" class="w-4 h-4 text-emerald-400"></i>
-            <span class="hidden sm:inline">ตั้งค่า Google Sheets</span>
-          </button>
-        </div>
-
+      <div class="no-print pt-4 mt-4 border-t border-white/10 flex flex-wrap items-center justify-end gap-3 shrink-0">
         <div class="flex items-center gap-2">
           <button
             type="button"
@@ -1088,775 +1048,6 @@
 
 
   <!-- ================================================================= -->
-  <!-- MODAL: การตั้งค่า GOOGLE SHEETS & โค้ด APPS SCRIPT                 -->
-  <!-- ================================================================= -->
-  <div
-    id="modal-sheets-setup"
-    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/85 backdrop-blur-md transition-all duration-300 is-hidden overflow-y-auto"
-  >
-    <div
-      class="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-2xl shadow-2xl p-5 sm:p-7 my-auto relative text-slate-100 max-h-[90vh] flex flex-col"
-    >
-      <div class="flex items-start justify-between border-b border-white/10 pb-4 mb-4 shrink-0">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-600/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
-            <i data-lucide="sheet" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="text-lg font-bold text-white">ตั้งค่าเชื่อมต่อ Google Sheets</h3>
-            <p class="text-xs text-slate-400">บันทึกข้อมูลสมาชิก และรายงานความคืบหน้ารวมในที่เดียว</p>
-          </div>
-        </div>
-        <button onclick="closeGoogleSheetsSetupModal()" class="p-1.5 text-slate-400 hover:text-white rounded-lg cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="overflow-y-auto flex-1 space-y-4 pr-1 text-xs text-slate-300">
-        <!-- URL Setting Box -->
-        <div class="bg-slate-950/60 p-4 rounded-2xl border border-slate-800 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <label class="block font-semibold text-slate-200 text-xs">
-              Google Apps Script Web App URL:
-            </label>
-            <span id="sheets-badge-modal" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
-              ยังไม่ได้เชื่อมต่อ
-            </span>
-          </div>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input
-              type="url"
-              id="input-webapp-url"
-              class="glass-input flex-1 px-3 py-2.5 rounded-xl text-white font-mono text-xs outline-none"
-              placeholder="https://script.google.com/macros/s/.../exec"
-            />
-            <div class="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                id="btn-save-webapp-url"
-                onclick="saveCustomWebAppUrl()"
-                class="px-3.5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-xl text-xs transition cursor-pointer flex items-center gap-1.5"
-              >
-                <i data-lucide="save" class="w-3.5 h-3.5"></i>
-                <span>บันทึก URL</span>
-              </button>
-              <button
-                type="button"
-                id="btn-test-connection"
-                onclick="testGoogleSheetsConnection()"
-                class="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-xl text-xs transition cursor-pointer flex items-center gap-1.5 shadow-sm"
-              >
-                <i data-lucide="activity" class="w-3.5 h-3.5"></i>
-                <span id="btn-test-connection-text">ทดสอบเชื่อมต่อ</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Live Test Connection Feedback Box -->
-          <div id="sheets-test-result" class="hidden"></div>
-
-          <p class="text-[11px] text-slate-400 leading-relaxed">
-            * หากยังไม่มี URL ให้ทำตามขั้นตอน 5 ข้อด้านล่างนี้เพื่อสร้างสเปรดชีตและรับ URL ฟรีทันที
-          </p>
-        </div>
-
-        <!-- 5 Simple Steps -->
-        <div class="space-y-2">
-          <h4 class="font-bold text-white text-sm">ขั้นตอนการติดตั้ง (ทำครั้งเดียว):</h4>
-          <ol class="list-decimal list-inside space-y-1.5 leading-relaxed text-slate-300">
-            <li>เปิด Google Sheets ใหม่ที่ <a href="https://sheets.new" target="_blank" class="text-indigo-400 underline font-medium">sheets.new</a></li>
-            <li>ไปที่เมนู <strong class="text-white">ส่วนขยาย (Extensions)</strong> &gt; <strong class="text-white">Apps Script</strong></li>
-            <li>ลบโค้ดเดิมทั้งหมดในไฟล์ แล้ววางโค้ดด้านล่างนี้ลงไป แล้วกด <strong class="text-white">บันทึก (Ctrl+S)</strong></li>
-            <li>กดปุ่ม <strong class="text-white">ทำให้ใช้งานได้ (Deploy)</strong> &gt; <strong class="text-white">การทำให้ใช้งานได้รายการใหม่ (New deployment)</strong> &gt; คลิกไอคอนฟันเฟืองเลือกประเภท <strong class="text-white">เว็บแอป (Web app)</strong></li>
-            <li>กำหนด <strong class="text-emerald-400">ผู้มีสิทธิ์เข้าถึง (Who has access): ทุกคน (Anyone)</strong> &lt;--- <span class="text-amber-300 font-semibold">ข้อนี้สำคัญมาก!</span> จากนั้นกด Deploy แล้วคัดลอก URL เว็บแอป มาวางในช่องด้านบนแล้วกด <em>"ทดสอบเชื่อมต่อ"</em></li>
-          </ol>
-          <p class="text-[11px] text-slate-400 leading-relaxed">
-            <strong class="text-slate-200">เคย Deploy ไว้แล้ว?</strong> วางโค้ดใหม่ทับแล้วกด <strong class="text-white">Deploy &gt; Manage deployments</strong> &gt; ไอคอนดินสอ &gt; Version: <strong class="text-white">New version</strong> &gt; Deploy จะใช้ URL เดิมต่อได้เลย
-          </p>
-        </div>
-
-        <!-- Security note -->
-        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-200 leading-relaxed flex items-start gap-2">
-          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-          <div>
-            <strong class="text-emerald-300">รหัสผ่านจะไม่ถูกเก็บเป็นข้อความธรรมดา</strong>
-            โค้ดด้านล่างเก็บเฉพาะ salted hash ตรวจรหัสผ่านที่ฝั่งเซิร์ฟเวอร์ จำกัดการลองรหัสผิด และใช้ token ยืนยันตัวตนตอนส่งรายงาน
-            หากชีตเดิมเคยเก็บรหัสผ่านแบบข้อความธรรมดา ให้ใช้เมนู <strong>ความปลอดภัย &gt; แปลงรหัสผ่านเดิมเป็น Hash</strong> ใน Google Sheets หนึ่งครั้ง
-          </div>
-        </div>
-
-        <!-- Apps Script Code block with Copy button -->
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="font-semibold text-slate-200">โค้ด Code.gs สำหรับ Google Apps Script (เวอร์ชัน 2.1: Salted Hash + token + จำกัดการลองผิด):</span>
-            <button
-              type="button"
-              onclick="copyAppsScriptCode()"
-              id="btn-copy-script"
-              class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-indigo-300 rounded-lg text-xs font-medium flex items-center gap-1 transition cursor-pointer"
-            >
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span id="btn-copy-script-text">คัดลอกโค้ด</span>
-            </button>
-          </div>
-          <pre id="code-gs-block" class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-[11px] font-mono text-indigo-200/90 overflow-x-auto max-h-56 select-all">/**
- * ====================================================================
- * Math 60-Day — Google Apps Script Web App (เวอร์ชัน 2.1)
- * ====================================================================
- * จุดสำคัญด้านความปลอดภัย:
- *  - ไม่เก็บรหัสผ่านแบบข้อความธรรมดา (plaintext) ลง Google Sheets
- *  - เก็บเฉพาะ "salted hash" รูปแบบ sha256$รอบ$salt$hash (ถอดกลับไม่ได้)
- *  - ตรวจสอบรหัสผ่านที่ฝั่งเซิร์ฟเวอร์เท่านั้น ฝั่งเบราว์เซอร์ไม่เคยได้รับ hash
- *  - จำกัดจำนวนครั้งที่ล็อกอินผิด (กันการเดารหัสผ่าน)
- *  - รองรับการอัปเกรดบัญชีเก่าที่เป็น plaintext ให้เป็น hash อัตโนมัติเมื่อล็อกอิน
- *
- * สิ่งที่เพิ่มในเวอร์ชัน 2.1:
- *  - สมัคร/ล็อกอินสำเร็จจะได้ "token" กลับไป (อายุ 30 วัน เซ็นด้วย HMAC-SHA256)
- *  - คำสั่ง report_progress และ login ต้องแนบ token ทุกครั้ง และระบบจะใช้
- *    ชื่อ/อีเมลจาก token เท่านั้น จึงส่งรายงานแทนคนอื่นไม่ได้
- *  - กัน formula injection ในช่องอีเมลด้วย (เดิมกันไว้ทุกช่องยกเว้นอีเมล)
- *  - ไม่ส่ง action มา = error (เดิมจะบันทึกรายงานให้อัตโนมัติ)
- *  - จำกัดค่าตัวเลขในรายงาน (0–60 วัน, 0–100%)
- *  - กรณีไม่พบอีเมล ใช้เวลาตอบใกล้เคียงกับกรณีรหัสผิด (เดาอีเมลจากเวลาไม่ได้)
- *  - ฟังก์ชันที่เรียกจากหน้า editor ไม่ error ตอนแสดงข้อความแจ้งเตือนแล้ว
- *
- * วิธีติดตั้ง / อัปเดต:
- *  1) วางโค้ดนี้แทนของเดิมทั้งหมดในไฟล์ Code.gs แล้วกดบันทึก (Ctrl+S)
- *  2) ถ้าเคย Deploy แล้ว: Deploy &gt; Manage deployments &gt; ไอคอนดินสอ
- *       &gt; Version: New version &gt; Deploy   (ใช้ URL /exec เดิมต่อได้เลย)
- *     ถ้ายังไม่เคย: Deploy &gt; New deployment &gt; Web app
- *       - Execute as: Me
- *       - Who has access: Anyone
- *  3) ถ้าชีตเดิมเคยเก็บรหัสผ่านแบบ plaintext: เปิด Google Sheets
- *       &gt; เมนู "ความปลอดภัย" &gt; "แปลงรหัสผ่านเดิมเป็น Hash"
- *  4) หน้าเว็บต้องเก็บ token ที่ได้ตอนสมัคร/ล็อกอิน แล้วแนบไปกับ
- *     report_progress และ login ทุกครั้ง (ดูไฟล์ frontend-token-patch.js)
- * ====================================================================
- */
-
-var API_VERSION = '2.1.0';
-
-var USERS_SHEET = 'Users';
-var LOGINS_SHEET = 'Logins';
-var REPORTS_SHEET = 'Progress_Reports';
-var ATTEMPTS_SHEET = 'Auth_Attempts';
-
-var USERS_HEADERS = [
-  'Timestamp', 'Full Name', 'Email', 'Password Hash',
-  'Grade/School', 'Target Goal', 'Last Updated'
-];
-
-/** จำนวนรอบการ hash (ยิ่งมากยิ่งปลอดภัยแต่ยิ่งช้า) */
-var PASSWORD_ITERATIONS = 1000;
-var MIN_PASSWORD_LENGTH = 8;
-var MAX_PASSWORD_LENGTH = 128;
-
-var MAX_FAILED_ATTEMPTS = 5;
-var ATTEMPT_WINDOW_MINUTES = 15;
-
-/** อายุของ token หลังล็อกอิน (วัน) */
-var SESSION_DAYS = 30;
-/** ชื่อคีย์ใน Script Properties ที่เก็บกุญแจลับสำหรับเซ็น token (สร้างให้อัตโนมัติ) */
-var SESSION_SECRET_KEY = 'SESSION_SECRET';
-
-/** จำนวนวันทั้งหมดของแผน ใช้จำกัดค่าที่ส่งมาในรายงาน */
-var TOTAL_DAYS = 60;
-
-/* ------------------------------------------------------------------ *
- * Web app entry points
- * ------------------------------------------------------------------ */
-
-function doGet(e) {
-  try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var action = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action) ? String(e.parameter.action) : 'ping';
-
-    if (action !== 'ping') {
-      // ห้ามส่งรหัสผ่านมากับ URL (จะติดอยู่ใน log) — บังคับใช้ POST เท่านั้น
-      return json_({
-        status: 'error',
-        code: 'METHOD_NOT_ALLOWED',
-        message: 'กรุณาใช้ POST สำหรับการเข้าสู่ระบบ/สมัครสมาชิก'
-      });
-    }
-
-    return json_({
-      status: 'success',
-      action: 'ping',
-      apiVersion: API_VERSION,
-      message: 'เชื่อมต่อ Google Sheets สำเร็จเรียบร้อยแล้ว!',
-      spreadsheetName: ss.getName(),
-      passwordStorage: 'salted-hash',
-      timestamp: new Date()
-    });
-  } catch (error) {
-    return json_({ status: 'error', message: 'เกิดข้อผิดพลาดภายในระบบ' });
-  }
-}
-
-function doPost(e) {
-  try {
-    var data = parseBody_(e);
-    // ไม่มี action = ไม่รู้ว่าจะให้ทำอะไร → ตอบ error (ไม่เดาว่าเป็นการส่งรายงาน)
-    var action = String(data.action || '');
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-
-    switch (action) {
-      case 'register':
-        return json_(registerUser_(ss, data));
-
-      case 'login_auth':
-        return json_(authenticateUser_(ss, data));
-
-      case 'login':
-        // บันทึกการเข้าใช้งาน (เช่น ตอนเลือกแผน) — ต้องมี token ที่ถูกต้อง
-        return json_(withSession_(data, function (session) {
-          logLogin_(ss, {
-            name: session.name,
-            email: session.email,
-            plan: data.plan,
-            userAgent: data.userAgent
-          });
-          return { status: 'success' };
-        }));
-
-      case 'report_progress':
-        // ส่งรายงานความคืบหน้า — ต้องมี token และใช้ชื่อ/อีเมลจาก token เท่านั้น
-        return json_(withSession_(data, function (session) {
-          saveReport_(ss, session, data);
-          return { status: 'success' };
-        }));
-
-      case 'ping':
-        return doGet(e);
-
-      default:
-        return json_(error_('UNKNOWN_ACTION', 'ไม่รู้จักคำสั่งนี้'));
-    }
-  } catch (error) {
-    // ไม่ส่งรายละเอียดข้อผิดพลาดภายในออกไปยัง client
-    return json_({ status: 'error', message: 'เกิดข้อผิดพลาดภายในระบบ' });
-  }
-}
-
-/* ------------------------------------------------------------------ *
- * Authentication
- * ------------------------------------------------------------------ */
-
-function registerUser_(ss, data) {
-  var name = String(data.name || '').trim();
-  var email = normalizeEmail_(data.email);
-  var password = String(data.password || '');
-  var grade = String(data.grade || '').trim();
-  var target = String(data.target || '').trim();
-
-  if (!name) {
-    return error_('NAME_REQUIRED', 'กรุณากรอกชื่อ-นามสกุล');
-  }
-  if (!isValidEmail_(email)) {
-    return error_('INVALID_EMAIL', 'รูปแบบอีเมลไม่ถูกต้อง');
-  }
-  if (password.length &lt; MIN_PASSWORD_LENGTH) {
-    return error_('WEAK_PASSWORD', 'รหัสผ่านต้องมีความยาวอย่างน้อย ' + MIN_PASSWORD_LENGTH + ' ตัวอักษร');
-  }
-  if (password.length &gt; MAX_PASSWORD_LENGTH) {
-    return error_('WEAK_PASSWORD', 'รหัสผ่านยาวเกินกำหนด');
-  }
-
-  var sheet = getUsersSheet_(ss);
-  var lock = LockService.getScriptLock();
-  try {
-    lock.waitLock(30000);
-  } catch (lockError) {
-    return error_('BUSY', 'ระบบกำลังทำงาน กรุณาลองใหม่อีกครั้ง');
-  }
-
-  try {
-    var values = sheet.getLastRow() &gt; 1 ? sheet.getDataRange().getValues() : [];
-    for (var i = 1; i &lt; values.length; i++) {
-      if (normalizeEmail_(values[i][2]) === email) {
-        return error_('EMAIL_EXISTS', 'อีเมลนี้ถูกใช้งานแล้ว');
-      }
-    }
-
-    // เก็บเฉพาะ hash — ไม่มีรหัสผ่านจริงลงในชีต
-    sheet.appendRow([
-      new Date(),
-      sanitizeCell_(name, '-'),
-      sanitizeCell_(email, '-'),
-      createPasswordHash_(password),
-      sanitizeCell_(grade, '-'),
-      sanitizeCell_(target, '-'),
-      new Date()
-    ]);
-  } finally {
-    lock.releaseLock();
-  }
-
-  return {
-    status: 'success',
-    apiVersion: API_VERSION,
-    token: createSessionToken_(email, name),
-    user: {
-      name: name,
-      email: email,
-      grade: grade || 'ผู้เรียนทั่วไป',
-      target: target || 'เรียนครบ 60 วัน'
-    }
-  };
-}
-
-function authenticateUser_(ss, data) {
-  var email = normalizeEmail_(data.email);
-  var password = String(data.password || '');
-  var genericError = error_('INVALID_CREDENTIALS', 'อีเมลหรือรหัสผ่านไม่ถูกต้อง');
-
-  if (!isValidEmail_(email) || !password || password.length &gt; MAX_PASSWORD_LENGTH) {
-    return genericError;
-  }
-
-  if (isRateLimited_(ss, email)) {
-    return error_('TOO_MANY_ATTEMPTS', 'พยายามเข้าสู่ระบบหลายครั้งเกินไป กรุณารอ ' + ATTEMPT_WINDOW_MINUTES + ' นาที');
-  }
-
-  var sheet = getUsersSheet_(ss);
-  var values = sheet.getLastRow() &gt; 1 ? sheet.getDataRange().getValues() : [];
-  var rowNumber = -1;
-  var row = null;
-
-  for (var i = 1; i &lt; values.length; i++) {
-    if (normalizeEmail_(values[i][2]) === email) {
-      rowNumber = i + 1;
-      row = values[i];
-      break;
-    }
-  }
-
-  if (!row) {
-    // คำนวณ hash ทิ้งไว้ ให้เวลาตอบใกล้เคียงกับกรณีมีบัญชีแต่รหัสผิด
-    hashPassword_(password, Utilities.base64Encode('math60-dummy-salt'), PASSWORD_ITERATIONS);
-    recordAttempt_(ss, email, false);
-    return genericError;
-  }
-
-  var result = verifyPassword_(password, row[3]);
-  if (!result.ok) {
-    recordAttempt_(ss, email, false);
-    return genericError;
-  }
-
-  // บัญชีเก่าที่เคยเก็บ plaintext: อัปเกรดเป็น hash ทันทีหลังล็อกอินสำเร็จ
-  if (result.legacy) {
-    sheet.getRange(rowNumber, 4).setValue(createPasswordHash_(password));
-    sheet.getRange(rowNumber, 7).setValue(new Date());
-  }
-
-  recordAttempt_(ss, email, true);
-  logLogin_(ss, { name: row[1], email: email, plan: data.plan, userAgent: data.userAgent });
-
-  return {
-    status: 'success',
-    apiVersion: API_VERSION,
-    token: createSessionToken_(email, row[1]),
-    user: {
-      name: row[1],
-      email: row[2],
-      grade: row[4],
-      target: row[5]
-    }
-  };
-}
-
-/* ------------------------------------------------------------------ *
- * Session token (เซ็นด้วย HMAC ไม่ต้องเก็บลงชีต)
- * รูปแบบ: &lt;ข้อมูล base64&gt;.&lt;ลายเซ็น base64&gt;
- * ข้อมูลข้างในคือ { e: อีเมล, n: ชื่อ, x: เวลาหมดอายุ }
- * ใครแก้ข้อมูลใน token ลายเซ็นจะไม่ตรง ระบบจะปฏิเสธทันที
- * ------------------------------------------------------------------ */
-
-function withSession_(data, handler) {
-  var session = verifySessionToken_(data.token);
-  if (!session) {
-    return error_('UNAUTHORIZED', 'เซสชันหมดอายุหรือไม่ถูกต้อง กรุณาเข้าสู่ระบบใหม่');
-  }
-  return handler(session);
-}
-
-function createSessionToken_(email, name) {
-  var payload = JSON.stringify({
-    e: normalizeEmail_(email),
-    n: String(name || ''),
-    x: Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000
-  });
-  var body = Utilities.base64EncodeWebSafe(payload, Utilities.Charset.UTF_8);
-  return body + '.' + sign_(body);
-}
-
-function verifySessionToken_(token) {
-  token = String(token || '');
-  var dot = token.indexOf('.');
-  if (dot &lt;= 0 || dot === token.length - 1) return null;
-
-  var body = token.slice(0, dot);
-  var signature = token.slice(dot + 1);
-  if (!safeEquals_(sign_(body), signature)) return null;
-
-  try {
-    var json = Utilities.newBlob(Utilities.base64DecodeWebSafe(body)).getDataAsString('UTF-8');
-    var payload = JSON.parse(json);
-    if (!payload || !payload.e || !(Number(payload.x) &gt; Date.now())) return null;
-    return { email: normalizeEmail_(payload.e), name: String(payload.n || '') };
-  } catch (err) {
-    return null;
-  }
-}
-
-function sign_(text) {
-  return Utilities.base64EncodeWebSafe(
-    Utilities.computeHmacSha256Signature(text, getSessionSecret_())
-  );
-}
-
-function getSessionSecret_() {
-  var props = PropertiesService.getScriptProperties();
-  var secret = props.getProperty(SESSION_SECRET_KEY);
-  if (!secret) {
-    secret = Utilities.getUuid() + Utilities.getUuid() + Utilities.getUuid();
-    props.setProperty(SESSION_SECRET_KEY, secret);
-  }
-  return secret;
-}
-
-/**
- * บังคับให้ทุกคนออกจากระบบ (เช่น สงสัยว่า token หลุด)
- * เรียกจากเมนู "ความปลอดภัย" ใน Google Sheets หรือรันจาก editor ก็ได้
- */
-function resetAllSessions() {
-  PropertiesService.getScriptProperties().deleteProperty(SESSION_SECRET_KEY);
-  notify_('ล้างเซสชันทั้งหมดแล้ว ผู้ใช้ทุกคนต้องเข้าสู่ระบบใหม่');
-}
-
-/* ------------------------------------------------------------------ *
- * Password hashing helpers
- * ------------------------------------------------------------------ */
-
-function createPasswordHash_(password) {
-  var salt = Utilities.base64Encode(Utilities.getUuid() + Utilities.getUuid());
-  var hash = hashPassword_(password, salt, PASSWORD_ITERATIONS);
-  return 'sha256$' + PASSWORD_ITERATIONS + '$' + salt + '$' + hash;
-}
-
-function hashPassword_(password, saltBase64, iterations) {
-  var salt = Utilities.base64Decode(saltBase64);
-  var passwordBytes = Utilities.newBlob(String(password)).getBytes();
-  var digest = Utilities.computeDigest(
-    Utilities.DigestAlgorithm.SHA_256,
-    salt.concat(passwordBytes)
-  );
-  for (var i = 1; i &lt; iterations; i++) {
-    digest = Utilities.computeDigest(
-      Utilities.DigestAlgorithm.SHA_256,
-      digest.concat(salt)
-    );
-  }
-  return Utilities.base64Encode(digest);
-}
-
-function verifyPassword_(password, storedValue) {
-  var stored = String(storedValue || '');
-
-  if (stored.indexOf('sha256$') === 0) {
-    var parts = stored.split('$');
-    if (parts.length !== 4) {
-      return { ok: false, legacy: false };
-    }
-    var iterations = parseInt(parts[1], 10) || PASSWORD_ITERATIONS;
-    var actual = hashPassword_(password, parts[2], iterations);
-    return { ok: safeEquals_(actual, parts[3]), legacy: false };
-  }
-
-  // Legacy plaintext (เฉพาะบัญชีที่ยังไม่ได้ migrate)
-  if (!stored) {
-    return { ok: false, legacy: false };
-  }
-  return { ok: safeEquals_(String(password), stored), legacy: true };
-}
-
-function safeEquals_(a, b) {
-  a = String(a || '');
-  b = String(b || '');
-  if (a.length !== b.length) return false;
-  var diff = 0;
-  for (var i = 0; i &lt; a.length; i++) {
-    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  }
-  return diff === 0;
-}
-
-/* ------------------------------------------------------------------ *
- * Rate limiting
- * ------------------------------------------------------------------ */
-
-function isRateLimited_(ss, email) {
-  var sheet = getAttemptsSheet_(ss);
-  if (sheet.getLastRow() &lt;= 1) return false;
-
-  var values = sheet.getDataRange().getValues();
-  var cutoff = Date.now() - ATTEMPT_WINDOW_MINUTES * 60 * 1000;
-  var failures = 0;
-
-  for (var i = 1; i &lt; values.length; i++) {
-    if (normalizeEmail_(values[i][1]) !== email) continue;
-    var success = values[i][2] === true || String(values[i][2]).toUpperCase() === 'TRUE';
-    if (success) {
-      failures = 0;
-      continue;
-    }
-    var when = values[i][0] instanceof Date ? values[i][0].getTime() : new Date(values[i][0]).getTime();
-    if (when &gt;= cutoff) failures++;
-  }
-
-  return failures &gt;= MAX_FAILED_ATTEMPTS;
-}
-
-function recordAttempt_(ss, email, success) {
-  var sheet = getAttemptsSheet_(ss);
-  sheet.appendRow([new Date(), sanitizeCell_(email, '-'), !!success]);
-
-  // เก็บประวัติไม่ให้ชีตบวมเกินไป
-  var lastRow = sheet.getLastRow();
-  if (lastRow &gt; 2000) {
-    sheet.deleteRows(2, lastRow - 1500);
-  }
-}
-
-/* ------------------------------------------------------------------ *
- * Logging &amp; reports
- * ------------------------------------------------------------------ */
-
-function logLogin_(ss, data) {
-  var sheet = getSheetWithHeaders_(ss, LOGINS_SHEET, [
-    'Timestamp', 'Full Name', 'Email', 'Plan', 'User Agent'
-  ]);
-  sheet.appendRow([
-    new Date(),
-    sanitizeCell_(data.name, '-'),
-    sanitizeCell_(data.email, '-'),
-    sanitizeCell_(data.plan, '-'),
-    sanitizeCell_(data.userAgent, '-')
-  ]);
-}
-
-/**
- * session = ข้อมูลจาก token (ชื่อ/อีเมลที่ระบบยืนยันแล้ว)
- * data    = ข้อมูลรายงานที่หน้าเว็บส่งมา (ไม่ใช้ชื่อ/อีเมลจากส่วนนี้)
- */
-function saveReport_(ss, session, data) {
-  var sheet = getSheetWithHeaders_(ss, REPORTS_SHEET, [
-    'Timestamp', 'Full Name', 'Email', 'Plan', 'Completed (Days)',
-    'Percentage (%)', 'Completed Days List', 'Last Active'
-  ]);
-  sheet.appendRow([
-    new Date(),
-    sanitizeCell_(session.name, '-'),
-    sanitizeCell_(session.email, '-'),
-    sanitizeCell_(data.plan, '-'),
-    clampNumber_(data.completedCount, 0, TOTAL_DAYS),
-    clampNumber_(data.percentage, 0, 100),
-    sanitizeCell_(data.completedDaysList, '-'),
-    sanitizeCell_(data.lastActive || new Date().toISOString(), '-')
-  ]);
-}
-
-/* ------------------------------------------------------------------ *
- * Sheet helpers
- * ------------------------------------------------------------------ */
-
-function getUsersSheet_(ss) {
-  var sheet = ss.getSheetByName(USERS_SHEET);
-  if (!sheet) {
-    sheet = ss.insertSheet(USERS_SHEET);
-    sheet.appendRow(USERS_HEADERS);
-    return sheet;
-  }
-
-  if (sheet.getMaxColumns() &lt; USERS_HEADERS.length) {
-    sheet.insertColumnsAfter(
-      sheet.getMaxColumns(),
-      USERS_HEADERS.length - sheet.getMaxColumns()
-    );
-  }
-
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(USERS_HEADERS);
-  } else if (!String(sheet.getRange(1, 7).getDisplayValue()).trim()) {
-    sheet.getRange(1, 7).setValue('Last Updated');
-  }
-
-  return sheet;
-}
-
-function getAttemptsSheet_(ss) {
-  return getSheetWithHeaders_(ss, ATTEMPTS_SHEET, ['Timestamp', 'Email', 'Success']);
-}
-
-function getSheetWithHeaders_(ss, name, headers) {
-  var sheet = ss.getSheetByName(name) || ss.insertSheet(name);
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(headers);
-  }
-  return sheet;
-}
-
-/* ------------------------------------------------------------------ *
- * Migration: plaintext -&gt; hash
- * ------------------------------------------------------------------ */
-
-/**
- * รันครั้งเดียวหลังอัปเดตโค้ด (หรือใช้เมนู "ความปลอดภัย" ใน Google Sheets)
- * ฟังก์ชันนี้จะแปลงรหัสผ่านเดิมทุกแถวให้เป็น hash และเปลี่ยนหัวคอลัมน์ D
- */
-function migrateUserPasswordsToHashes() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = getUsersSheet_(ss);
-  var lastRow = sheet.getLastRow();
-  if (lastRow &lt;= 1) {
-    notify_('ยังไม่มีบัญชีผู้ใช้ในชีต');
-    return 0;
-  }
-
-  var values = sheet.getRange(2, 1, lastRow - 1, 7).getValues();
-  var changed = 0;
-
-  for (var i = 0; i &lt; values.length; i++) {
-    var stored = String(values[i][3] || '');
-    if (!stored || stored.indexOf('sha256$') === 0) continue;
-    sheet.getRange(i + 2, 4).setValue(createPasswordHash_(stored));
-    sheet.getRange(i + 2, 7).setValue(new Date());
-    changed++;
-  }
-
-  sheet.getRange(1, 4).setValue('Password Hash');
-  notify_(
-    'แปลงรหัสผ่านเป็น hash สำเร็จ ' + changed + ' บัญชี\n' +
-    'บัญชีที่เหลือเป็น hash อยู่แล้วจะไม่ถูกแก้ไข'
-  );
-  return changed;
-}
-
-function onOpen() {
-  SpreadsheetApp.getUi()
-    .createMenu('ความปลอดภัย')
-    .addItem('แปลงรหัสผ่านเดิมเป็น Hash', 'migrateUserPasswordsToHashes')
-    .addItem('ตรวจสอบสถานะการเข้ารหัส', 'auditPasswordStorage')
-    .addSeparator()
-    .addItem('บังคับทุกคนออกจากระบบ', 'resetAllSessions')
-    .addToUi();
-}
-
-function auditPasswordStorage() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = getUsersSheet_(ss);
-  var lastRow = sheet.getLastRow();
-  var plaintext = 0;
-
-  if (lastRow &gt; 1) {
-    var values = sheet.getRange(2, 4, lastRow - 1, 1).getValues();
-    for (var i = 0; i &lt; values.length; i++) {
-      var stored = String(values[i][0] || '');
-      if (stored &amp;&amp; stored.indexOf('sha256$') !== 0) plaintext++;
-    }
-  }
-
-  notify_(
-    plaintext === 0
-      ? 'ปลอดภัยดี: บัญชีทั้งหมดเก็บรหัสผ่านเป็น salted hash แล้ว'
-      : 'พบรหัสผ่านแบบข้อความธรรมดา ' + plaintext + ' บัญชี\nกรุณารัน "แปลงรหัสผ่านเดิมเป็น Hash"'
-  );
-}
-
-/* ------------------------------------------------------------------ *
- * Utilities
- * ------------------------------------------------------------------ */
-
-function parseBody_(e) {
-  if (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) {
-    try {
-      return JSON.parse(e.postData.contents);
-    } catch (err) {
-      return (e &amp;&amp; e.parameter) || {};
-    }
-  }
-  return (e &amp;&amp; e.parameter) || {};
-}
-
-function normalizeEmail_(value) {
-  return String(value || '').toLowerCase().trim();
-}
-
-/**
- * รับเฉพาะตัวอักษรที่อีเมลทั่วไปใช้ (a-z 0-9 . _ % + -)
- * ตัด = ( ) " และช่องว่างออก เพื่อไม่ให้กลายเป็นสูตรใน Google Sheets
- */
-function isValidEmail_(value) {
-  var text = String(value || '');
-  if (text.length &gt; 254) return false;
-  return /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(text);
-}
-
-/** กัน Formula Injection ใน Google Sheets */
-function sanitizeCell_(value, fallback) {
-  var text = (value === null || value === undefined) ? '' : String(value);
-  text = text.slice(0, 500);
-  if (!text) return fallback || '-';
-  if (/^[=+\-@]/.test(text)) {
-    text = "'" + text;
-  }
-  return text;
-}
-
-/** แปลงเป็นตัวเลขและบีบให้อยู่ในช่วง min–max (ค่าแปลก ๆ จะกลายเป็น min) */
-function clampNumber_(value, min, max) {
-  var n = Number(value);
-  if (!isFinite(n)) return min;
-  return Math.min(max, Math.max(min, n));
-}
-
-/** แสดงข้อความแจ้งเตือนใน Sheets ถ้าเปิดจากเมนู หรือเขียนลง log ถ้ารันจาก editor */
-function notify_(message) {
-  try {
-    SpreadsheetApp.getUi().alert(message);
-  } catch (err) {
-    Logger.log(message);
-  }
-}
-
-function error_(code, message) {
-  return { status: 'error', code: code, message: message };
-}
-
-function json_(payload) {
-  return ContentService
-    .createTextOutput(JSON.stringify(payload))
-    .setMimeType(ContentService.MimeType.JSON);
-}</pre>
-        </div>
-      </div>
-
-      <div class="pt-4 mt-3 border-t border-white/10 flex items-center justify-end shrink-0">
-        <button
-          type="button"
-          onclick="closeGoogleSheetsSetupModal()"
-          class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-medium cursor-pointer"
-        >
-          ปิดหน้าต่าง
-        </button>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ================================================================= -->
   <!-- TOAST NOTIFICATION CONTAINER                                      -->
   <!-- ================================================================= -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-12 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900/95 border border-slate-700 shadow-2xl text-xs text-slate-200">
@@ -1869,21 +1060,9 @@ function json_(payload) {
   <!-- JAVASCRIPT LOGIC                                                  -->
   <!-- ================================================================= -->
   <script>
-    /**
-     * ====================================================================
-     * การเชื่อมต่อ Google Sheets (หลังบ้าน)
-     * ====================================================================
-     * โค้ดหลังบ้าน (Code.gs เวอร์ชัน 2.1) อยู่ในไฟล์ apps-script/Code.gs
-     * และแสดงในหน้า "ตั้งค่า Google Sheets" ของเว็บนี้ให้กดคัดลอกได้
-     *
-     * ถ้าอยากให้ผู้ใช้ทุกคนบันทึกเข้าสเปรดชีตเดียวกันโดยไม่ต้องตั้งค่าเอง
-     * ให้ใส่ URL /exec ของตัวเองในตัวแปร DEFAULT_GOOGLE_WEB_APP_URL ด้านล่าง
-     * ====================================================================
-     */
-
-    // ตัวแปรสำหรับการเชื่อมต่อ Google Apps Script Web App URL
-    const DEFAULT_GOOGLE_WEB_APP_URL = "ใส่ลิงก์_Apps_Script_ที่นี่";
-    const STORAGE_KEY_CUSTOM_SHEETS_URL = "math_60day_custom_sheets_url";
+    // ====================================================================
+    // ข้อมูลทั้งหมดเก็บในเบราว์เซอร์ของผู้ใช้ (LocalStorage) ไม่มีหลังบ้าน
+    // ====================================================================
 
     // คีย์สำหรับบันทึกข้อมูลใน LocalStorage แยกแผนอย่างเด็ดขาด และระบบสมาชิก
     const STORAGE_KEY_FOUNDATION = "math_60day_progress_foundation";
@@ -1892,49 +1071,23 @@ function json_(payload) {
     const STORAGE_KEY_SELECTED_PLAN = "math_60day_selected_plan";
     const STORAGE_KEY_USER_PROFILE = "math_60day_user_profile";
     const STORAGE_KEY_USERS_DB = "math_60day_users_db";
-    const STORAGE_KEY_SESSION_TOKEN = "math_60day_session_token";
 
-    // บัญชีโหมดทดลอง (ไม่มีรหัสผ่าน และไม่ส่งข้อมูลเข้า Google Sheets)
+    // ค่าที่เหลือจากระบบ Google Sheets เดิม (ลบทิ้งตอนเปิดเว็บ)
+    const LEGACY_SHEETS_KEYS = ["math_60day_custom_sheets_url", "math_60day_sheets_status", "math_60day_session_token"];
+
+    // บัญชีโหมดทดลอง (ไม่มีรหัสผ่าน)
     const DEMO_EMAIL = "demo@math60.com";
 
-    // กติการหัสผ่าน (ให้ตรงกับ Code.gs ฝั่งเซิร์ฟเวอร์)
+    // กติการหัสผ่าน
     const MIN_PASSWORD_LENGTH = 8;
     const MAX_PASSWORD_LENGTH = 128;
 
-    // จำนวนรอบ PBKDF2 สำหรับรหัสผ่านที่เก็บในเครื่อง (โหมด LocalStorage)
+    // จำนวนรอบ PBKDF2 สำหรับ hash รหัสผ่าน
     const LOCAL_PBKDF2_ITERATIONS = 150000;
 
-    // ฟังก์ชันดึง Google Web App URL ปัจจุบัน
-    function getActiveWebAppUrl() {
-      const customUrl = localStorage.getItem(STORAGE_KEY_CUSTOM_SHEETS_URL);
-      if (customUrl && customUrl.trim().startsWith("http")) {
-        return customUrl.trim();
-      }
-      return DEFAULT_GOOGLE_WEB_APP_URL;
-    }
-
-    // ตั้งค่า URL ของ Google Apps Script ไว้ถูกต้องหรือยัง
-    function isSheetsConfigured() {
-      const url = getActiveWebAppUrl();
-      return !!url && !url.includes("ใส่ลิงก์_Apps_Script_ที่นี่") && url.startsWith("https://script.google.com/macros/s/");
-    }
-
-    // token ที่ได้จากเซิร์ฟเวอร์ตอนสมัคร/ล็อกอิน (ใช้ยืนยันตัวตนตอนส่งรายงาน)
-    function getSessionToken() {
+    function cleanupLegacySheetsData() {
       try {
-        return localStorage.getItem(STORAGE_KEY_SESSION_TOKEN) || "";
-      } catch (e) {
-        return "";
-      }
-    }
-
-    function setSessionToken(token) {
-      try {
-        if (token) {
-          localStorage.setItem(STORAGE_KEY_SESSION_TOKEN, token);
-        } else {
-          localStorage.removeItem(STORAGE_KEY_SESSION_TOKEN);
-        }
+        LEGACY_SHEETS_KEYS.forEach((key) => localStorage.removeItem(key));
       } catch (e) {}
     }
 
@@ -2745,8 +1898,7 @@ function json_(payload) {
      * บันทึกโปรไฟล์ผู้ใช้ลงเครื่อง (ไม่เก็บรหัสผ่านแบบข้อความธรรมดา)
      * credentials:
      *   - ไม่ส่งมา = เก็บข้อมูลรหัสผ่านเดิมไว้ตามเดิม
-     *   - {}       = ไม่เก็บรหัสผ่านในเครื่องเลย (บัญชีที่ตรวจรหัสผ่านผ่าน Google Sheets)
-     *   - { passwordHash, passwordSalt, passwordIterations } = รหัสผ่านแบบ hash (โหมดในเครื่อง)
+     *   - { passwordHash, passwordSalt, passwordIterations } = รหัสผ่านแบบ hash
      */
     function saveUserRecord(profile, credentials) {
       if (!profile || !profile.email) return;
@@ -2802,7 +1954,7 @@ function json_(payload) {
     }
 
     // ====================================================================
-    // รหัสผ่านโหมดในเครื่อง (LocalStorage): PBKDF2-SHA256 + salt สุ่มต่อบัญชี
+    // รหัสผ่าน: PBKDF2-SHA256 + salt สุ่มต่อบัญชี (ไม่เก็บรหัสจริง)
     // ====================================================================
     function bytesToBase64(bytes) {
       let binary = '';
@@ -2864,11 +2016,10 @@ function json_(payload) {
     }
 
     // ====================================================================
-    // โหมดทดลอง: เข้าใช้งานได้ทันทีโดยไม่ใช้รหัสผ่าน (ไม่ส่งข้อมูลเข้า Google Sheets)
+    // โหมดทดลอง: เข้าใช้งานได้ทันทีโดยไม่ใช้รหัสผ่าน
     // ====================================================================
     function enterDemoMode() {
       ensureDemoProfile();
-      setSessionToken('');
       const profile = getUserProfile(DEMO_EMAIL);
       currentUserEmail = DEMO_EMAIL;
       currentUserProfile = profile;
@@ -2881,60 +2032,6 @@ function json_(payload) {
       goToPlanSelectionScreen();
     }
     window.enterDemoMode = enterDemoMode;
-
-    // อัปเดตสถานะการเชื่อมต่อฐานข้อมูลบนหน้าจอ
-    function updateDbStatusBadge(isConnected) {
-      const webAppUrl = getActiveWebAppUrl();
-      const hasUrl = webAppUrl && !webAppUrl.includes("ใส่ลิงก์_Apps_Script_ที่นี่") && webAppUrl.startsWith("https://script.google.com/macros/s/");
-      const status = isConnected !== undefined ? isConnected : (hasUrl && localStorage.getItem('math_60day_sheets_status') === 'connected');
-
-      // บนหน้าจอเข้าสู่ระบบ
-      const dot = document.getElementById('db-status-dot');
-      const text = document.getElementById('db-status-text');
-      if (dot && text) {
-        if (status) {
-          dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]';
-          text.innerHTML = 'ฐานข้อมูล: <strong class="text-emerald-300">Google Sheets</strong> (เชื่อมต่อแล้ว 🟢)';
-        } else if (hasUrl) {
-          dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400';
-          text.innerHTML = 'ฐานข้อมูล: <strong class="text-sky-300">Google Sheets</strong> (บันทึก URL แล้ว)';
-        } else {
-          dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
-          text.innerHTML = 'ฐานข้อมูล: <strong class="text-slate-200">LocalStorage</strong> (ในเครื่อง)';
-        }
-      }
-
-      // ในกล่อง Modal
-      const modalBadge = document.getElementById('sheets-badge-modal');
-      if (modalBadge) {
-        if (status) {
-          modalBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-medium';
-          modalBadge.textContent = '🟢 เชื่อมต่อแล้ว';
-        } else if (hasUrl) {
-          modalBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 font-medium';
-          modalBadge.textContent = '🔵 ตั้งค่า URL แล้ว';
-        } else {
-          modalBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
-          modalBadge.textContent = 'ยังไม่ได้เชื่อมต่อ';
-        }
-      }
-
-      updateSyncHint();
-    }
-    window.updateDbStatusBadge = updateDbStatusBadge;
-
-    // ข้อความใต้หลอดความคืบหน้า บอกตามจริงว่าข้อมูลเก็บไว้ที่ไหน
-    function updateSyncHint() {
-      const hint = document.getElementById('sync-hint-text');
-      if (!hint) return;
-      if (isDemoUser()) {
-        hint.textContent = 'โหมดทดลอง: ความคืบหน้าเก็บไว้ในเบราว์เซอร์นี้เท่านั้น';
-      } else if (isSheetsConfigured()) {
-        hint.textContent = 'บันทึกในเครื่องแล้ว กด "ซิงค์รายงานเข้า Google Sheets" ในหน้ารายงานเพื่อส่งเข้าสเปรดชีต';
-      } else {
-        hint.textContent = 'ความคืบหน้าบันทึกไว้ในเบราว์เซอร์นี้';
-      }
-    }
 
     // ====================================================================
     // การสลับแท็บ Login / Register (Dual Auth Mode)
@@ -3004,186 +2101,10 @@ function json_(payload) {
     window.togglePasswordVisibility = togglePasswordVisibility;
 
     // ====================================================================
-    // การส่งข้อมูลไปยัง Google Sheets และการทดสอบเชื่อมต่อ
-    // ====================================================================
-    async function testGoogleSheetsConnection() {
-      const input = document.getElementById('input-webapp-url');
-      const resultBox = document.getElementById('sheets-test-result');
-      const testBtn = document.getElementById('btn-test-connection');
-      const testBtnText = document.getElementById('btn-test-connection-text');
-
-      const url = input ? input.value.trim() : (getActiveWebAppUrl() || '');
-      if (!url || url.includes('ใส่ลิงก์_Apps_Script_ที่นี่') || !url.startsWith('https://script.google.com/macros/s/')) {
-        if (resultBox) {
-          resultBox.className = 'mt-2 p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-2';
-          resultBox.innerHTML = '<i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5 text-amber-400"></i><div><strong>ยังไม่ได้ระบุ Web App URL:</strong> กรุณาวาง URL ที่ขึ้นต้นด้วย <code>https://script.google.com/macros/s/.../exec</code> ก่อนกดทดสอบ</div>';
-          resultBox.classList.remove('hidden');
-          if (window.lucide) lucide.createIcons();
-        }
-        return;
-      }
-
-      if (testBtn) testBtn.disabled = true;
-      if (testBtnText) testBtnText.textContent = 'กำลังทดสอบ...';
-      if (resultBox) {
-        resultBox.className = 'mt-2 p-3 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs flex items-center gap-2.5';
-        resultBox.innerHTML = '<div class="w-4 h-4 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin shrink-0"></div><span>กำลังส่งสัญญาณทดสอบไปยัง Google Sheets Web App...</span>';
-        resultBox.classList.remove('hidden');
-      }
-
-      const startTime = Date.now();
-      try {
-        const pingUrl = url + (url.includes('?') ? '&' : '?') + 'action=ping&_t=' + Date.now();
-        const response = await fetch(pingUrl, {
-          method: 'GET',
-          redirect: 'follow'
-        });
-        const elapsed = Date.now() - startTime;
-
-        if (response.ok) {
-          const data = await response.json().catch(() => null);
-          const sheetTitle = data && data.spreadsheetName ? ` "${data.spreadsheetName}"` : '';
-          secureBackendCheckedUrl = '';
-          if (!data || data.passwordStorage !== 'salted-hash') {
-            if (resultBox) {
-              resultBox.className = 'mt-2 p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs flex items-start gap-2.5';
-              resultBox.innerHTML = `<i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><div><strong class="text-white text-sm">⚠️ เชื่อมต่อได้ แต่ Code.gs เป็นเวอร์ชันเก่า</strong><br><span class="text-amber-200/90 mt-1 block leading-relaxed">เวอร์ชันนี้เก็บรหัสผ่านไม่ปลอดภัย กรุณาคัดลอกโค้ดด้านล่างไปวางแทนของเดิม แล้วกด Deploy &gt; Manage deployments &gt; New version ก่อนให้ผู้ใช้สมัครหรือล็อกอิน</span></div>`;
-              if (window.lucide) lucide.createIcons();
-            }
-            localStorage.setItem(STORAGE_KEY_CUSTOM_SHEETS_URL, url);
-            localStorage.removeItem('math_60day_sheets_status');
-            updateDbStatusBadge(false);
-            return;
-          }
-          if (resultBox) {
-            resultBox.className = 'mt-2 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs flex items-start gap-2.5';
-            resultBox.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><div><strong class="text-white text-sm">🟢 เชื่อมต่อสำเร็จสมบูรณ์!</strong><br>สเปรดชีต Google Sheets ตอบรับแล้ว${sheetTitle} (ความเร็ว: ${elapsed}ms)<br><span class="text-emerald-300/80 text-[11px] mt-1 block">ระบบพร้อมจัดเก็บข้อมูลสมาชิกและรายงานความคืบหน้าเข้าสเปรดชีตทันที</span></div>`;
-            if (window.lucide) lucide.createIcons();
-          }
-          localStorage.setItem(STORAGE_KEY_CUSTOM_SHEETS_URL, url);
-          localStorage.setItem('math_60day_sheets_status', 'connected');
-          updateDbStatusBadge(true);
-          showToast('เชื่อมต่อ Google Sheets สำเร็จเรียบร้อย! 📊', 'check-circle');
-        } else {
-          throw new Error(`HTTP ${response.status}`);
-        }
-      } catch (err) {
-        console.warn("Connection test error:", err);
-        if (resultBox) {
-          resultBox.className = 'mt-2 p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2.5';
-          resultBox.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i><div><strong class="text-white text-sm">⚠️ ยังไม่สามารถติดต่อ Google Sheets ได้</strong><br><span class="text-slate-300 mt-1 block leading-relaxed">คำแนะนำในการแก้ไข:<br>1. ตรวจสอบว่าได้คัดลอกโค้ด <code>Code.gs</code> ล่าสุด (ที่มีฟังก์ชัน <code>doGet</code> และ <code>doPost</code>) ไปวางใน Apps Script หรือยัง<br>2. ตอนกด Deploy เลือก <strong>"ผู้มีสิทธิ์เข้าถึง: ทุกคน (Anyone)"</strong> หรือยัง<br>3. หากเคย Deploy แล้ว ให้กด <strong>Deploy &gt; Manage deployments &gt; ดินสอ &gt; New version</strong> เพื่ออัปเดตเวอร์ชันใหม่</span></div>`;
-          if (window.lucide) lucide.createIcons();
-        }
-        localStorage.removeItem('math_60day_sheets_status');
-        updateDbStatusBadge(false);
-      } finally {
-        if (testBtn) testBtn.disabled = false;
-        if (testBtnText) testBtnText.textContent = 'ทดสอบเชื่อมต่อ';
-      }
-    }
-    window.testGoogleSheetsConnection = testGoogleSheetsConnection;
-
-    // ====================================================================
-    // คุยกับ Google Apps Script แบบอ่านคำตอบได้ (ไม่ส่งรหัสผ่านไปกับลิงก์)
-    // ====================================================================
-    async function callAppsScript(payload) {
-      if (!isSheetsConfigured()) {
-        return { status: 'skipped', code: 'NOT_CONFIGURED' };
-      }
-      try {
-        // ใช้ Content-Type text/plain เพื่อไม่ให้เบราว์เซอร์ส่ง CORS preflight (Apps Script ไม่รองรับ)
-        const response = await fetch(getActiveWebAppUrl(), {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload),
-          redirect: 'follow'
-        });
-        const text = await response.text();
-        try {
-          return JSON.parse(text);
-        } catch (parseError) {
-          return { status: 'error', code: 'BAD_RESPONSE', message: 'Google Sheets ตอบกลับผิดรูปแบบ กรุณาตรวจสอบ URL และการ Deploy ใน "ตั้งค่า Sheets"' };
-        }
-      } catch (error) {
-        console.warn("Apps Script request failed:", error);
-        return { status: 'error', code: 'NETWORK_ERROR', message: 'เชื่อมต่อ Google Sheets ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่' };
-      }
-    }
-
-    // ก่อนส่งรหัสผ่าน ตรวจว่า Code.gs เป็นเวอร์ชันที่เก็บรหัสผ่านแบบ hash แล้ว
-    let secureBackendCheckedUrl = '';
-    async function ensureSecureBackend() {
-      const url = getActiveWebAppUrl();
-      if (secureBackendCheckedUrl === url) return { ok: true };
-      try {
-        const pingUrl = url + (url.includes('?') ? '&' : '?') + 'action=ping&_t=' + Date.now();
-        const response = await fetch(pingUrl, { method: 'GET', redirect: 'follow' });
-        const data = await response.json().catch(() => null);
-        if (data && data.status === 'success' && data.passwordStorage === 'salted-hash') {
-          secureBackendCheckedUrl = url;
-          return { ok: true, apiVersion: data.apiVersion };
-        }
-        return {
-          ok: false,
-          message: 'Code.gs ใน Google Sheets ยังเป็นเวอร์ชันเก่าที่เก็บรหัสผ่านไม่ปลอดภัย กรุณาคัดลอกโค้ดใหม่จาก "ตั้งค่า Sheets" ไปวางแล้ว Deploy ใหม่ก่อน'
-        };
-      } catch (error) {
-        return { ok: false, message: 'เชื่อมต่อ Google Sheets ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตหรือ URL ใน "ตั้งค่า Sheets"' };
-      }
-    }
-
-    // แปลง error จากเซิร์ฟเวอร์เป็นข้อความที่ผู้ใช้อ่านเข้าใจ
-    function authErrorMessage(result) {
-      if (!result) return 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง';
-      switch (result.code) {
-        case 'INVALID_CREDENTIALS':
-          return '❌ อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบแล้วลองใหม่';
-        case 'EMAIL_EXISTS':
-          return '⚠️ อีเมลนี้ถูกลงทะเบียนไว้แล้ว กรุณาสลับไปที่แท็บ "เข้าสู่ระบบ"';
-        default:
-          return result.message || 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง';
-      }
-    }
-
-    // ส่งข้อมูลการใช้งาน/รายงานเข้า Google Sheets (แนบ token ยืนยันตัวตนทุกครั้ง)
-    async function sendDataToGoogleSheets(payload) {
-      if (!isSheetsConfigured()) {
-        console.info("ℹ️ ยังไม่ได้ตั้งค่า Google Apps Script Web App URL (บันทึกลง LocalStorage ในเครื่องเป็นหลัก)");
-        return { status: 'skipped', code: 'NOT_CONFIGURED' };
-      }
-      if (isDemoUser()) {
-        return { status: 'skipped', code: 'DEMO_MODE' };
-      }
-
-      const token = getSessionToken();
-      const fullPayload = {
-        ...payload,
-        timestamp: new Date().toISOString(),
-        userAgent: navigator.userAgent
-      };
-      if (token) fullPayload.token = token;
-
-      const result = await callAppsScript(fullPayload);
-      if (result && result.status === 'error' && result.code === 'UNAUTHORIZED') {
-        handleSessionExpired();
-      } else if (result && result.status === 'success') {
-        console.log("✅ ซิงก์ข้อมูลไปยัง Google Sheets เรียบร้อย:", payload.action || 'sync');
-      }
-      return result;
-    }
-
-    // token หมดอายุหรือไม่ถูกต้อง: ให้ออกจากระบบแล้วล็อกอินใหม่
-    function handleSessionExpired() {
-      setSessionToken('');
-      if (!currentUserEmail) return;
-      performLogout('เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่อีกครั้ง 🔒');
-    }
-
-    // ====================================================================
     // จัดการ Login & Authentication Verification (Strict Mode)
     // ====================================================================
     function isValidEmail(email) {
-      // ตรงกับกติกาฝั่งเซิร์ฟเวอร์ (กันการแอบใส่สูตรลง Google Sheets)
+      // รูปแบบอีเมลมาตรฐาน
       const value = String(email || '').toLowerCase().trim();
       if (value.length > 254) return false;
       return /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(value);
@@ -3254,74 +2175,37 @@ function json_(payload) {
       if (submitBtn) submitBtn.disabled = true;
       if (submitText) submitText.textContent = 'กำลังตรวจสอบสิทธิ์...';
 
-      let user = null;
+      // 2. ตรวจรหัสผ่านกับบัญชีที่เก็บไว้ในเครื่อง (แบบ hash)
+      const user = findUserRecord(email);
+      if (!user || user.source === 'demo' || (!user.passwordHash && !user.password)) {
+        showErr('❌ ไม่พบบัญชีนี้ในเครื่องนี้ กรุณาตรวจสอบอีเมล หรือคลิกแท็บ "สมัครสมาชิกใหม่" ด้านบน');
+        if (emailInput) emailInput.focus();
+        resetBtn();
+        return;
+      }
 
-      if (isSheetsConfigured()) {
-        // 2A. โหมด Google Sheets: ตรวจรหัสผ่านที่เซิร์ฟเวอร์เท่านั้น (ส่งแบบ POST ไม่ติดไปกับลิงก์)
-        const backend = await ensureSecureBackend();
-        if (!backend.ok) {
-          showErr(backend.message);
-          resetBtn();
-          return;
-        }
+      let check;
+      try {
+        check = await verifyLocalPassword(user, password);
+      } catch (err) {
+        console.warn("Password check error:", err);
+        showErr('เบราว์เซอร์นี้ตรวจสอบรหัสผ่านไม่ได้ กรุณาเปิดเว็บผ่านลิงก์ https');
+        resetBtn();
+        return;
+      }
 
-        const result = await callAppsScript({
-          action: 'login_auth',
-          email: email,
-          password: password,
-          plan: localStorage.getItem(STORAGE_KEY_SELECTED_PLAN) || 'None',
-          userAgent: navigator.userAgent
-        });
+      if (!check.ok) {
+        failWrongPassword('❌ อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบแล้วลองใหม่');
+        return;
+      }
 
-        if (!result || result.status !== 'success' || !result.user) {
-          failWrongPassword(authErrorMessage(result));
-          return;
-        }
-
-        setSessionToken(result.token || '');
-        user = {
-          name: result.user.name || email.split('@')[0],
-          email: email,
-          grade: result.user.grade,
-          target: result.user.target,
-          source: 'sheets'
-        };
-        // เก็บเฉพาะโปรไฟล์ไว้แสดงผล ไม่เก็บรหัสผ่านในเครื่อง
-        saveUserRecord(user, {});
-      } else {
-        // 2B. โหมดในเครื่อง (LocalStorage): ตรวจรหัสผ่านแบบ hash
-        user = findUserRecord(email);
-        if (!user || user.source === 'demo') {
-          showErr('❌ ไม่พบบัญชีผู้ใช้นี้ในเครื่องนี้ กรุณาตรวจสอบอีเมล หรือคลิกแท็บ "สมัครสมาชิกใหม่" ด้านบน');
-          if (emailInput) emailInput.focus();
-          resetBtn();
-          return;
-        }
-
-        let check;
+      // บัญชีจากเวอร์ชันเก่าที่เก็บรหัสผ่านตรง ๆ: แปลงเป็น hash ทันที
+      if (check.legacy) {
         try {
-          check = await verifyLocalPassword(user, password);
+          saveUserRecord(user, await createLocalPasswordRecord(password));
         } catch (err) {
-          console.warn("Password check error:", err);
-          showErr('เบราว์เซอร์นี้ตรวจสอบรหัสผ่านไม่ได้ กรุณาเปิดเว็บผ่านลิงก์ https');
-          resetBtn();
-          return;
+          console.warn("Could not upgrade legacy password:", err);
         }
-
-        if (!check.ok) {
-          failWrongPassword('❌ อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบแล้วลองใหม่');
-          return;
-        }
-
-        // บัญชีจากเวอร์ชันเก่าที่เก็บรหัสผ่านตรง ๆ: แปลงเป็น hash ทันที
-        if (check.legacy) {
-          try {
-            saveUserRecord(user, await createLocalPasswordRecord(password));
-          } catch (err) {
-            console.warn("Could not upgrade legacy password:", err);
-          }
-        }
-        setSessionToken('');
       }
 
       // 3. ข้อมูลถูกต้องทั้งหมด -> เข้าสู่ระบบสำเร็จ
@@ -3414,8 +2298,8 @@ function json_(payload) {
         return;
       }
 
-      // โหมดในเครื่อง: ตรวจว่าอีเมลนี้มีอยู่ในเครื่องแล้วหรือไม่ (โหมด Sheets ให้เซิร์ฟเวอร์ตรวจ)
-      if (!isSheetsConfigured() && findUserRecord(email)) {
+      // ตรวจว่าอีเมลนี้สมัครไว้ในเครื่องนี้แล้วหรือไม่
+      if (findUserRecord(email)) {
         showRegErr('⚠️ อีเมลนี้ถูกลงทะเบียนไว้แล้ว กรุณาสลับไปที่แท็บ "เข้าสู่ระบบ" เพื่อลงชื่อเข้าใช้');
         return;
       }
@@ -3425,62 +2309,24 @@ function json_(payload) {
       if (submitBtn) submitBtn.disabled = true;
       if (submitText) submitText.textContent = 'กำลังลงทะเบียนสมาชิก...';
 
-      let profile = null;
-
-      if (isSheetsConfigured()) {
-        const backend = await ensureSecureBackend();
-        if (!backend.ok) {
-          showRegErr(backend.message);
-          resetRegBtn();
-          return;
-        }
-
-        const result = await callAppsScript({
-          action: 'register',
-          name: name,
-          email: email,
-          password: password,
-          grade: grade,
-          target: target
-        });
-
-        if (!result || result.status !== 'success' || !result.user) {
-          showRegErr(authErrorMessage(result));
-          resetRegBtn();
-          return;
-        }
-
-        setSessionToken(result.token || '');
-        profile = {
-          name: result.user.name || name,
-          email: email,
-          grade: result.user.grade || grade,
-          target: result.user.target || target,
-          registeredAt: new Date().toISOString(),
-          source: 'sheets'
-        };
-        saveUserRecord(profile, {});
-      } else {
-        let credentials;
-        try {
-          credentials = await createLocalPasswordRecord(password);
-        } catch (err) {
-          console.warn("Could not hash password:", err);
-          showRegErr('เบราว์เซอร์นี้เข้ารหัสรหัสผ่านไม่ได้ กรุณาเปิดเว็บผ่านลิงก์ https');
-          resetRegBtn();
-          return;
-        }
-        profile = {
-          name: name,
-          email: email,
-          grade: grade || 'ผู้เรียนทั่วไป',
-          target: target || 'เรียนครบ 60 วัน',
-          registeredAt: new Date().toISOString(),
-          source: 'local'
-        };
-        saveUserRecord(profile, credentials);
-        setSessionToken('');
+      let credentials;
+      try {
+        credentials = await createLocalPasswordRecord(password);
+      } catch (err) {
+        console.warn("Could not hash password:", err);
+        showRegErr('เบราว์เซอร์นี้เข้ารหัสรหัสผ่านไม่ได้ กรุณาเปิดเว็บผ่านลิงก์ https');
+        resetRegBtn();
+        return;
       }
+      const profile = {
+        name: name,
+        email: email,
+        grade: grade || 'ผู้เรียนทั่วไป',
+        target: target || 'เรียนครบ 60 วัน',
+        registeredAt: new Date().toISOString(),
+        source: 'local'
+      };
+      saveUserRecord(profile, credentials);
 
       currentUserEmail = email;
       currentUserProfile = getUserProfile(email);
@@ -3523,12 +2369,10 @@ function json_(payload) {
       closeLogoutModal();
       closeDayModal();
       closeLearningReportModal();
-      closeGoogleSheetsSetupModal();
 
-      // 2. ลบ session ผู้ใช้ token และแผนที่เลือกไว้ (ประวัติการเรียนยังคงถูกเก็บไว้อย่างปลอดภัย)
+      // 2. ลบ session ผู้ใช้ และแผนที่เลือกไว้ (ประวัติการเรียนยังคงถูกเก็บไว้อย่างปลอดภัย)
       localStorage.removeItem(STORAGE_KEY_USER_EMAIL);
       localStorage.removeItem(STORAGE_KEY_SELECTED_PLAN);
-      setSessionToken('');
       currentUserEmail = "";
       currentUserProfile = null;
 
@@ -3612,17 +2456,6 @@ function json_(payload) {
       currentPlan = plan;
       localStorage.setItem(STORAGE_KEY_SELECTED_PLAN, plan);
 
-      // ส่งข้อมูลแผนที่เลือกไปยัง Google Sheets เพิ่มเติม
-      if (currentUserEmail) {
-        const profile = getUserProfile(currentUserEmail);
-        sendDataToGoogleSheets({
-          action: 'login',
-          name: profile ? profile.name : currentUserEmail.split('@')[0],
-          email: currentUserEmail,
-          plan: plan === 'foundation' ? 'แผนปูพื้นฐานคณิตศาสตร์ (60 วัน)' : 'แผนเตรียมสอบ A-Level (60 วัน)'
-        });
-      }
-
       // สลับเข้าสู่หน้า Dashboard ปฏิทิน
       switchScreen('screen-plan-select', 'screen-dashboard', () => {
         renderDashboard();
@@ -3643,8 +2476,6 @@ function json_(payload) {
     // จัดการหน้า Dashboard ปฏิทิน 60 วัน
     // ====================================================================
     function renderDashboard() {
-      updateSyncHint();
-
       // อัปเดตหัวข้อแผน และข้อมูลผู้เรียน
       const profile = getUserProfile(currentUserEmail);
       const titleEl = document.getElementById('dashboard-plan-title');
@@ -4107,130 +2938,10 @@ function json_(payload) {
       if (window.lucide) lucide.createIcons();
     }
 
-    // ซิงค์รายงานความคืบหน้าเข้า Google Sheets ทันที
-    async function syncReportToGoogleSheetsNow() {
-      const btn = document.getElementById('btn-sync-report-sheets');
-      const btnText = document.getElementById('btn-sync-report-text');
-      const completedDays = getStoredCompletedDays(currentPlan);
-      const profile = getUserProfile(currentUserEmail);
-
-      if (isDemoUser()) {
-        showToast("โหมดทดลองไม่ซิงก์เข้า Google Sheets กรุณาสมัครสมาชิกก่อน", "info");
-        return;
-      }
-
-      if (!isSheetsConfigured()) {
-        showToast("กรุณาคลิก 'ตั้งค่า Google Sheets' เพื่อใส่ URL Web App ก่อนซิงค์", "sheet");
-        openGoogleSheetsSetupModal();
-        return;
-      }
-
-      if (btn) btn.disabled = true;
-      if (btnText) btnText.textContent = "กำลังส่งข้อมูลเข้า Sheets...";
-
-      const payload = {
-        action: 'report_progress',
-        name: profile ? profile.name : currentUserEmail.split('@')[0],
-        email: currentUserEmail,
-        plan: currentPlan === 'foundation' ? 'แผนปูพื้นฐานคณิตศาสตร์ (60 วัน)' : 'แผนเตรียมสอบ A-Level (60 วัน)',
-        completedCount: completedDays.length,
-        percentage: Math.round((completedDays.length / 60) * 100),
-        completedDaysList: completedDays.sort((a, b) => a - b).join(', '),
-        lastActive: new Date().toISOString()
-      };
-
-      const result = await sendDataToGoogleSheets(payload);
-
-      setTimeout(() => {
-        if (btn) btn.disabled = false;
-        if (btnText) btnText.textContent = "ซิงค์รายงานเข้า Google Sheets";
-
-        if (result && result.status === 'success') {
-          showToast("ซิงค์รายงานผลเข้า Google Sheets สำเร็จ! 📊", "check-circle");
-        } else if (result && result.code === 'UNAUTHORIZED') {
-          // handleSessionExpired() พาไปหน้าเข้าสู่ระบบแล้ว
-        } else {
-          showToast((result && result.message) || "ซิงก์ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง", "alert-circle");
-        }
-      }, 500);
-    }
-
-    // ====================================================================
-    // การจัดการ Google Sheets Setup Modal & URL Customization
-    // ====================================================================
-    function openGoogleSheetsSetupModal() {
-      const input = document.getElementById('input-webapp-url');
-      const currentUrl = localStorage.getItem(STORAGE_KEY_CUSTOM_SHEETS_URL) || "";
-      if (input) {
-        input.value = currentUrl;
-      }
-
-      const modal = document.getElementById('modal-sheets-setup');
-      if (modal) {
-        modal.classList.remove('is-hidden');
-        if (window.lucide) lucide.createIcons();
-      }
-    }
-
-    function closeGoogleSheetsSetupModal() {
-      const modal = document.getElementById('modal-sheets-setup');
-      if (modal) {
-        modal.classList.add('is-hidden');
-      }
-    }
-
-    function saveCustomWebAppUrl() {
-      const input = document.getElementById('input-webapp-url');
-      if (!input) return;
-
-      const url = input.value.trim();
-      if (!url) {
-        localStorage.removeItem(STORAGE_KEY_CUSTOM_SHEETS_URL);
-        localStorage.removeItem('math_60day_sheets_status');
-        updateDbStatusBadge(false);
-        showToast("รีเซ็ต URL การเชื่อมต่อแล้ว");
-        closeGoogleSheetsSetupModal();
-        return;
-      }
-
-      if (!url.startsWith("https://script.google.com/macros/s/")) {
-        showToast("กรุณาใส่ Web App URL ของ Google Apps Script ที่ถูกต้อง");
-        return;
-      }
-
-      localStorage.setItem(STORAGE_KEY_CUSTOM_SHEETS_URL, url);
-      secureBackendCheckedUrl = '';
-      updateDbStatusBadge();
-      showToast("บันทึก Google Web App URL สำเร็จ! 🟢", "check-circle");
-      closeGoogleSheetsSetupModal();
-    }
-
-    function copyAppsScriptCode() {
-      const codeBlock = document.getElementById('code-gs-block');
-      const btnText = document.getElementById('btn-copy-script-text');
-      if (!codeBlock) return;
-
-      const text = codeBlock.textContent || codeBlock.innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        if (btnText) btnText.textContent = "คัดลอกเรียบร้อยแล้ว!";
-        showToast("คัดลอกโค้ด Code.gs ลงคลิปบอร์ดแล้ว! 📋");
-        setTimeout(() => {
-          if (btnText) btnText.textContent = "คัดลอกโค้ด";
-        }, 2000);
-      }).catch(() => {
-        showToast("ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาลากคลุมและคัดลอกเอง");
-      });
-    }
-
     // ผูกฟังก์ชันเข้ากับ window object
     window.openLearningReportModal = openLearningReportModal;
     window.closeLearningReportModal = closeLearningReportModal;
     window.renderLearningReport = renderLearningReport;
-    window.syncReportToGoogleSheetsNow = syncReportToGoogleSheetsNow;
-    window.openGoogleSheetsSetupModal = openGoogleSheetsSetupModal;
-    window.closeGoogleSheetsSetupModal = closeGoogleSheetsSetupModal;
-    window.saveCustomWebAppUrl = saveCustomWebAppUrl;
-    window.copyAppsScriptCode = copyAppsScriptCode;
 
     // ปิด Modal เมื่อกดปุ่ม Esc หรือคลิกนอกการ์ด Modal
     window.addEventListener('keydown', (e) => {
@@ -4246,10 +2957,6 @@ function json_(payload) {
         const reportModal = document.getElementById('modal-learning-report');
         if (reportModal && !reportModal.classList.contains('is-hidden')) {
           closeLearningReportModal();
-        }
-        const sheetsModal = document.getElementById('modal-sheets-setup');
-        if (sheetsModal && !sheetsModal.classList.contains('is-hidden')) {
-          closeGoogleSheetsSetupModal();
         }
       }
     });
@@ -4272,12 +2979,6 @@ function json_(payload) {
       }
     });
 
-    document.getElementById('modal-sheets-setup')?.addEventListener('click', (e) => {
-      if (e.target.id === 'modal-sheets-setup') {
-        closeGoogleSheetsSetupModal();
-      }
-    });
-
     // ====================================================================
     // INITIALIZATION เมื่อโหลดหน้าเว็บ (Loading Screen 2 วินาที & Auto-login)
     // ====================================================================
@@ -4287,7 +2988,7 @@ function json_(payload) {
 
       // เตรียมฐานข้อมูลผู้ใช้เริ่มต้น และแสดงสถานะการเชื่อมต่อ
       ensureDemoProfile();
-      updateDbStatusBadge();
+      cleanupLegacySheetsData();
 
       // สั่งขยาย Loading bar
       setTimeout(() => {
