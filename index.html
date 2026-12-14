@@ -1,0 +1,4333 @@
+<!DOCTYPE html>
+<html lang="th" class="h-full bg-slate-900">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ปฏิทินการเรียนรู้ 60 วัน - แผนปูพื้นฐาน & เตรียมสอบ A-Level</title>
+  <meta name="description" content="ปฏิทินการเรียนรู้ 60 วัน แผนปูพื้นฐานคณิตศาสตร์และเตรียมสอบ A-Level พร้อมวิดีโอและระบบติดตามความคืบหน้า" />
+  <meta property="og:title" content="ปฏิทินการเรียนรู้ 60 วัน" />
+  <meta property="og:description" content="ระบบวางแผนและติดตามการเรียนรู้ 60 วัน พร้อมวิดีโอติวฟรีและบันทึกความคืบหน้า" />
+
+  <!-- Google Fonts: Prompt & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Plus Jakarta Sans', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Prompt', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Custom CSS & Smooth Screen Transitions */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Prompt', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Screen Transitions */
+    .screen-view {
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .is-hidden {
+      display: none !important;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .fade-out {
+      opacity: 0 !important;
+      transform: scale(0.97) !important;
+      pointer-events: none;
+    }
+    .fade-in {
+      opacity: 1 !important;
+      transform: scale(1) !important;
+    }
+
+    /* Glassmorphism Styles */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .glass-input {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+    }
+    .glass-input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    }
+
+    /* Pulse Glow Animation */
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.08); opacity: 0.9; }
+    }
+    .pulse-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Print Styles for Official Learning Report */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .screen-view, #modal-day, #modal-logout-confirm, #modal-sheets-setup, #toast, header, button, .no-print {
+        display: none !important;
+      }
+      #modal-learning-report {
+        display: block !important;
+        position: static !important;
+        background: transparent !important;
+        padding: 0 !important;
+        backdrop-filter: none !important;
+      }
+      #modal-learning-report .report-card {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 24px !important;
+      }
+      #modal-learning-report * {
+        color: #0f172a !important;
+        border-color: #e2e8f0 !important;
+      }
+      #modal-learning-report .bg-slate-950\/60,
+      #modal-learning-report .bg-slate-800\/60,
+      #modal-learning-report .bg-slate-950\/40 {
+        background: #f8fafc !important;
+        border: 1px solid #e2e8f0 !important;
+      }
+      #modal-learning-report .text-white,
+      #modal-learning-report .text-slate-100 {
+        color: #0f172a !important;
+      }
+      #modal-learning-report .text-indigo-400,
+      #modal-learning-report .text-emerald-400,
+      #modal-learning-report .text-purple-400,
+      #modal-learning-report .text-amber-400 {
+        color: #1e293b !important;
+        font-weight: bold !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white relative">
+
+  <!-- Ambient Background Gradients -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pulse-glow"></div>
+    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pulse-glow" style="animation-delay: 1.5s;"></div>
+    <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pulse-glow" style="animation-delay: 0.8s;"></div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- 1. LOADING SCREEN (โหลดประมาณ 2 วินาทีแล้วค่อยๆ เฟดออก)            -->
+  <!-- ================================================================= -->
+  <section id="screen-loading" class="screen-view fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 px-4">
+    <div class="relative flex flex-col items-center max-w-sm text-center">
+      <!-- Animated Logo Icon -->
+      <div class="relative mb-6">
+        <div class="absolute inset-0 bg-indigo-500/30 rounded-3xl blur-xl animate-pulse"></div>
+        <div class="relative w-24 h-24 rounded-3xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 flex items-center justify-center shadow-2xl shadow-indigo-500/30 border border-white/20">
+          <i data-lucide="calendar-check-2" class="w-12 h-12 text-white animate-bounce"></i>
+        </div>
+      </div>
+
+      <!-- App Title -->
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
+        ปฏิทินการเรียนรู้ 60 วัน
+      </h1>
+      <p class="text-sm text-slate-400 mb-6 font-light">
+        ระบบวางแผนและบันทึกความคืบหน้าการเรียนคณิตศาสตร์
+      </p>
+
+      <!-- Loading Bar -->
+      <div class="w-48 h-1.5 bg-slate-800 rounded-full overflow-hidden mb-3">
+        <div id="loading-bar-inner" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 w-0 transition-all duration-[1900ms] ease-out"></div>
+      </div>
+      <span class="text-xs text-indigo-400 font-mono tracking-wider">กำลังเตรียมบทเรียน...</span>
+    </div>
+  </section>
+
+
+  <!-- ================================================================= -->
+  <!-- 2. AUTH SCREEN: เข้าสู่ระบบ / สมัครสมาชิก (Dual Auth Tabs)         -->
+  <!-- ================================================================= -->
+  <section id="screen-login" class="screen-view is-hidden min-h-screen relative z-10 flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-md glass-card rounded-3xl p-7 sm:p-9 relative overflow-hidden">
+      <!-- Decorative Glow -->
+      <div class="absolute -top-16 -right-16 w-36 h-36 bg-indigo-500/25 rounded-full blur-2xl pointer-events-none"></div>
+
+      <!-- Header Icon & Title -->
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-600/30 border border-indigo-400/30 text-indigo-300 mb-3 shadow-lg">
+          <i id="auth-header-icon" data-lucide="user-check" class="w-7 h-7"></i>
+        </div>
+        <h2 id="auth-main-title" class="text-2xl font-bold text-white mb-1.5">เข้าสู่ระบบการเรียน</h2>
+        <p id="auth-sub-title" class="text-xs sm:text-sm text-slate-300">
+          บันทึกและซิงก์ความคืบหน้าการเรียนรู้ 60 วัน ผ่าน Google Sheets
+        </p>
+      </div>
+
+      <!-- Database Connection Status Badge -->
+      <div id="db-status-bar" class="mb-4 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/70 flex items-center justify-between text-xs backdrop-blur-sm">
+        <div class="flex items-center gap-2">
+          <span id="db-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span id="db-status-text" class="text-slate-300">ฐานข้อมูล: <strong class="text-white">LocalStorage</strong> (ในเครื่อง)</span>
+        </div>
+        <button
+          type="button"
+          onclick="openGoogleSheetsSetupModal()"
+          class="text-indigo-400 hover:text-indigo-300 underline text-[11px] font-medium cursor-pointer inline-flex items-center gap-1 hover:text-white transition"
+        >
+          <i data-lucide="settings" class="w-3 h-3"></i>
+          <span>ตั้งค่า Sheets</span>
+        </button>
+      </div>
+
+      <!-- Auth Mode Switcher Tabs -->
+      <div class="flex items-center p-1 bg-slate-900/90 rounded-2xl border border-slate-700/80 mb-5">
+        <button
+          type="button"
+          id="tab-btn-login"
+          onclick="switchAuthTab('login')"
+          class="flex-1 py-2 rounded-xl text-xs font-semibold transition duration-200 bg-indigo-600 text-white shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
+        >
+          <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+          <span>เข้าสู่ระบบ</span>
+        </button>
+        <button
+          type="button"
+          id="tab-btn-register"
+          onclick="switchAuthTab('register')"
+          class="flex-1 py-2 rounded-xl text-xs font-semibold transition duration-200 text-slate-400 hover:text-white flex items-center justify-center gap-1.5 cursor-pointer"
+        >
+          <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+          <span>สมัครสมาชิกใหม่</span>
+        </button>
+      </div>
+
+      <!-- FORM 1: LOGIN FORM -->
+      <form id="form-login" class="space-y-3.5" onsubmit="handleLoginSubmit(event)">
+        <div>
+          <label for="input-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            อีเมลของคุณ <span class="text-rose-400">*</span>
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </div>
+            <input
+              type="email"
+              id="input-email"
+              class="glass-input w-full pl-10 pr-4 py-2.5 rounded-xl text-white placeholder-slate-500 text-xs sm:text-sm outline-none transition duration-200"
+              placeholder="student@example.com"
+              autocomplete="email"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="input-login-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            รหัสผ่าน <span class="text-rose-400">*</span>
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+            </div>
+            <input
+              type="password"
+              id="input-login-password"
+              class="glass-input w-full pl-10 pr-10 py-2.5 rounded-xl text-white placeholder-slate-500 text-xs sm:text-sm outline-none transition duration-200"
+              placeholder="กรอกรหัสผ่านของคุณ"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              onclick="togglePasswordVisibility('input-login-password', this)"
+              class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-white cursor-pointer"
+            >
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Demo Mode (ไม่ใช้รหัสผ่าน และไม่ส่งข้อมูลเข้า Google Sheets) -->
+        <div class="p-2.5 rounded-xl bg-slate-950/60 border border-indigo-500/20 text-[11px] text-slate-300 flex items-center justify-between">
+          <div class="flex items-center gap-1.5 overflow-hidden">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400 shrink-0"></i>
+            <span class="truncate">ลองใช้งานก่อนสมัคร • โหมดทดลองไม่ใช้รหัสผ่าน</span>
+          </div>
+          <button
+            type="button"
+            id="btn-demo-mode"
+            onclick="enterDemoMode()"
+            class="px-2 py-1 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 hover:text-white transition text-[10px] font-medium cursor-pointer shrink-0 border border-indigo-500/30 ml-2"
+          >
+            เข้าโหมดทดลอง
+          </button>
+        </div>
+
+        <!-- Validation Feedback message -->
+        <div id="email-error-msg" class="hidden text-xs text-rose-400 flex items-center gap-1.5">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+          <span id="email-error-text">กรุณากรอกข้อมูลให้ครบถ้วน</span>
+        </div>
+
+        <button
+          type="submit"
+          id="btn-login-submit"
+          class="w-full py-3 px-6 rounded-xl font-medium text-xs sm:text-sm text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 active:scale-[0.99] transition duration-200 shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 cursor-pointer mt-2"
+        >
+          <span id="btn-login-text">เข้าสู่ระบบเพื่อเริ่มเรียน</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+
+        <div class="text-center pt-2">
+          <button
+            type="button"
+            onclick="switchAuthTab('register')"
+            class="text-xs text-indigo-400 hover:text-indigo-300 hover:underline cursor-pointer"
+          >
+            ยังไม่มีบัญชี? คลิกที่นี่เพื่อสมัครสมาชิกฟรี
+          </button>
+        </div>
+      </form>
+
+      <!-- FORM 2: REGISTER FORM -->
+      <form id="form-register" class="space-y-3.5 hidden" onsubmit="handleRegisterSubmit(event)">
+        <div>
+          <label for="input-reg-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">
+            ชื่อ - นามสกุล <span class="text-rose-400">*</span>
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <i data-lucide="user" class="w-4 h-4"></i>
+            </div>
+            <input
+              type="text"
+              id="input-reg-name"
+              class="glass-input w-full pl-10 pr-4 py-2 rounded-xl text-white placeholder-slate-500 text-xs sm:text-sm outline-none transition duration-200"
+              placeholder="เช่น สมชาย ใจดี"
+              autocomplete="name"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="input-reg-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">
+            อีเมล <span class="text-rose-400">*</span>
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </div>
+            <input
+              type="email"
+              id="input-reg-email"
+              class="glass-input w-full pl-10 pr-4 py-2 rounded-xl text-white placeholder-slate-500 text-xs sm:text-sm outline-none transition duration-200"
+              placeholder="student@example.com"
+              autocomplete="email"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="input-reg-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">
+              รหัสผ่าน <span class="text-rose-400">*</span>
+            </label>
+            <div class="relative">
+              <input
+                type="password"
+                id="input-reg-password"
+                class="glass-input w-full pl-3 pr-8 py-2 rounded-xl text-white placeholder-slate-500 text-xs sm:text-sm outline-none transition duration-200"
+                placeholder="อย่างน้อย 8 ตัวอักษร"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                onclick="togglePasswordVisibility('input-reg-password', this)"
+                class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-white cursor-pointer"
+              >
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+          <div>
+            <label for="input-reg-confirm" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">
+              ยืนยันรหัสผ่าน <span class="text-rose-400">*</span>
+            </label>
+            <div class="relative">
+              <input
+                type="password"
+                id="input-reg-confirm"
+                class="glass-input w-full pl-3 pr-8 py-2 rounded-xl text-white placeholder-slate-500 text-xs sm:text-sm outline-none transition duration-200"
+                placeholder="พิมพ์ซ้ำอีกครั้ง"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                onclick="togglePasswordVisibility('input-reg-confirm', this)"
+                class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-white cursor-pointer"
+              >
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="input-reg-grade" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">
+              ระดับชั้น / สถาบัน
+            </label>
+            <input
+              type="text"
+              id="input-reg-grade"
+              class="glass-input w-full px-3 py-2 rounded-xl text-white placeholder-slate-500 text-xs sm:text-sm outline-none transition duration-200"
+              placeholder="เช่น ม.6, ปวช., มหาวิทยาลัย"
+            />
+          </div>
+          <div>
+            <label for="input-reg-target" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">
+              เป้าหมายที่ตั้งใจ
+            </label>
+            <input
+              type="text"
+              id="input-reg-target"
+              class="glass-input w-full px-3 py-2 rounded-xl text-white placeholder-slate-500 text-xs sm:text-sm outline-none transition duration-200"
+              placeholder="เช่น สอบ A-Level, ปูพื้นฐาน"
+            />
+          </div>
+        </div>
+
+        <!-- Register Error Message -->
+        <div id="reg-error-msg" class="hidden text-xs text-rose-400 flex items-center gap-1.5 pt-1">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+          <span id="reg-error-text">กรุณากรอกข้อมูลให้ครบถ้วน</span>
+        </div>
+
+        <button
+          type="submit"
+          id="btn-register-submit"
+          class="w-full py-3 px-6 rounded-xl font-semibold text-xs sm:text-sm text-white bg-gradient-to-r from-emerald-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 active:scale-[0.99] transition duration-200 shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 cursor-pointer mt-2"
+        >
+          <span id="btn-reg-text">สมัครสมาชิกและเริ่มต้นเรียน</span>
+          <i data-lucide="check" class="w-4 h-4"></i>
+        </button>
+
+        <div class="text-center pt-1">
+          <button
+            type="button"
+            onclick="switchAuthTab('login')"
+            class="text-xs text-indigo-400 hover:text-indigo-300 hover:underline cursor-pointer"
+          >
+            มีบัญชีอยู่แล้ว? คลิกเข้าสู่ระบบ
+          </button>
+        </div>
+      </form>
+
+      <!-- Footer Privacy note -->
+      <div class="mt-5 pt-4 border-t border-white/10 text-center flex items-center justify-between text-[11px] text-slate-400">
+        <span class="flex items-center gap-1 text-emerald-400">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>รหัสผ่านเก็บแบบ Salted Hash</span>
+        </span>
+        <button
+          type="button"
+          onclick="openGoogleSheetsSetupModal()"
+          class="text-indigo-400 hover:text-indigo-300 underline cursor-pointer"
+        >
+          ตั้งค่าเชื่อมต่อ
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================= -->
+  <!-- 3. PLAN SELECTION SCREEN (2 แผนการ์ดใหญ่ๆ พร้อม Hover effect)     -->
+  <!-- ================================================================= -->
+  <section id="screen-plan-select" class="screen-view is-hidden min-h-screen relative z-10 flex flex-col items-center justify-center px-4 py-12">
+    <div class="w-full max-w-4xl text-center mb-10">
+      <!-- User name & email greeting badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-xs text-indigo-300 mb-4 backdrop-blur-md">
+        <i data-lucide="user" class="w-3.5 h-3.5"></i>
+        <span>ยินดีต้อนรับ: <strong id="user-display-name" class="text-white">-</strong> (<span id="user-display-email" class="font-mono text-indigo-200">-</span>)</span>
+        <button id="btn-plan-select-logout" onclick="handleLogout()" class="ml-2 text-rose-400 hover:text-rose-300 text-xs font-medium hover:underline cursor-pointer inline-flex items-center gap-1">
+          <i data-lucide="log-out" class="w-3 h-3"></i>
+          <span>ออกจากระบบ</span>
+        </button>
+      </div>
+
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+        เลือกแผนการเรียน 60 วันของคุณ
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
+        คลิกเลือกแผนที่ตรงกับเป้าหมายของคุณ ระบบจะนำเข้าสู่ปฏิทินการเรียน 60 วันพร้อมคลิปติวและระบบเช็กชื่อ
+      </p>
+    </div>
+
+    <!-- 2 Plan Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <!-- Card 1: แผนปูพื้นฐานคณิตศาสตร์ -->
+      <div
+        onclick="selectPlan('foundation')"
+        class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between cursor-pointer group hover:-translate-y-2 hover:border-indigo-500/50 hover:shadow-2xl hover:shadow-indigo-500/20 transition-all duration-300 relative overflow-hidden"
+      >
+        <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-bl-full pointer-events-none group-hover:bg-indigo-500/20 transition duration-300"></div>
+
+        <div>
+          <!-- Badge -->
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              ปรับพื้นฐาน ม.ต้น สู่ ม.ปลาย
+            </span>
+            <span class="text-xs text-slate-400 font-mono">60 วัน</span>
+          </div>
+
+          <!-- Icon -->
+          <div class="w-14 h-14 rounded-2xl bg-indigo-600/30 border border-indigo-400/30 flex items-center justify-center text-indigo-300 mb-5 group-hover:scale-110 transition duration-300">
+            <i data-lucide="book-open-check" class="w-7 h-7"></i>
+          </div>
+
+          <!-- Title & Description -->
+          <h3 class="text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-indigo-300 transition duration-200">
+            แผนการเรียนรู้เพื่อปรับพื้นฐานคณิตศาสตร์ (60 วัน)
+          </h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-6 font-light">
+            แผนสำหรับผู้เรียนที่มีพื้นฐานไม่แน่น หรือต้องการทบทวนทักษะทางคณิตศาสตร์ตั้งแต่ระดับพื้นฐาน ม.ต้น เพื่อสร้างรากฐานที่แข็งแรงก่อนต่อยอดไปสู่เนื้อหา ม.ปลาย
+          </p>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="pt-5 border-t border-white/10 flex items-center justify-between">
+          <div class="flex items-center gap-1.5 text-xs text-indigo-300">
+            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+            <span id="plan-foundation-progress-badge">60 บทเรียนครบถ้วน</span>
+          </div>
+          <button class="px-4 py-2 rounded-xl text-xs font-medium bg-indigo-600 text-white group-hover:bg-indigo-500 transition duration-200 flex items-center gap-1.5 pointer-events-none">
+            เริ่มเรียนแผนนี้
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition duration-200"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: แผนเตรียมสอบ A-Level -->
+      <div
+        onclick="selectPlan('alevel')"
+        class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between cursor-pointer group hover:-translate-y-2 hover:border-purple-500/50 hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 relative overflow-hidden"
+      >
+        <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-bl-full pointer-events-none group-hover:bg-purple-500/20 transition duration-300"></div>
+
+        <div>
+          <!-- Badge -->
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+              เตรียมสอบ A-Level คณิตประยุกต์ 1
+            </span>
+            <span class="text-xs text-slate-400 font-mono">60 วัน</span>
+          </div>
+
+          <!-- Icon -->
+          <div class="w-14 h-14 rounded-2xl bg-purple-600/30 border border-purple-400/30 flex items-center justify-center text-purple-300 mb-5 group-hover:scale-110 transition duration-300">
+            <i data-lucide="flame" class="w-7 h-7"></i>
+          </div>
+
+          <!-- Title & Description -->
+          <h3 class="text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-purple-300 transition duration-200">
+            แผนการเรียนรู้และเตรียมสอบ A-Level คณิตศาสตร์ประยุกต์ 1 (60 วัน)
+          </h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-6 font-light">
+            แผนสำหรับผู้เรียนที่ต้องการเตรียมตัวสอบเข้ามหาวิทยาลัย เน้นการสรุปเนื้อหาสำคัญและการตะลุยโจทย์ในระดับสนามสอบจริง
+          </p>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="pt-5 border-t border-white/10 flex items-center justify-between">
+          <div class="flex items-center gap-1.5 text-xs text-purple-300">
+            <i data-lucide="target" class="w-4 h-4 text-purple-400"></i>
+            <span id="plan-alevel-progress-badge">60 ชุดโจทย์ข้อสอบ</span>
+          </div>
+          <button class="px-4 py-2 rounded-xl text-xs font-medium bg-purple-600 text-white group-hover:bg-purple-500 transition duration-200 flex items-center gap-1.5 pointer-events-none">
+            เริ่มเรียนแผนนี้
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition duration-200"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================= -->
+  <!-- 4. DASHBOARD (ปฏิทิน 60 วัน - แสดงเฉพาะแผนที่เลือกเท่านั้น)         -->
+  <!-- ================================================================= -->
+  <section id="screen-dashboard" class="screen-view is-hidden min-h-screen relative z-10 flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-slate-950/80 backdrop-blur-xl border-b border-white/10 px-4 sm:px-8 py-3.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <!-- Left: Brand & Plan Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-md">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <span id="dashboard-plan-title">แผนปูพื้นฐานคณิตศาสตร์ (60 วัน)</span>
+            </h1>
+            <p class="text-xs text-slate-400 font-mono">
+              <span id="dashboard-user-name" class="text-indigo-300 font-sans font-medium">ผู้เรียน</span> &bull; <span id="dashboard-user-email">user@example.com</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Actions (Report, Change Plan & Logout) -->
+        <div class="flex items-center gap-2.5">
+          <!-- Button: รายงานการเรียน (Learning Report) -->
+          <button
+            id="btn-open-learning-report"
+            onclick="openLearningReportModal()"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-md shadow-indigo-600/30 transition duration-200 flex items-center gap-1.5 cursor-pointer"
+          >
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>รายงานการเรียน (Report)</span>
+          </button>
+
+          <!-- Button: เปลี่ยนแผนการเรียน (Change Plan) -->
+          <button
+            onclick="handleChangePlan()"
+            class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-600 transition duration-200 flex items-center gap-1.5 cursor-pointer shadow-sm"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4 text-indigo-400"></i>
+            <span class="hidden sm:inline">เปลี่ยนแผน</span>
+          </button>
+
+          <!-- Logout Button -->
+          <button
+            id="btn-dashboard-logout"
+            onclick="handleLogout()"
+            title="ออกจากระบบ"
+            class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-900/90 hover:bg-rose-950/60 text-slate-300 hover:text-rose-300 border border-slate-800 hover:border-rose-900/60 transition duration-200 flex items-center gap-1.5 cursor-pointer shadow-sm"
+          >
+            <i data-lucide="log-out" class="w-4 h-4 text-rose-400"></i>
+            <span class="hidden sm:inline">ออกจากระบบ</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6">
+      <!-- Progress Bar & Stats Card -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">ภาพรวมความคืบหน้า</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+              สำเร็จแล้ว <span id="stat-completed-days" class="text-indigo-300">0</span> จาก 60 วัน
+              <span id="stat-percentage" class="text-sm font-normal text-slate-300 ml-2">(0%)</span>
+            </h2>
+          </div>
+
+          <!-- Quick Filters: All / Incomplete / Completed -->
+          <div class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800 text-xs self-start sm:self-auto">
+            <button onclick="setFilter('all')" id="filter-btn-all" class="px-3 py-1.5 rounded-lg font-medium transition cursor-pointer bg-indigo-600 text-white">
+              ทั้งหมด (60)
+            </button>
+            <button onclick="setFilter('completed')" id="filter-btn-completed" class="px-3 py-1.5 rounded-lg font-medium transition cursor-pointer text-slate-400 hover:text-white">
+              เรียนจบแล้ว (<span id="filter-count-completed">0</span>)
+            </button>
+            <button onclick="setFilter('pending')" id="filter-btn-pending" class="px-3 py-1.5 rounded-lg font-medium transition cursor-pointer text-slate-400 hover:text-white">
+              ยังไม่เรียน (<span id="filter-count-pending">60</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-3 bg-slate-900/80 rounded-full overflow-hidden p-0.5 border border-slate-800">
+          <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400 rounded-full w-0 transition-all duration-500"></div>
+        </div>
+
+        <!-- Quick link to Learning Report -->
+        <div class="mt-3 flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-white/5">
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="award" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span id="sync-hint-text">ความคืบหน้าบันทึกไว้ในเบราว์เซอร์นี้</span>
+          </span>
+          <button
+            type="button"
+            onclick="openLearningReportModal()"
+            class="text-indigo-400 hover:text-indigo-300 font-medium inline-flex items-center gap-1 hover:underline cursor-pointer"
+          >
+            <span>ดูรายงานสรุปผลการเรียนฉบับเต็ม</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 60-Day Grid Section -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-semibold text-slate-200 flex items-center gap-2">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-indigo-400"></i>
+            ตารางปฏิทินการเรียนรู้ 60 วัน (คลิกการ์ดเพื่อเปิดวิดีโอ)
+          </h3>
+          <span class="text-xs text-slate-400">คลิกที่วันใดก็ได้เพื่อเริ่มเรียน</span>
+        </div>
+
+        <!-- 60-Day Cards Grid -->
+        <div id="calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+          <!-- Dynamically Rendered via JavaScript -->
+        </div>
+
+        <!-- Empty Filter State -->
+        <div id="filter-empty-state" class="hidden py-16 text-center text-slate-400">
+          <i data-lucide="inbox" class="w-12 h-12 mx-auto mb-3 text-slate-600"></i>
+          <p class="text-sm">ไม่พบบทเรียนในหมวดหมู่นี้</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="mt-auto py-6 border-t border-white/5 text-center text-xs text-slate-500">
+      <p>ปฏิทินการเรียนรู้ 60 วัน • ข้อมูลความคืบหน้าบันทึกลงบนเบราว์เซอร์ (localStorage)</p>
+    </footer>
+  </section>
+
+
+  <!-- ================================================================= -->
+  <!-- 5. LESSON DETAIL MODAL (Pop-up พร้อม YouTube Embed & Checkbox)     -->
+  <!-- ================================================================= -->
+  <div id="modal-day" class="fixed inset-0 z-50 is-hidden flex items-center justify-center p-3 sm:p-5 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+    <div class="relative w-full max-w-2xl bg-slate-900 border border-slate-700/80 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden my-8 transform transition-all duration-300">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-800 bg-slate-900/90">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-day-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+            DAY 01
+          </span>
+          <span id="modal-category-badge" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+            หมวดหมู่
+          </span>
+        </div>
+
+        <!-- Close Button -->
+        <button
+          onclick="closeDayModal()"
+          class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer"
+          title="ปิดหน้าต่าง (Esc)"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <!-- Lesson Title -->
+        <div>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-white mb-1.5 leading-snug">
+            ชื่อบทเรียนประจำวัน
+          </h3>
+          <p id="modal-description" class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+            คำอธิบายเนื้อหาบทเรียนและจุดประสงค์การเรียนรู้
+          </p>
+        </div>
+
+        <!-- YouTube Video Embed Container (16:9 Aspect Ratio) -->
+        <div class="rounded-xl overflow-hidden bg-black border border-slate-800 shadow-inner relative aspect-video">
+          <iframe
+            id="modal-youtube-iframe"
+            class="w-full h-full"
+            src=""
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <!-- Extra Videos / Playlists selector buttons (if multiple videos exist for this day) -->
+        <div id="modal-extra-videos-container" class="hidden bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+          <span class="block text-xs font-semibold text-indigo-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            คลิปวิดีโอ & สื่อการสอนในบทเรียนนี้:
+          </span>
+          <div id="modal-extra-videos-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- External YouTube link helper -->
+        <div class="flex items-center justify-between text-xs text-slate-400 bg-slate-950/60 px-3.5 py-2.5 rounded-xl border border-slate-800/80">
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="tv" class="w-4 h-4 text-rose-500"></i>
+            หากวิดีโอเล่นไม่ได้ สามารถเปิดดูบน YouTube ได้โดยตรง:
+          </span>
+          <a
+            id="modal-youtube-direct-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-indigo-400 hover:text-indigo-300 font-medium inline-flex items-center gap-1 underline"
+          >
+            เปิดใน YouTube
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+
+        <!-- Key Takeaways / Checklist -->
+        <div class="bg-indigo-950/20 border border-indigo-900/30 rounded-xl p-4">
+          <h4 class="text-xs font-semibold text-indigo-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            เป้าหมายประจำวันนี้
+          </h4>
+          <ul id="modal-topics-list" class="text-xs text-slate-300 space-y-1.5 pl-4 list-disc marker:text-indigo-400">
+            <!-- Dynamically populated -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Modal Footer (Status Checkbox & Action Buttons) -->
+      <div class="px-5 sm:px-6 py-4 bg-slate-950 border-t border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <!-- Checkbox: กดยืนยันว่า "เรียนจบแล้ว" -->
+        <label class="flex items-center gap-3 cursor-pointer select-none py-1">
+          <input
+            type="checkbox"
+            id="modal-checkbox-completed"
+            onchange="handleToggleCompleteCurrentDay(this.checked)"
+            class="w-5 h-5 rounded border-slate-700 bg-slate-800 text-emerald-500 focus:ring-emerald-500/30 accent-emerald-500 cursor-pointer"
+          />
+          <span class="text-sm font-medium text-white flex items-center gap-1.5">
+            <span id="modal-checkbox-label">ทำเครื่องหมายว่า "เรียนจบแล้ว"</span>
+            <span id="modal-status-badge" class="hidden text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">สำเร็จแล้ว ✓</span>
+          </span>
+        </label>
+
+        <!-- Buttons: Close & Next Day -->
+        <div class="flex items-center gap-2">
+          <button
+            onclick="closeDayModal()"
+            class="px-4 py-2 rounded-xl text-xs font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 transition cursor-pointer"
+          >
+            ปิด
+          </button>
+          <button
+            id="modal-btn-next-day"
+            onclick="handleNextDayFromModal()"
+            class="px-4 py-2 rounded-xl text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-500 transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>วันถัดไป</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- MODAL: ยืนยันการออกจากระบบ (Logout Confirmation Modal)            -->
+  <!-- ================================================================= -->
+  <div
+    id="modal-logout-confirm"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md transition-all duration-300 is-hidden"
+  >
+    <div
+      class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-sm shadow-2xl p-6 text-center transform transition-all"
+    >
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 mx-auto flex items-center justify-center mb-4">
+        <i data-lucide="log-out" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-lg font-bold text-white mb-2">
+        ยืนยันการออกจากระบบ?
+      </h3>
+      <p class="text-xs text-slate-400 leading-relaxed mb-6">
+        ข้อมูลความคืบหน้าการเรียนจะยังคงถูกบันทึกไว้อย่างปลอดภัยในเบราว์เซอร์นี้ คุณสามารถกลับมาเรียนต่อได้ทุกเมื่อ
+      </p>
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="closeLogoutModal()"
+          class="flex-1 py-2.5 px-4 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer border border-slate-700"
+        >
+          ยกเลิก
+        </button>
+        <button
+          type="button"
+          id="btn-confirm-logout"
+          onclick="performLogout()"
+          class="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition cursor-pointer shadow-lg shadow-rose-900/30 flex items-center justify-center gap-1.5"
+        >
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>ออกจากระบบ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- MODAL: รายงานผลการเรียนรู้ 60 วัน (Official Learning Progress Report) -->
+  <!-- ================================================================= -->
+  <div
+    id="modal-learning-report"
+    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/85 backdrop-blur-md transition-all duration-300 is-hidden overflow-y-auto"
+  >
+    <div
+      class="report-card bg-slate-900 border border-slate-700/80 rounded-3xl w-full max-w-4xl shadow-2xl p-5 sm:p-8 my-auto relative text-slate-100 max-h-[92vh] flex flex-col"
+    >
+      <!-- Report Header -->
+      <div class="flex items-start justify-between border-b border-white/10 pb-4 mb-5 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-600/30">
+            <i data-lucide="file-check-2" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase tracking-wider">
+                Official Math Progress Report
+              </span>
+              <span class="text-xs text-slate-400" id="report-date-text">วันที่: -</span>
+            </div>
+            <h3 class="text-lg sm:text-2xl font-bold text-white tracking-tight mt-0.5">
+              รายงานผลการเรียนรู้คณิตศาสตร์ 60 วัน
+            </h3>
+          </div>
+        </div>
+
+        <button
+          onclick="closeLearningReportModal()"
+          class="no-print p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+          title="ปิดหน้าต่าง"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Report Scrollable Body -->
+      <div class="overflow-y-auto flex-1 pr-1 space-y-5">
+        <!-- Student Profile Card in Report -->
+        <div class="bg-slate-800/60 rounded-2xl p-4 sm:p-5 border border-white/5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+          <div>
+            <span class="text-slate-400 block mb-1">ชื่อผู้เรียน (Student Name)</span>
+            <span id="report-profile-name" class="text-white font-semibold text-sm">สมชาย ใจดี</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block mb-1">อีเมลผู้ใช้งาน (Email)</span>
+            <span id="report-profile-email" class="text-slate-200 font-mono">student@example.com</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block mb-1">ระดับชั้น / สถาบัน</span>
+            <span id="report-profile-grade" class="text-slate-200">-</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block mb-1">หลักสูตรที่กำลังเรียน</span>
+            <span id="report-profile-plan" class="text-indigo-300 font-semibold">แผนปูพื้นฐานคณิตศาสตร์ (60 วัน)</span>
+          </div>
+        </div>
+
+        <!-- 4 Key Metrics Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-950/60 p-3.5 sm:p-4 rounded-2xl border border-slate-800 text-center">
+            <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider block mb-1">เรียนจบแล้ว</span>
+            <span id="report-stat-days" class="text-2xl sm:text-3xl font-extrabold text-indigo-400">0</span>
+            <span class="text-xs text-slate-400 font-light"> / 60 วัน</span>
+          </div>
+          <div class="bg-slate-950/60 p-3.5 sm:p-4 rounded-2xl border border-slate-800 text-center">
+            <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider block mb-1">ความสำเร็จ</span>
+            <span id="report-stat-percent" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0%</span>
+          </div>
+          <div class="bg-slate-950/60 p-3.5 sm:p-4 rounded-2xl border border-slate-800 text-center">
+            <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider block mb-1">เวลาเรียนสะสม</span>
+            <span id="report-stat-hours" class="text-2xl sm:text-3xl font-extrabold text-purple-400">0</span>
+            <span class="text-xs text-slate-400 font-light"> ชม.</span>
+          </div>
+          <div class="bg-slate-950/60 p-3.5 sm:p-4 rounded-2xl border border-slate-800 text-center">
+            <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider block mb-1">วันที่คงเหลือ</span>
+            <span id="report-stat-remaining" class="text-2xl sm:text-3xl font-extrabold text-amber-400">60</span>
+            <span class="text-xs text-slate-400 font-light"> วัน</span>
+          </div>
+        </div>
+
+        <!-- Overall Progress Bar in Report -->
+        <div class="bg-slate-950/40 p-4 rounded-2xl border border-slate-800/80">
+          <div class="flex items-center justify-between text-xs mb-2">
+            <span class="font-semibold text-slate-300">ความก้าวหน้าโดยรวมของหลักสูตร</span>
+            <span id="report-progress-label" class="font-bold text-indigo-400">0% (0 จาก 60 วัน)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-700/50">
+            <div id="report-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400 rounded-full w-0 transition-all duration-500"></div>
+          </div>
+        </div>
+
+        <!-- Category Breakdown (สาระเนื้อหาที่ผ่านแล้ว) -->
+        <div>
+          <h4 class="text-xs sm:text-sm font-bold text-slate-200 uppercase tracking-wider mb-3 flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4 text-indigo-400"></i>
+            <span>ความก้าวหน้าแยกตามหมวดหมู่เนื้อหา (Category Breakdown)</span>
+          </h4>
+          <div id="report-category-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Dynamically populated via renderLearningReport() -->
+          </div>
+        </div>
+
+        <!-- 60-Day Visual Checklist -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs sm:text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="grid" class="w-4 h-4 text-indigo-400"></i>
+              <span>ตารางสถานะบทเรียน 60 วัน (Day 1 - Day 60)</span>
+            </h4>
+            <span class="text-[11px] text-slate-400">
+              <span class="inline-block w-2.5 h-2.5 rounded bg-emerald-500 mr-1 align-middle"></span>เรียนจบแล้ว
+              <span class="inline-block w-2.5 h-2.5 rounded bg-slate-800 border border-slate-700 ml-2 mr-1 align-middle"></span>ยังไม่เรียน
+            </span>
+          </div>
+          <div id="report-days-grid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-1.5 p-3 rounded-2xl bg-slate-950/60 border border-slate-800 text-[11px] font-mono text-center">
+            <!-- Dynamically generated Day 1-60 chips -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Buttons (no-print) -->
+      <div class="no-print pt-4 mt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="syncReportToGoogleSheetsNow()"
+            id="btn-sync-report-sheets"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 shadow-md shadow-emerald-900/30 cursor-pointer"
+          >
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+            <span id="btn-sync-report-text">ซิงค์รายงานเข้า Google Sheets</span>
+          </button>
+          <button
+            type="button"
+            onclick="openGoogleSheetsSetupModal()"
+            class="px-3 py-2.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5 border border-slate-700 cursor-pointer"
+            title="ตั้งค่าและดูโค้ด Google Apps Script"
+          >
+            <i data-lucide="sheet" class="w-4 h-4 text-emerald-400"></i>
+            <span class="hidden sm:inline">ตั้งค่า Google Sheets</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-1.5 shadow-md shadow-indigo-900/30 cursor-pointer"
+          >
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>พิมพ์รายงาน / บันทึก PDF</span>
+          </button>
+          <button
+            type="button"
+            onclick="closeLearningReportModal()"
+            class="px-4 py-2.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 transition border border-slate-700 cursor-pointer"
+          >
+            ปิด
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- MODAL: การตั้งค่า GOOGLE SHEETS & โค้ด APPS SCRIPT                 -->
+  <!-- ================================================================= -->
+  <div
+    id="modal-sheets-setup"
+    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/85 backdrop-blur-md transition-all duration-300 is-hidden overflow-y-auto"
+  >
+    <div
+      class="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-2xl shadow-2xl p-5 sm:p-7 my-auto relative text-slate-100 max-h-[90vh] flex flex-col"
+    >
+      <div class="flex items-start justify-between border-b border-white/10 pb-4 mb-4 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-600/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
+            <i data-lucide="sheet" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">ตั้งค่าเชื่อมต่อ Google Sheets</h3>
+            <p class="text-xs text-slate-400">บันทึกข้อมูลสมาชิก และรายงานความคืบหน้ารวมในที่เดียว</p>
+          </div>
+        </div>
+        <button onclick="closeGoogleSheetsSetupModal()" class="p-1.5 text-slate-400 hover:text-white rounded-lg cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="overflow-y-auto flex-1 space-y-4 pr-1 text-xs text-slate-300">
+        <!-- URL Setting Box -->
+        <div class="bg-slate-950/60 p-4 rounded-2xl border border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="block font-semibold text-slate-200 text-xs">
+              Google Apps Script Web App URL:
+            </label>
+            <span id="sheets-badge-modal" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
+              ยังไม่ได้เชื่อมต่อ
+            </span>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input
+              type="url"
+              id="input-webapp-url"
+              class="glass-input flex-1 px-3 py-2.5 rounded-xl text-white font-mono text-xs outline-none"
+              placeholder="https://script.google.com/macros/s/.../exec"
+            />
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                id="btn-save-webapp-url"
+                onclick="saveCustomWebAppUrl()"
+                class="px-3.5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-xl text-xs transition cursor-pointer flex items-center gap-1.5"
+              >
+                <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                <span>บันทึก URL</span>
+              </button>
+              <button
+                type="button"
+                id="btn-test-connection"
+                onclick="testGoogleSheetsConnection()"
+                class="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-xl text-xs transition cursor-pointer flex items-center gap-1.5 shadow-sm"
+              >
+                <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                <span id="btn-test-connection-text">ทดสอบเชื่อมต่อ</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Test Connection Feedback Box -->
+          <div id="sheets-test-result" class="hidden"></div>
+
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            * หากยังไม่มี URL ให้ทำตามขั้นตอน 5 ข้อด้านล่างนี้เพื่อสร้างสเปรดชีตและรับ URL ฟรีทันที
+          </p>
+        </div>
+
+        <!-- 5 Simple Steps -->
+        <div class="space-y-2">
+          <h4 class="font-bold text-white text-sm">ขั้นตอนการติดตั้ง (ทำครั้งเดียว):</h4>
+          <ol class="list-decimal list-inside space-y-1.5 leading-relaxed text-slate-300">
+            <li>เปิด Google Sheets ใหม่ที่ <a href="https://sheets.new" target="_blank" class="text-indigo-400 underline font-medium">sheets.new</a></li>
+            <li>ไปที่เมนู <strong class="text-white">ส่วนขยาย (Extensions)</strong> &gt; <strong class="text-white">Apps Script</strong></li>
+            <li>ลบโค้ดเดิมทั้งหมดในไฟล์ แล้ววางโค้ดด้านล่างนี้ลงไป แล้วกด <strong class="text-white">บันทึก (Ctrl+S)</strong></li>
+            <li>กดปุ่ม <strong class="text-white">ทำให้ใช้งานได้ (Deploy)</strong> &gt; <strong class="text-white">การทำให้ใช้งานได้รายการใหม่ (New deployment)</strong> &gt; คลิกไอคอนฟันเฟืองเลือกประเภท <strong class="text-white">เว็บแอป (Web app)</strong></li>
+            <li>กำหนด <strong class="text-emerald-400">ผู้มีสิทธิ์เข้าถึง (Who has access): ทุกคน (Anyone)</strong> &lt;--- <span class="text-amber-300 font-semibold">ข้อนี้สำคัญมาก!</span> จากนั้นกด Deploy แล้วคัดลอก URL เว็บแอป มาวางในช่องด้านบนแล้วกด <em>"ทดสอบเชื่อมต่อ"</em></li>
+          </ol>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            <strong class="text-slate-200">เคย Deploy ไว้แล้ว?</strong> วางโค้ดใหม่ทับแล้วกด <strong class="text-white">Deploy &gt; Manage deployments</strong> &gt; ไอคอนดินสอ &gt; Version: <strong class="text-white">New version</strong> &gt; Deploy จะใช้ URL เดิมต่อได้เลย
+          </p>
+        </div>
+
+        <!-- Security note -->
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-200 leading-relaxed flex items-start gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+          <div>
+            <strong class="text-emerald-300">รหัสผ่านจะไม่ถูกเก็บเป็นข้อความธรรมดา</strong>
+            โค้ดด้านล่างเก็บเฉพาะ salted hash ตรวจรหัสผ่านที่ฝั่งเซิร์ฟเวอร์ จำกัดการลองรหัสผิด และใช้ token ยืนยันตัวตนตอนส่งรายงาน
+            หากชีตเดิมเคยเก็บรหัสผ่านแบบข้อความธรรมดา ให้ใช้เมนู <strong>ความปลอดภัย &gt; แปลงรหัสผ่านเดิมเป็น Hash</strong> ใน Google Sheets หนึ่งครั้ง
+          </div>
+        </div>
+
+        <!-- Apps Script Code block with Copy button -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-semibold text-slate-200">โค้ด Code.gs สำหรับ Google Apps Script (เวอร์ชัน 2.1: Salted Hash + token + จำกัดการลองผิด):</span>
+            <button
+              type="button"
+              onclick="copyAppsScriptCode()"
+              id="btn-copy-script"
+              class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-indigo-300 rounded-lg text-xs font-medium flex items-center gap-1 transition cursor-pointer"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span id="btn-copy-script-text">คัดลอกโค้ด</span>
+            </button>
+          </div>
+          <pre id="code-gs-block" class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-[11px] font-mono text-indigo-200/90 overflow-x-auto max-h-56 select-all">/**
+ * ====================================================================
+ * Math 60-Day — Google Apps Script Web App (เวอร์ชัน 2.1)
+ * ====================================================================
+ * จุดสำคัญด้านความปลอดภัย:
+ *  - ไม่เก็บรหัสผ่านแบบข้อความธรรมดา (plaintext) ลง Google Sheets
+ *  - เก็บเฉพาะ "salted hash" รูปแบบ sha256$รอบ$salt$hash (ถอดกลับไม่ได้)
+ *  - ตรวจสอบรหัสผ่านที่ฝั่งเซิร์ฟเวอร์เท่านั้น ฝั่งเบราว์เซอร์ไม่เคยได้รับ hash
+ *  - จำกัดจำนวนครั้งที่ล็อกอินผิด (กันการเดารหัสผ่าน)
+ *  - รองรับการอัปเกรดบัญชีเก่าที่เป็น plaintext ให้เป็น hash อัตโนมัติเมื่อล็อกอิน
+ *
+ * สิ่งที่เพิ่มในเวอร์ชัน 2.1:
+ *  - สมัคร/ล็อกอินสำเร็จจะได้ "token" กลับไป (อายุ 30 วัน เซ็นด้วย HMAC-SHA256)
+ *  - คำสั่ง report_progress และ login ต้องแนบ token ทุกครั้ง และระบบจะใช้
+ *    ชื่อ/อีเมลจาก token เท่านั้น จึงส่งรายงานแทนคนอื่นไม่ได้
+ *  - กัน formula injection ในช่องอีเมลด้วย (เดิมกันไว้ทุกช่องยกเว้นอีเมล)
+ *  - ไม่ส่ง action มา = error (เดิมจะบันทึกรายงานให้อัตโนมัติ)
+ *  - จำกัดค่าตัวเลขในรายงาน (0–60 วัน, 0–100%)
+ *  - กรณีไม่พบอีเมล ใช้เวลาตอบใกล้เคียงกับกรณีรหัสผิด (เดาอีเมลจากเวลาไม่ได้)
+ *  - ฟังก์ชันที่เรียกจากหน้า editor ไม่ error ตอนแสดงข้อความแจ้งเตือนแล้ว
+ *
+ * วิธีติดตั้ง / อัปเดต:
+ *  1) วางโค้ดนี้แทนของเดิมทั้งหมดในไฟล์ Code.gs แล้วกดบันทึก (Ctrl+S)
+ *  2) ถ้าเคย Deploy แล้ว: Deploy &gt; Manage deployments &gt; ไอคอนดินสอ
+ *       &gt; Version: New version &gt; Deploy   (ใช้ URL /exec เดิมต่อได้เลย)
+ *     ถ้ายังไม่เคย: Deploy &gt; New deployment &gt; Web app
+ *       - Execute as: Me
+ *       - Who has access: Anyone
+ *  3) ถ้าชีตเดิมเคยเก็บรหัสผ่านแบบ plaintext: เปิด Google Sheets
+ *       &gt; เมนู "ความปลอดภัย" &gt; "แปลงรหัสผ่านเดิมเป็น Hash"
+ *  4) หน้าเว็บต้องเก็บ token ที่ได้ตอนสมัคร/ล็อกอิน แล้วแนบไปกับ
+ *     report_progress และ login ทุกครั้ง (ดูไฟล์ frontend-token-patch.js)
+ * ====================================================================
+ */
+
+var API_VERSION = '2.1.0';
+
+var USERS_SHEET = 'Users';
+var LOGINS_SHEET = 'Logins';
+var REPORTS_SHEET = 'Progress_Reports';
+var ATTEMPTS_SHEET = 'Auth_Attempts';
+
+var USERS_HEADERS = [
+  'Timestamp', 'Full Name', 'Email', 'Password Hash',
+  'Grade/School', 'Target Goal', 'Last Updated'
+];
+
+/** จำนวนรอบการ hash (ยิ่งมากยิ่งปลอดภัยแต่ยิ่งช้า) */
+var PASSWORD_ITERATIONS = 1000;
+var MIN_PASSWORD_LENGTH = 8;
+var MAX_PASSWORD_LENGTH = 128;
+
+var MAX_FAILED_ATTEMPTS = 5;
+var ATTEMPT_WINDOW_MINUTES = 15;
+
+/** อายุของ token หลังล็อกอิน (วัน) */
+var SESSION_DAYS = 30;
+/** ชื่อคีย์ใน Script Properties ที่เก็บกุญแจลับสำหรับเซ็น token (สร้างให้อัตโนมัติ) */
+var SESSION_SECRET_KEY = 'SESSION_SECRET';
+
+/** จำนวนวันทั้งหมดของแผน ใช้จำกัดค่าที่ส่งมาในรายงาน */
+var TOTAL_DAYS = 60;
+
+/* ------------------------------------------------------------------ *
+ * Web app entry points
+ * ------------------------------------------------------------------ */
+
+function doGet(e) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var action = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action) ? String(e.parameter.action) : 'ping';
+
+    if (action !== 'ping') {
+      // ห้ามส่งรหัสผ่านมากับ URL (จะติดอยู่ใน log) — บังคับใช้ POST เท่านั้น
+      return json_({
+        status: 'error',
+        code: 'METHOD_NOT_ALLOWED',
+        message: 'กรุณาใช้ POST สำหรับการเข้าสู่ระบบ/สมัครสมาชิก'
+      });
+    }
+
+    return json_({
+      status: 'success',
+      action: 'ping',
+      apiVersion: API_VERSION,
+      message: 'เชื่อมต่อ Google Sheets สำเร็จเรียบร้อยแล้ว!',
+      spreadsheetName: ss.getName(),
+      passwordStorage: 'salted-hash',
+      timestamp: new Date()
+    });
+  } catch (error) {
+    return json_({ status: 'error', message: 'เกิดข้อผิดพลาดภายในระบบ' });
+  }
+}
+
+function doPost(e) {
+  try {
+    var data = parseBody_(e);
+    // ไม่มี action = ไม่รู้ว่าจะให้ทำอะไร → ตอบ error (ไม่เดาว่าเป็นการส่งรายงาน)
+    var action = String(data.action || '');
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    switch (action) {
+      case 'register':
+        return json_(registerUser_(ss, data));
+
+      case 'login_auth':
+        return json_(authenticateUser_(ss, data));
+
+      case 'login':
+        // บันทึกการเข้าใช้งาน (เช่น ตอนเลือกแผน) — ต้องมี token ที่ถูกต้อง
+        return json_(withSession_(data, function (session) {
+          logLogin_(ss, {
+            name: session.name,
+            email: session.email,
+            plan: data.plan,
+            userAgent: data.userAgent
+          });
+          return { status: 'success' };
+        }));
+
+      case 'report_progress':
+        // ส่งรายงานความคืบหน้า — ต้องมี token และใช้ชื่อ/อีเมลจาก token เท่านั้น
+        return json_(withSession_(data, function (session) {
+          saveReport_(ss, session, data);
+          return { status: 'success' };
+        }));
+
+      case 'ping':
+        return doGet(e);
+
+      default:
+        return json_(error_('UNKNOWN_ACTION', 'ไม่รู้จักคำสั่งนี้'));
+    }
+  } catch (error) {
+    // ไม่ส่งรายละเอียดข้อผิดพลาดภายในออกไปยัง client
+    return json_({ status: 'error', message: 'เกิดข้อผิดพลาดภายในระบบ' });
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Authentication
+ * ------------------------------------------------------------------ */
+
+function registerUser_(ss, data) {
+  var name = String(data.name || '').trim();
+  var email = normalizeEmail_(data.email);
+  var password = String(data.password || '');
+  var grade = String(data.grade || '').trim();
+  var target = String(data.target || '').trim();
+
+  if (!name) {
+    return error_('NAME_REQUIRED', 'กรุณากรอกชื่อ-นามสกุล');
+  }
+  if (!isValidEmail_(email)) {
+    return error_('INVALID_EMAIL', 'รูปแบบอีเมลไม่ถูกต้อง');
+  }
+  if (password.length &lt; MIN_PASSWORD_LENGTH) {
+    return error_('WEAK_PASSWORD', 'รหัสผ่านต้องมีความยาวอย่างน้อย ' + MIN_PASSWORD_LENGTH + ' ตัวอักษร');
+  }
+  if (password.length &gt; MAX_PASSWORD_LENGTH) {
+    return error_('WEAK_PASSWORD', 'รหัสผ่านยาวเกินกำหนด');
+  }
+
+  var sheet = getUsersSheet_(ss);
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(30000);
+  } catch (lockError) {
+    return error_('BUSY', 'ระบบกำลังทำงาน กรุณาลองใหม่อีกครั้ง');
+  }
+
+  try {
+    var values = sheet.getLastRow() &gt; 1 ? sheet.getDataRange().getValues() : [];
+    for (var i = 1; i &lt; values.length; i++) {
+      if (normalizeEmail_(values[i][2]) === email) {
+        return error_('EMAIL_EXISTS', 'อีเมลนี้ถูกใช้งานแล้ว');
+      }
+    }
+
+    // เก็บเฉพาะ hash — ไม่มีรหัสผ่านจริงลงในชีต
+    sheet.appendRow([
+      new Date(),
+      sanitizeCell_(name, '-'),
+      sanitizeCell_(email, '-'),
+      createPasswordHash_(password),
+      sanitizeCell_(grade, '-'),
+      sanitizeCell_(target, '-'),
+      new Date()
+    ]);
+  } finally {
+    lock.releaseLock();
+  }
+
+  return {
+    status: 'success',
+    apiVersion: API_VERSION,
+    token: createSessionToken_(email, name),
+    user: {
+      name: name,
+      email: email,
+      grade: grade || 'ผู้เรียนทั่วไป',
+      target: target || 'เรียนครบ 60 วัน'
+    }
+  };
+}
+
+function authenticateUser_(ss, data) {
+  var email = normalizeEmail_(data.email);
+  var password = String(data.password || '');
+  var genericError = error_('INVALID_CREDENTIALS', 'อีเมลหรือรหัสผ่านไม่ถูกต้อง');
+
+  if (!isValidEmail_(email) || !password || password.length &gt; MAX_PASSWORD_LENGTH) {
+    return genericError;
+  }
+
+  if (isRateLimited_(ss, email)) {
+    return error_('TOO_MANY_ATTEMPTS', 'พยายามเข้าสู่ระบบหลายครั้งเกินไป กรุณารอ ' + ATTEMPT_WINDOW_MINUTES + ' นาที');
+  }
+
+  var sheet = getUsersSheet_(ss);
+  var values = sheet.getLastRow() &gt; 1 ? sheet.getDataRange().getValues() : [];
+  var rowNumber = -1;
+  var row = null;
+
+  for (var i = 1; i &lt; values.length; i++) {
+    if (normalizeEmail_(values[i][2]) === email) {
+      rowNumber = i + 1;
+      row = values[i];
+      break;
+    }
+  }
+
+  if (!row) {
+    // คำนวณ hash ทิ้งไว้ ให้เวลาตอบใกล้เคียงกับกรณีมีบัญชีแต่รหัสผิด
+    hashPassword_(password, Utilities.base64Encode('math60-dummy-salt'), PASSWORD_ITERATIONS);
+    recordAttempt_(ss, email, false);
+    return genericError;
+  }
+
+  var result = verifyPassword_(password, row[3]);
+  if (!result.ok) {
+    recordAttempt_(ss, email, false);
+    return genericError;
+  }
+
+  // บัญชีเก่าที่เคยเก็บ plaintext: อัปเกรดเป็น hash ทันทีหลังล็อกอินสำเร็จ
+  if (result.legacy) {
+    sheet.getRange(rowNumber, 4).setValue(createPasswordHash_(password));
+    sheet.getRange(rowNumber, 7).setValue(new Date());
+  }
+
+  recordAttempt_(ss, email, true);
+  logLogin_(ss, { name: row[1], email: email, plan: data.plan, userAgent: data.userAgent });
+
+  return {
+    status: 'success',
+    apiVersion: API_VERSION,
+    token: createSessionToken_(email, row[1]),
+    user: {
+      name: row[1],
+      email: row[2],
+      grade: row[4],
+      target: row[5]
+    }
+  };
+}
+
+/* ------------------------------------------------------------------ *
+ * Session token (เซ็นด้วย HMAC ไม่ต้องเก็บลงชีต)
+ * รูปแบบ: &lt;ข้อมูล base64&gt;.&lt;ลายเซ็น base64&gt;
+ * ข้อมูลข้างในคือ { e: อีเมล, n: ชื่อ, x: เวลาหมดอายุ }
+ * ใครแก้ข้อมูลใน token ลายเซ็นจะไม่ตรง ระบบจะปฏิเสธทันที
+ * ------------------------------------------------------------------ */
+
+function withSession_(data, handler) {
+  var session = verifySessionToken_(data.token);
+  if (!session) {
+    return error_('UNAUTHORIZED', 'เซสชันหมดอายุหรือไม่ถูกต้อง กรุณาเข้าสู่ระบบใหม่');
+  }
+  return handler(session);
+}
+
+function createSessionToken_(email, name) {
+  var payload = JSON.stringify({
+    e: normalizeEmail_(email),
+    n: String(name || ''),
+    x: Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000
+  });
+  var body = Utilities.base64EncodeWebSafe(payload, Utilities.Charset.UTF_8);
+  return body + '.' + sign_(body);
+}
+
+function verifySessionToken_(token) {
+  token = String(token || '');
+  var dot = token.indexOf('.');
+  if (dot &lt;= 0 || dot === token.length - 1) return null;
+
+  var body = token.slice(0, dot);
+  var signature = token.slice(dot + 1);
+  if (!safeEquals_(sign_(body), signature)) return null;
+
+  try {
+    var json = Utilities.newBlob(Utilities.base64DecodeWebSafe(body)).getDataAsString('UTF-8');
+    var payload = JSON.parse(json);
+    if (!payload || !payload.e || !(Number(payload.x) &gt; Date.now())) return null;
+    return { email: normalizeEmail_(payload.e), name: String(payload.n || '') };
+  } catch (err) {
+    return null;
+  }
+}
+
+function sign_(text) {
+  return Utilities.base64EncodeWebSafe(
+    Utilities.computeHmacSha256Signature(text, getSessionSecret_())
+  );
+}
+
+function getSessionSecret_() {
+  var props = PropertiesService.getScriptProperties();
+  var secret = props.getProperty(SESSION_SECRET_KEY);
+  if (!secret) {
+    secret = Utilities.getUuid() + Utilities.getUuid() + Utilities.getUuid();
+    props.setProperty(SESSION_SECRET_KEY, secret);
+  }
+  return secret;
+}
+
+/**
+ * บังคับให้ทุกคนออกจากระบบ (เช่น สงสัยว่า token หลุด)
+ * เรียกจากเมนู "ความปลอดภัย" ใน Google Sheets หรือรันจาก editor ก็ได้
+ */
+function resetAllSessions() {
+  PropertiesService.getScriptProperties().deleteProperty(SESSION_SECRET_KEY);
+  notify_('ล้างเซสชันทั้งหมดแล้ว ผู้ใช้ทุกคนต้องเข้าสู่ระบบใหม่');
+}
+
+/* ------------------------------------------------------------------ *
+ * Password hashing helpers
+ * ------------------------------------------------------------------ */
+
+function createPasswordHash_(password) {
+  var salt = Utilities.base64Encode(Utilities.getUuid() + Utilities.getUuid());
+  var hash = hashPassword_(password, salt, PASSWORD_ITERATIONS);
+  return 'sha256$' + PASSWORD_ITERATIONS + '$' + salt + '$' + hash;
+}
+
+function hashPassword_(password, saltBase64, iterations) {
+  var salt = Utilities.base64Decode(saltBase64);
+  var passwordBytes = Utilities.newBlob(String(password)).getBytes();
+  var digest = Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256,
+    salt.concat(passwordBytes)
+  );
+  for (var i = 1; i &lt; iterations; i++) {
+    digest = Utilities.computeDigest(
+      Utilities.DigestAlgorithm.SHA_256,
+      digest.concat(salt)
+    );
+  }
+  return Utilities.base64Encode(digest);
+}
+
+function verifyPassword_(password, storedValue) {
+  var stored = String(storedValue || '');
+
+  if (stored.indexOf('sha256$') === 0) {
+    var parts = stored.split('$');
+    if (parts.length !== 4) {
+      return { ok: false, legacy: false };
+    }
+    var iterations = parseInt(parts[1], 10) || PASSWORD_ITERATIONS;
+    var actual = hashPassword_(password, parts[2], iterations);
+    return { ok: safeEquals_(actual, parts[3]), legacy: false };
+  }
+
+  // Legacy plaintext (เฉพาะบัญชีที่ยังไม่ได้ migrate)
+  if (!stored) {
+    return { ok: false, legacy: false };
+  }
+  return { ok: safeEquals_(String(password), stored), legacy: true };
+}
+
+function safeEquals_(a, b) {
+  a = String(a || '');
+  b = String(b || '');
+  if (a.length !== b.length) return false;
+  var diff = 0;
+  for (var i = 0; i &lt; a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Rate limiting
+ * ------------------------------------------------------------------ */
+
+function isRateLimited_(ss, email) {
+  var sheet = getAttemptsSheet_(ss);
+  if (sheet.getLastRow() &lt;= 1) return false;
+
+  var values = sheet.getDataRange().getValues();
+  var cutoff = Date.now() - ATTEMPT_WINDOW_MINUTES * 60 * 1000;
+  var failures = 0;
+
+  for (var i = 1; i &lt; values.length; i++) {
+    if (normalizeEmail_(values[i][1]) !== email) continue;
+    var success = values[i][2] === true || String(values[i][2]).toUpperCase() === 'TRUE';
+    if (success) {
+      failures = 0;
+      continue;
+    }
+    var when = values[i][0] instanceof Date ? values[i][0].getTime() : new Date(values[i][0]).getTime();
+    if (when &gt;= cutoff) failures++;
+  }
+
+  return failures &gt;= MAX_FAILED_ATTEMPTS;
+}
+
+function recordAttempt_(ss, email, success) {
+  var sheet = getAttemptsSheet_(ss);
+  sheet.appendRow([new Date(), sanitizeCell_(email, '-'), !!success]);
+
+  // เก็บประวัติไม่ให้ชีตบวมเกินไป
+  var lastRow = sheet.getLastRow();
+  if (lastRow &gt; 2000) {
+    sheet.deleteRows(2, lastRow - 1500);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Logging &amp; reports
+ * ------------------------------------------------------------------ */
+
+function logLogin_(ss, data) {
+  var sheet = getSheetWithHeaders_(ss, LOGINS_SHEET, [
+    'Timestamp', 'Full Name', 'Email', 'Plan', 'User Agent'
+  ]);
+  sheet.appendRow([
+    new Date(),
+    sanitizeCell_(data.name, '-'),
+    sanitizeCell_(data.email, '-'),
+    sanitizeCell_(data.plan, '-'),
+    sanitizeCell_(data.userAgent, '-')
+  ]);
+}
+
+/**
+ * session = ข้อมูลจาก token (ชื่อ/อีเมลที่ระบบยืนยันแล้ว)
+ * data    = ข้อมูลรายงานที่หน้าเว็บส่งมา (ไม่ใช้ชื่อ/อีเมลจากส่วนนี้)
+ */
+function saveReport_(ss, session, data) {
+  var sheet = getSheetWithHeaders_(ss, REPORTS_SHEET, [
+    'Timestamp', 'Full Name', 'Email', 'Plan', 'Completed (Days)',
+    'Percentage (%)', 'Completed Days List', 'Last Active'
+  ]);
+  sheet.appendRow([
+    new Date(),
+    sanitizeCell_(session.name, '-'),
+    sanitizeCell_(session.email, '-'),
+    sanitizeCell_(data.plan, '-'),
+    clampNumber_(data.completedCount, 0, TOTAL_DAYS),
+    clampNumber_(data.percentage, 0, 100),
+    sanitizeCell_(data.completedDaysList, '-'),
+    sanitizeCell_(data.lastActive || new Date().toISOString(), '-')
+  ]);
+}
+
+/* ------------------------------------------------------------------ *
+ * Sheet helpers
+ * ------------------------------------------------------------------ */
+
+function getUsersSheet_(ss) {
+  var sheet = ss.getSheetByName(USERS_SHEET);
+  if (!sheet) {
+    sheet = ss.insertSheet(USERS_SHEET);
+    sheet.appendRow(USERS_HEADERS);
+    return sheet;
+  }
+
+  if (sheet.getMaxColumns() &lt; USERS_HEADERS.length) {
+    sheet.insertColumnsAfter(
+      sheet.getMaxColumns(),
+      USERS_HEADERS.length - sheet.getMaxColumns()
+    );
+  }
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(USERS_HEADERS);
+  } else if (!String(sheet.getRange(1, 7).getDisplayValue()).trim()) {
+    sheet.getRange(1, 7).setValue('Last Updated');
+  }
+
+  return sheet;
+}
+
+function getAttemptsSheet_(ss) {
+  return getSheetWithHeaders_(ss, ATTEMPTS_SHEET, ['Timestamp', 'Email', 'Success']);
+}
+
+function getSheetWithHeaders_(ss, name, headers) {
+  var sheet = ss.getSheetByName(name) || ss.insertSheet(name);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(headers);
+  }
+  return sheet;
+}
+
+/* ------------------------------------------------------------------ *
+ * Migration: plaintext -&gt; hash
+ * ------------------------------------------------------------------ */
+
+/**
+ * รันครั้งเดียวหลังอัปเดตโค้ด (หรือใช้เมนู "ความปลอดภัย" ใน Google Sheets)
+ * ฟังก์ชันนี้จะแปลงรหัสผ่านเดิมทุกแถวให้เป็น hash และเปลี่ยนหัวคอลัมน์ D
+ */
+function migrateUserPasswordsToHashes() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = getUsersSheet_(ss);
+  var lastRow = sheet.getLastRow();
+  if (lastRow &lt;= 1) {
+    notify_('ยังไม่มีบัญชีผู้ใช้ในชีต');
+    return 0;
+  }
+
+  var values = sheet.getRange(2, 1, lastRow - 1, 7).getValues();
+  var changed = 0;
+
+  for (var i = 0; i &lt; values.length; i++) {
+    var stored = String(values[i][3] || '');
+    if (!stored || stored.indexOf('sha256$') === 0) continue;
+    sheet.getRange(i + 2, 4).setValue(createPasswordHash_(stored));
+    sheet.getRange(i + 2, 7).setValue(new Date());
+    changed++;
+  }
+
+  sheet.getRange(1, 4).setValue('Password Hash');
+  notify_(
+    'แปลงรหัสผ่านเป็น hash สำเร็จ ' + changed + ' บัญชี\n' +
+    'บัญชีที่เหลือเป็น hash อยู่แล้วจะไม่ถูกแก้ไข'
+  );
+  return changed;
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('ความปลอดภัย')
+    .addItem('แปลงรหัสผ่านเดิมเป็น Hash', 'migrateUserPasswordsToHashes')
+    .addItem('ตรวจสอบสถานะการเข้ารหัส', 'auditPasswordStorage')
+    .addSeparator()
+    .addItem('บังคับทุกคนออกจากระบบ', 'resetAllSessions')
+    .addToUi();
+}
+
+function auditPasswordStorage() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = getUsersSheet_(ss);
+  var lastRow = sheet.getLastRow();
+  var plaintext = 0;
+
+  if (lastRow &gt; 1) {
+    var values = sheet.getRange(2, 4, lastRow - 1, 1).getValues();
+    for (var i = 0; i &lt; values.length; i++) {
+      var stored = String(values[i][0] || '');
+      if (stored &amp;&amp; stored.indexOf('sha256$') !== 0) plaintext++;
+    }
+  }
+
+  notify_(
+    plaintext === 0
+      ? 'ปลอดภัยดี: บัญชีทั้งหมดเก็บรหัสผ่านเป็น salted hash แล้ว'
+      : 'พบรหัสผ่านแบบข้อความธรรมดา ' + plaintext + ' บัญชี\nกรุณารัน "แปลงรหัสผ่านเดิมเป็น Hash"'
+  );
+}
+
+/* ------------------------------------------------------------------ *
+ * Utilities
+ * ------------------------------------------------------------------ */
+
+function parseBody_(e) {
+  if (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) {
+    try {
+      return JSON.parse(e.postData.contents);
+    } catch (err) {
+      return (e &amp;&amp; e.parameter) || {};
+    }
+  }
+  return (e &amp;&amp; e.parameter) || {};
+}
+
+function normalizeEmail_(value) {
+  return String(value || '').toLowerCase().trim();
+}
+
+/**
+ * รับเฉพาะตัวอักษรที่อีเมลทั่วไปใช้ (a-z 0-9 . _ % + -)
+ * ตัด = ( ) " และช่องว่างออก เพื่อไม่ให้กลายเป็นสูตรใน Google Sheets
+ */
+function isValidEmail_(value) {
+  var text = String(value || '');
+  if (text.length &gt; 254) return false;
+  return /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(text);
+}
+
+/** กัน Formula Injection ใน Google Sheets */
+function sanitizeCell_(value, fallback) {
+  var text = (value === null || value === undefined) ? '' : String(value);
+  text = text.slice(0, 500);
+  if (!text) return fallback || '-';
+  if (/^[=+\-@]/.test(text)) {
+    text = "'" + text;
+  }
+  return text;
+}
+
+/** แปลงเป็นตัวเลขและบีบให้อยู่ในช่วง min–max (ค่าแปลก ๆ จะกลายเป็น min) */
+function clampNumber_(value, min, max) {
+  var n = Number(value);
+  if (!isFinite(n)) return min;
+  return Math.min(max, Math.max(min, n));
+}
+
+/** แสดงข้อความแจ้งเตือนใน Sheets ถ้าเปิดจากเมนู หรือเขียนลง log ถ้ารันจาก editor */
+function notify_(message) {
+  try {
+    SpreadsheetApp.getUi().alert(message);
+  } catch (err) {
+    Logger.log(message);
+  }
+}
+
+function error_(code, message) {
+  return { status: 'error', code: code, message: message };
+}
+
+function json_(payload) {
+  return ContentService
+    .createTextOutput(JSON.stringify(payload))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+      </div>
+
+      <div class="pt-4 mt-3 border-t border-white/10 flex items-center justify-end shrink-0">
+        <button
+          type="button"
+          onclick="closeGoogleSheetsSetupModal()"
+          class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-medium cursor-pointer"
+        >
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- TOAST NOTIFICATION CONTAINER                                      -->
+  <!-- ================================================================= -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-12 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900/95 border border-slate-700 shadow-2xl text-xs text-slate-200">
+    <i id="toast-icon" data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toast-message">บันทึกข้อมูลเรียบร้อย</span>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- JAVASCRIPT LOGIC                                                  -->
+  <!-- ================================================================= -->
+  <script>
+    /**
+     * ====================================================================
+     * การเชื่อมต่อ Google Sheets (หลังบ้าน)
+     * ====================================================================
+     * โค้ดหลังบ้าน (Code.gs เวอร์ชัน 2.1) อยู่ในไฟล์ apps-script/Code.gs
+     * และแสดงในหน้า "ตั้งค่า Google Sheets" ของเว็บนี้ให้กดคัดลอกได้
+     *
+     * ถ้าอยากให้ผู้ใช้ทุกคนบันทึกเข้าสเปรดชีตเดียวกันโดยไม่ต้องตั้งค่าเอง
+     * ให้ใส่ URL /exec ของตัวเองในตัวแปร DEFAULT_GOOGLE_WEB_APP_URL ด้านล่าง
+     * ====================================================================
+     */
+
+    // ตัวแปรสำหรับการเชื่อมต่อ Google Apps Script Web App URL
+    const DEFAULT_GOOGLE_WEB_APP_URL = "ใส่ลิงก์_Apps_Script_ที่นี่";
+    const STORAGE_KEY_CUSTOM_SHEETS_URL = "math_60day_custom_sheets_url";
+
+    // คีย์สำหรับบันทึกข้อมูลใน LocalStorage แยกแผนอย่างเด็ดขาด และระบบสมาชิก
+    const STORAGE_KEY_FOUNDATION = "math_60day_progress_foundation";
+    const STORAGE_KEY_ALEVEL = "math_60day_progress_alevel";
+    const STORAGE_KEY_USER_EMAIL = "math_60day_user_email";
+    const STORAGE_KEY_SELECTED_PLAN = "math_60day_selected_plan";
+    const STORAGE_KEY_USER_PROFILE = "math_60day_user_profile";
+    const STORAGE_KEY_USERS_DB = "math_60day_users_db";
+    const STORAGE_KEY_SESSION_TOKEN = "math_60day_session_token";
+
+    // บัญชีโหมดทดลอง (ไม่มีรหัสผ่าน และไม่ส่งข้อมูลเข้า Google Sheets)
+    const DEMO_EMAIL = "demo@math60.com";
+
+    // กติการหัสผ่าน (ให้ตรงกับ Code.gs ฝั่งเซิร์ฟเวอร์)
+    const MIN_PASSWORD_LENGTH = 8;
+    const MAX_PASSWORD_LENGTH = 128;
+
+    // จำนวนรอบ PBKDF2 สำหรับรหัสผ่านที่เก็บในเครื่อง (โหมด LocalStorage)
+    const LOCAL_PBKDF2_ITERATIONS = 150000;
+
+    // ฟังก์ชันดึง Google Web App URL ปัจจุบัน
+    function getActiveWebAppUrl() {
+      const customUrl = localStorage.getItem(STORAGE_KEY_CUSTOM_SHEETS_URL);
+      if (customUrl && customUrl.trim().startsWith("http")) {
+        return customUrl.trim();
+      }
+      return DEFAULT_GOOGLE_WEB_APP_URL;
+    }
+
+    // ตั้งค่า URL ของ Google Apps Script ไว้ถูกต้องหรือยัง
+    function isSheetsConfigured() {
+      const url = getActiveWebAppUrl();
+      return !!url && !url.includes("ใส่ลิงก์_Apps_Script_ที่นี่") && url.startsWith("https://script.google.com/macros/s/");
+    }
+
+    // token ที่ได้จากเซิร์ฟเวอร์ตอนสมัคร/ล็อกอิน (ใช้ยืนยันตัวตนตอนส่งรายงาน)
+    function getSessionToken() {
+      try {
+        return localStorage.getItem(STORAGE_KEY_SESSION_TOKEN) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function setSessionToken(token) {
+      try {
+        if (token) {
+          localStorage.setItem(STORAGE_KEY_SESSION_TOKEN, token);
+        } else {
+          localStorage.removeItem(STORAGE_KEY_SESSION_TOKEN);
+        }
+      } catch (e) {}
+    }
+
+    // สถานะ State ของแอปพลิเคชัน
+    let currentUserEmail = "";
+    let currentUserProfile = null;
+    let currentPlan = "foundation"; // 'foundation' | 'alevel'
+    let currentFilter = "all"; // 'all' | 'completed' | 'pending'
+    let currentViewingDay = null; // วันที่กำลังเปิดใน Modal
+
+    // ====================================================================
+    // ฐานข้อมูลวิดีโอและบทเรียน 60 วัน (Day 1 - Day 60) ทั้ง 2 แผน (อ้างอิงจากหลักสูตรจริง)
+    // ====================================================================
+
+    // 2.9 (1) แผนการเรียนรู้เพื่อปรับพื้นฐานคณิตศาสตร์ (60 วัน)
+    const SCHEDULE_CONFIG_FOUNDATION = [
+      {
+        range: [1, 3],
+        topic: "การบวก/ลบ/คูณ/หาร จำนวนเต็มและกฎเกณฑ์",
+        cat: "จำนวนเต็ม",
+        videoId: "XPNTfnCg3aY",
+        directUrl: "https://youtu.be/XPNTfnCg3aY",
+        desc: "ปูพื้นฐานการบวก ลบ คูณ หาร จำนวนเต็มอย่างแม่นยำ พร้อมกฎเครื่องหมายและลำดับการคำนวณ (Order of Operations)",
+        goals: [
+          "เข้าใจกฎเครื่องหมายบวกลบคูณหารอย่างแม่นยำ",
+          "ฝึกคำนวณตามลำดับวงเล็บและการคูณหารก่อนบวกลบ",
+          "ทำแบบฝึกหัดจำนวนเต็ม 5 ข้อโดยไม่ผิดเครื่องหมาย"
+        ]
+      },
+      {
+        range: [4, 6],
+        topic: "การบวก/ลบ/คูณ/หาร เศษส่วน และเศษส่วนซ้อน",
+        cat: "เศษส่วน",
+        videoId: "sJ4VepRwNVQ",
+        directUrl: "https://youtu.be/sJ4VepRwNVQ",
+        desc: "เรียนรู้เทคนิคการทำส่วนให้เท่ากัน การคูณและหารเศษส่วน และวิธีจัดการเศษส่วนซ้อนให้เข้าใจง่ายและรวดเร็ว",
+        goals: [
+          "เข้าใจการหา ค.ร.น. เพื่อบวกลบเศษส่วน",
+          "ฝึกการกลับเศษเป็นส่วนเพื่อหารเศษส่วนซ้อน",
+          "คำนวณโจทย์เศษส่วนซ้อนได้อย่างถูกต้อง"
+        ]
+      },
+      {
+        range: [7, 9],
+        topic: "การแปลงเศษส่วน-ทศนิยม",
+        cat: "ทศนิยม",
+        videoId: "pmp5mC7XedQ",
+        directUrl: "https://youtu.be/pmp5mC7XedQ",
+        desc: "เทคนิคการแปลงเศษส่วนเป็นทศนิยมซ้ำและทศนิยมไม่ซ้ำ พร้อมการแปลงทศนิยมกลับมาเป็นรูปเศษส่วนอย่างง่าย",
+        goals: [
+          "แปลงเศษส่วนเป็นทศนิยมด้วยวิธีตั้งหารและการทำส่วนเป็น 10, 100, 1000",
+          "เข้าใจสูตรแปลงทศนิยมซ้ำกลับเป็นเศษส่วน",
+          "ฝึกทำโจทย์การเปรียบเทียบค่าเศษส่วนและทศนิยม"
+        ]
+      },
+      {
+        range: [10, 12],
+        topic: "อัตราส่วน / การคูณไขว้ / การแบ่งอัตราส่วน",
+        cat: "อัตราส่วน",
+        videoId: "3JE8nLXdwUs",
+        directUrl: "https://youtu.be/3JE8nLXdwUs",
+        desc: "เรียนรู้เรื่องอัตราส่วนที่เท่ากัน เทคนิคการคูณไขว้แก้สมการ และการแบ่งปริมาณตามอัตราส่วนที่กำหนด",
+        goals: [
+          "เข้าใจความหมายของอัตราส่วนและสัดส่วน",
+          "ใช้หลักการคูณไขว้หาค่าตัวแปรที่หายไป",
+          "ฝึกแก้โจทย์ปัญหาการแบ่งเงินหรือสิ่งของตามอัตราส่วน"
+        ]
+      },
+      {
+        range: [13, 14],
+        topic: "ความหมายของร้อยละและการประยุกต์ใช้",
+        cat: "ร้อยละ & เปอร์เซ็นต์",
+        videoId: "3lkJaUpB7bk",
+        directUrl: "https://youtu.be/3lkJaUpB7bk",
+        desc: "เจาะลึกความหมายของร้อยละ การคำนวณหากำไร ขาดทุน ส่วนลด และการประยุกต์ใช้ในโจทย์คณิตศาสตร์จริง",
+        goals: [
+          "แปลงระหว่างเศษส่วน ทศนิยม และร้อยละได้อย่างคล่องแคล่ว",
+          "คำนวณราคาสินค้าเมื่อลดราคา และหากำไร-ขาดทุน",
+          "แก้โจทย์ปัญหาร้อยละประยุกต์ 3-5 ข้อ"
+        ]
+      },
+      {
+        range: [15, 17],
+        topic: "ห.ร.ม. และ ค.ร.น.",
+        cat: "ทฤษฎีจำนวน",
+        playlistId: "PLyAz8NcVtJnAf8BDp7_u2-rjHMZlnCY7c",
+        directUrl: "https://www.youtube.com/playlist?list=PLyAz8NcVtJnAf8BDp7_u2-rjHMZlnCY7c",
+        desc: "รวมคลิปชุดห.ร.ม. และ ค.ร.น. ทั้งวิธีแยกตัวประกอบและการตั้งหารสั้น พร้อมโจทย์ปัญหาประยุกต์เวลารถออกพร้อมกันหรือตัดกระดาษ",
+        goals: [
+          "หา ห.ร.ม. และ ค.ร.น. ด้วยวิธีตั้งหารสั้นได้อย่างรวดเร็ว",
+          "เข้าใจความสัมพันธ์: ผลคูณเลขสองจำนวน = ห.ร.ม. × ค.ร.น.",
+          "แก้โจทย์ปัญหาประยุกต์ ห.ร.ม. และ ค.ร.น."
+        ]
+      },
+      {
+        range: [18, 19],
+        topic: "สมบัติของเลขยกกำลัง",
+        cat: "เลขยกกำลัง",
+        videoId: "Gg1I22MYt8c",
+        directUrl: "https://youtu.be/Gg1I22MYt8c",
+        desc: "ทำความเข้าใจสมบัติเลขยกกำลัง ฐานเหมือนกันคูณหารกัน กำลังซ้อนกำลัง และเลขยกกำลังที่เลขชี้กำลังเป็นลบหรือศูนย์",
+        goals: [
+          "จำและใช้สมบัติเลขยกกำลังทั้ง 7 ข้อได้อย่างแม่นยำ",
+          "จัดรูปพจน์ที่ซับซ้อนให้มีเลขชี้กำลังเป็นบวก",
+          "ฝึกทำโจทย์เลขยกกำลังเบื้องต้น"
+        ]
+      },
+      {
+        range: [20, 21],
+        topic: "รากที่สองและรากที่สาม",
+        cat: "กรณฑ์และราก",
+        videoId: "TP_JlKz4KiM",
+        directUrl: "https://youtu.be/TP_JlKz4KiM",
+        desc: "ความหมายของค่าหลักของรากที่สอง รากที่สาม การถอดรูท และการบวกลบคูณหารพจน์ติดกรณฑ์ (Surds)",
+        goals: [
+          "ถอดรากที่สองและรากที่สามของจำนวนเต็มได้",
+          "บวกลบคูณหารพจน์ติดกรณฑ์ (รูท)",
+          "สังยุค (Conjugate) เพื่อทำให้ส่วนไม่ติดรูท"
+        ]
+      },
+      {
+        range: [22, 25],
+        topic: "การบวก/ลบ เอกนาม / การคูณและการกระจายตัว",
+        cat: "เอกนามและพหุนาม",
+        videoId: "o_3VPSraF1Y",
+        directUrl: "https://youtu.be/o_3VPSraF1Y",
+        desc: "พื้นฐานพีชคณิต การรวมพจน์ที่คล้ายกัน การคูณพหุนามด้วยสมบัติการแจกแจง และการจัดรูปพหุนาม",
+        goals: [
+          "แยกแยะเอกนามที่คล้ายกันและบวกลบได้ถูกต้อง",
+          "ใช้สมบัติการแจกแจงคูณพหุนามเข้าทุกพจน์",
+          "จัดรูปพหุนามจากดีกรีมากไปน้อย"
+        ]
+      },
+      {
+        range: [26, 30],
+        topic: "การดึงตัวร่วม / การแยกตัวประกอบพหุนามดีกรีสอง",
+        cat: "การแยกตัวประกอบ",
+        videoId: "UN9DqexjOtA",
+        directUrl: "https://youtu.be/UN9DqexjOtA",
+        desc: "หัวใจสำคัญของพีชคณิต: การดึงตัวประกอบร่วม และเทคนิคแยกตัวประกอบ 2 วงเล็บ (ax² + bx + c)",
+        goals: [
+          "หาตัวร่วมและดึงตัวประกอบร่วมได้อย่างสมบูรณ์",
+          "แยกตัวประกอบพหุนามดีกรีสองแบบ 2 วงเล็บได้คล่อง",
+          "ตรวจคำตอบด้วยการคูณกระจายกลับ"
+        ]
+      },
+      {
+        range: [31, 32],
+        topic: "การแยกตัวประกอบ (ผลต่างกำลังสอง)",
+        cat: "การแยกตัวประกอบ",
+        videoId: "n3kr8KexwOc",
+        directUrl: "https://youtu.be/n3kr8KexwOc",
+        desc: "สูตรผลต่างกำลังสอง: หน้า² - หลัง² = (หน้า - หลัง)(หน้า + หลัง) พร้อมตัวอย่างโจทย์ประยุกต์ที่มีพจน์ซ้อน",
+        goals: [
+          "ท่องจำและเข้าใจที่มาของสูตรผลต่างกำลังสอง",
+          "มองก้อนพหุนามออกในรูป หน้า² - หลัง²",
+          "แยกตัวประกอบโจทย์ผลต่างกำลังสอง 5 ข้อ"
+        ]
+      },
+      {
+        range: [33, 34],
+        topic: "การแยกตัวประกอบ (กำลังสองสมบูรณ์)",
+        cat: "การแยกตัวประกอบ",
+        videoId: "4PkjjLGVOSE",
+        directUrl: "https://youtu.be/4PkjjLGVOSE",
+        desc: "สูตรกำลังสองสมบูรณ์: (น + ล)² และ (น - ล)² เทคนิคการจัดรูปบวกเข้าลบออก และการแก้โจทย์พหุนาม",
+        goals: [
+          "เข้าใจโครงสร้าง: หน้า² ± 2หน้าหลัง + หลัง²",
+          "ฝึกแปลงพหุนามกลับเป็นรูปกำลังสองสมบูรณ์",
+          "ทำโจทย์ฝึกหัดกำลังสองสมบูรณ์"
+        ]
+      },
+      {
+        range: [35, 37],
+        topic: "การแก้สมการเชิงเส้นตัวแปรเดียว",
+        cat: "สมการเชิงเส้น",
+        videoId: "MOqSq1e_GFY",
+        directUrl: "https://youtu.be/MOqSq1e_GFY",
+        desc: "หลักการแก้สมการ การย้ายข้างตัวแปรและตัวเลข การตรวจคำตอบ และการแก้โจทย์ปัญหาในชีวิตประจำวัน",
+        goals: [
+          "แก้สมการเชิงเส้นตัวแปรเดียวด้วยหลักการย้ายข้างที่ถูกต้อง",
+          "จัดการสมการที่มีวงเล็บและเศษส่วน",
+          "ตรวจคำตอบโดยการแทนค่ากลับในสมการตั้งต้น"
+        ]
+      },
+      {
+        range: [38, 40],
+        topic: "การแก้ระบบสมการเชิงเส้นสองตัวแปร",
+        cat: "ระบบสมการ",
+        videoId: "uQMH8C6IZKo",
+        directUrl: "https://youtu.be/uQMH8C6IZKo",
+        desc: "เทคนิคกำจัดตัวแปร (Elimination) และเทคนิคแทนค่าตัวแปร (Substitution) เพื่อหาระบบสมการ 2 ตัวแปร",
+        goals: [
+          "แก้ระบบสมการโดยการทำให้สัมประสิทธิ์เท่ากันแล้วกำจัดตัวแปร",
+          "แก้ระบบสมการด้วยวิธีแทนค่าตัวแปรหนึ่งในอีกตัวแปร",
+          "แก้โจทย์ปัญหาระบบสมการเชิงเส้น 2 ตัวแปร"
+        ]
+      },
+      {
+        range: [41, 43],
+        topic: "สมการและอสมการ (หลักการย้ายข้าง/คูณ/หาร ทั้งสองข้าง)",
+        cat: "สมการและอสมการ",
+        videoId: "We8Hs6IEL2g",
+        directUrl: "https://youtu.be/We8Hs6IEL2g",
+        desc: "เปรียบเทียบข้อเหมือนและต่างระหว่างสมการกับอสมการ กฎเหล็กเมื่อคูณหรือหารด้วยจำนวนลบต้องกลับเครื่องหมาย",
+        goals: [
+          "เข้าใจเครื่องหมาย <, >, ≤, ≥ และ ≠",
+          "ระวังเป็นพิเศษเมื่อคูณหรือหารด้วยค่าติดลบต้องกลับเครื่องหมายอสมการ",
+          "เขียนคำตอบบนเส้นจำนวนได้อย่างถูกต้อง"
+        ]
+      },
+      {
+        range: [44, 45],
+        topic: "อสมการ (ต่อ)",
+        cat: "อสมการ",
+        videoId: "esOx2_C_LYw",
+        directUrl: "https://youtu.be/esOx2_C_LYw",
+        desc: "เจาะลึกการแก้อสมการเชิงเส้นที่มีหลายช่วง การเขียนช่วงคำตอบ (ช่วงเปิด ช่วงปิด) และการประยุกต์โจทย์ปัญหา",
+        goals: [
+          "เขียนช่วงคำตอบในรูปแบบสัญลักษณ์ช่วง (a, b] และเส้นจำนวน",
+          "แก้อสมการแบบสองช่วง (เช่น a < x ≤ b)",
+          "ทำโจทย์ปัญหาอสมการในชีวิตประจำวัน"
+        ]
+      },
+      {
+        range: [46, 48],
+        topic: "คู่อันดับและกราฟ / ระบบพิกัดฉาก / ความชันสมการเส้นตรง",
+        cat: "เรขาคณิตวิเคราะห์",
+        videoId: "B7Is0u0wooc",
+        directUrl: "https://youtu.be/B7Is0u0wooc",
+        desc: "ระบบพิกัดฉาก (x, y) จตุภาคทั้ง 4 การลงจุดคู่อันดับ และความหมายของความชัน (Slope: m = Δy/Δx)",
+        goals: [
+          "ระบุพิกัดและพล็อตจุดบนระนาบแกน X-Y ได้แม่นยำ",
+          "คำนวณหาความชัน (m) จากจุดสองจุดที่กำหนด",
+          "บอกทิศทางของเส้นตรงจากเครื่องหมายของความชัน"
+        ]
+      },
+      {
+        range: [49, 51],
+        topic: "กราฟเส้นตรง (ความชัน/จุดตัดแกน)",
+        cat: "เรขาคณิตวิเคราะห์",
+        videoId: "83mE9O2r5Og",
+        directUrl: "https://youtu.be/83mE9O2r5Og",
+        desc: "รูปมาตรฐานของสมการเส้นตรง y = mx + c การหาจุดตัดแกน X (แทน y=0) และจุดตัดแกน Y (แทน x=0)",
+        goals: [
+          "จัดรูปสมการเส้นตรงให้อยู่ในรูป y = mx + c",
+          "หาจุดตัดแกน X และจุดตัดแกน Y ได้ทันที",
+          "วาดกราฟเส้นตรงจากสมการได้อย่างรวดเร็ว"
+        ]
+      },
+      {
+        range: [52, 54],
+        topic: "กราฟพาราโบลาเบื้องต้น",
+        cat: "พาราโบลา",
+        videoId: "ENrx6oI2kxc",
+        directUrl: "https://youtu.be/ENrx6oI2kxc",
+        desc: "สมการพาราโบลา y = ax² + bx + c การสังเกตกราฟหงายหรือคว่ำ จุดยอด (Vertex) แกนสมมาตร และค่าสูงสุด/ต่ำสุด",
+        goals: [
+          "จำแนกกราฟหงาย (a > 0) และกราฟคว่ำ (a < 0)",
+          "หาพิกัดจุดยอด (h, k) ของพาราโบลา",
+          "ระบุค่าต่ำสุดหรือสูงสุดของฟังก์ชันกำลังสอง"
+        ]
+      },
+      {
+        range: [55, 57],
+        topic: "พื้นฐานเรขาคณิต (พีทาโกรัส / สูตรพื้นที่ / สูตรปริมาตร)",
+        cat: "เรขาคณิต",
+        videoId: "zI9nNqVVia8",
+        directUrl: "https://youtu.be/zI9nNqVVia8",
+        desc: "สรุปสูตรเรขาคณิตสำคัญ: ทฤษฎีบทพีทาโกรัส c² = a² + b² สูตรพื้นที่รูปทรงต่างๆ และสูตรปริมาตรทรงกระบอก ปริซึม กรวย",
+        extraVideos: [
+          { label: "วิดีโอ 1: ทฤษฎีบทพีทาโกรัสและพื้นที่", embedUrl: "https://www.youtube-nocookie.com/embed/zI9nNqVVia8?rel=0", directUrl: "https://youtu.be/zI9nNqVVia8" },
+          { label: "วิดีโอ 2: สูตรพื้นที่และปริมาตรทรงเรขาคณิต", embedUrl: "https://www.youtube-nocookie.com/embed/q-hWoIjgmqA?rel=0", directUrl: "https://youtu.be/q-hWoIjgmqA" }
+        ],
+        goals: [
+          "ใช้ทฤษฎีบทพีทาโกรัสหาความยาวด้านสามเหลี่ยมมุมฉาก",
+          "จำและใช้สูตรพื้นที่สามเหลี่ยม สี่เหลี่ยม วงกลม",
+          "คำนวณปริมาตรทรงกระบอก ปริซึม กรวย พีระมิด"
+        ]
+      },
+      {
+        range: [58, 59],
+        topic: "ตรีโกณมิติเบื้องต้น",
+        cat: "ตรีโกณมิติ",
+        videoId: "L6BKJ82-96w",
+        directUrl: "https://youtu.be/L6BKJ82-96w",
+        desc: "อัตราส่วนตรีโกณมิติในสามเหลี่ยมมุมฉาก sin cos tan (ข้ามฉาก ชิดฉาก ข้ามชิด) มุมมาตรฐาน 30°, 45°, 60° พร้อมวิธีใช้นิ้วมือ",
+        goals: [
+          "จำนิยาม sin = ข้าม/ฉาก, cos = ชิด/ฉาก, tan = ข้าม/ชิด",
+          "หาค่าอัตราส่วนมุม 30°, 45°, 60° ได้แม่นยำ",
+          "นำไปประยุกต์หาความสูงและระยะทางเบื้องต้น"
+        ]
+      },
+      {
+        range: [60, 60],
+        topic: "ทบทวนพื้นฐานคณิตศาสตร์ครบทุกมิติ",
+        cat: "ทบทวนภาพรวม",
+        playlistId: "PLyAz8NcVtJnCSyTi2B7SJm5FleEdUUmry",
+        directUrl: "https://youtube.com/playlist?list=PLyAz8NcVtJnCSyTi2B7SJm5FleEdUUmry",
+        desc: "วันสุดท้ายของการปูพื้นฐาน! ทบทวนรวบยอดสูตรและคอนเซปต์สำคัญทั้งหมดจาก Day 1-59 เพื่อเตรียมพร้อมต่อยอดสู่ ม.ปลาย",
+        extraVideos: [
+          { label: "เพลย์ลิสต์ทบทวน 1: ตะลุยพื้นฐาน ม.ต้น", embedUrl: "https://www.youtube-nocookie.com/embed/videoseries?list=PLyAz8NcVtJnCSyTi2B7SJm5FleEdUUmry", directUrl: "https://youtube.com/playlist?list=PLyAz8NcVtJnCSyTi2B7SJm5FleEdUUmry" },
+          { label: "เพลย์ลิสต์ทบทวน 2: คลังข้อสอบเตรียม ม.ปลาย", embedUrl: "https://www.youtube-nocookie.com/embed/videoseries?list=PLB_UteUp7DMtpYPPkVDqKlRKJxqt6EMuc", directUrl: "https://youtube.com/playlist?list=PLB_UteUp7DMtpYPPkVDqKlRKJxqt6EMuc" }
+        ],
+        goals: [
+          "ทบทวนจุดแข็งและจุดที่ยังต้องฝึกซ้ำจาก Day 1-59",
+          "สรุป Mind Map สูตรคณิตศาสตร์พื้นฐานทั้งหมด",
+          "ยินดีด้วย! คุณสำเร็จหลักสูตรปูพื้นฐาน 60 วันเรียบร้อยแล้ว"
+        ]
+      }
+    ];
+
+    // 2.9 (2) แผนการเรียนรู้และเตรียมสอบ A-Level คณิตศาสตร์ประยุกต์ 1 (60 วัน)
+    const SCHEDULE_CONFIG_ALEVEL = [
+      {
+        range: [1, 1],
+        topic: "เซต (Day 1 - สรุปเนื้อหาและแนวคิดสำคัญ)",
+        cat: "เซต",
+        videoId: "yamUTkGFN8c",
+        directUrl: "https://www.youtube.com/live/yamUTkGFN8c",
+        desc: "เจาะลึกเนื้อหาเซตระดับสอบ A-Level แผนภาพเวนน์-ออยเลอร์ เพาเวอร์เซต และการดำเนินการทางเซต",
+        extraVideos: [
+          { label: "วิดีโอ 1: Live ติวเซต A-Level", embedUrl: "https://www.youtube-nocookie.com/embed/yamUTkGFN8c?rel=0", directUrl: "https://www.youtube.com/live/yamUTkGFN8c" },
+          { label: "วิดีโอ 2: สรุปเข้มเนื้อหาเซต", embedUrl: "https://www.youtube-nocookie.com/embed/6_Jfm1SDT4I?rel=0", directUrl: "https://youtu.be/6_Jfm1SDT4I" }
+        ],
+        goals: ["เข้าใจสับเซตและเพาเวอร์เซตลึกซึ้ง", "ใช้สูตร n(A ∪ B ∪ C) ได้อย่างถูกต้อง", "ฝึกทำโจทย์เซตข้อสอบจริง 3 ข้อ"]
+      },
+      {
+        range: [2, 2],
+        topic: "เซต (Day 2 - ตะลุยโจทย์ข้อสอบจริง A-Level)",
+        cat: "เซต",
+        videoId: "zGGBAteyO3U",
+        directUrl: "https://youtu.be/zGGBAteyO3U",
+        desc: "ฝึกทำโจทย์เซตระดับสนามสอบจริง ข้อสอบคณิตประยุกต์ 1 ย้อนหลัง พร้อมเทคนิคการวาดแผนภาพ 3 วงให้ไว",
+        goals: ["วิเคราะห์โจทย์เซตประยุกต์ 3 วง", "ใช้เทคนิคสมมติตัวแปร x ในบริเวณที่ซ้อนทับกัน", "เก็บคะแนนเต็มในข้อสอบเซต"]
+      },
+      {
+        range: [3, 3],
+        topic: "ตรรกศาสตร์ (Day 3 - ประพจน์และการเชื่อมประพจน์)",
+        cat: "ตรรกศาสตร์",
+        videoId: "szUr_qvuPRc",
+        directUrl: "https://youtu.be/szUr_qvuPRc",
+        desc: "ตรรกศาสตร์ขั้นพื้นฐานสู่ระดับสอบ: การเชื่อมประพจน์ ตารางค่าความจริง และสัจนิรันดร์",
+        goals: ["จำตารางค่าความจริง และ หรือ ถ้า...แล้ว ก็ต่อเมื่อ ได้แม่นยำ", "ตรวจสัจนิรันดร์ด้วยวิธีข้อขัดแย้ง", "ฝึกทำโจทย์ตรรกศาสตร์ A-Level"]
+      },
+      {
+        range: [4, 4],
+        topic: "ตรรกศาสตร์ (Day 4 - สมมูล นิเสธ และตัวบ่งปริมาณ)",
+        cat: "ตรรกศาสตร์",
+        videoId: "JnFLLTBy_hY",
+        directUrl: "https://youtu.be/JnFLLTBy_hY",
+        desc: "เจาะลึกรูปแบบสมมูลสำคัญ p → q ≡ ~p ∨ q, กฎเดอมอร์แกน และข้อสอบตัวบ่งปริมาณ For All / For Some",
+        goals: ["จำรูปแบบสมมูลที่ออกสอบบ่อยได้อย่างแม่นยำ", "หานิเสธของประโยคที่มีตัวบ่งปริมาณ", "ตะลุยโจทย์ตรรกศาสตร์ข้อสอบจริง"]
+      },
+      {
+        range: [5, 5],
+        topic: "จำนวนจริง (Day 5 - ระบบจำนวนจริงและทฤษฎีเศษเหลือ)",
+        cat: "จำนวนจริง",
+        videoId: "0t_jjrHbZ1Y",
+        directUrl: "https://youtu.be/0t_jjrHbZ1Y",
+        desc: "สรุปโครงสร้างระบบจำนวนจริง สมบัติการเท่ากัน ทฤษฎีบทเศษเหลือ และทฤษฎีบทตัวประกอบในการแยกตัวประกอบพหุนามดีกรีสูง",
+        goals: ["ใช้ทฤษฎีเศษเหลือหาเศษโดยไม่ต้องตั้งหารยาว", "หารสังเคราะห์เพื่อแยกตัวประกอบพหุนาม", "ฝึกทำโจทย์จำนวนจริง A-Level"]
+      },
+      {
+        range: [6, 6],
+        topic: "จำนวนจริง (Day 6 - อสมการพหุนามและค่าสัมบูรณ์)",
+        cat: "จำนวนจริง",
+        videoId: "XVI_e7wy2QM",
+        directUrl: "https://youtu.be/XVI_e7wy2QM",
+        desc: "เทคนิคการแก้อสมการพหุนามบนเส้นจำนวน (+ - +), การแก้อสมการเศษส่วนพหุนาม และสมการ/อสมการค่าสัมบูรณ์",
+        goals: ["แก้อสมการเศษส่วนพหุนามโดยห้ามคูณไขว้ตัวแปร", "แก้โจทย์ค่าสัมบูรณ์ด้วยการยกกำลังสองหรือแยกกรณี", "ฝึกทำข้อสอบจำนวนจริงย้อนหลัง"]
+      },
+      {
+        range: [7, 7],
+        topic: "ความสัมพันธ์และฟังก์ชัน (Day 7 - โดเมนและเรนจ์)",
+        cat: "ฟังก์ชัน",
+        videoId: "i7bdq4HCfOU",
+        directUrl: "https://youtu.be/i7bdq4HCfOU",
+        desc: "การหาโดเมนและเรนจ์ของฟังก์ชันในรูปแบบต่างๆ เศษส่วนติดรูท ค่าสัมบูรณ์ และการทดสอบฟังก์ชัน 1-1",
+        goals: ["หาโดเมนโดยตั้งเงื่อนไขส่วนไม่เท่ากับ 0 และในรูท ≥ 0", "หาเรนจ์ด้วยการจัดรูป x ในเทอมของ y", "ทำโจทย์โดเมน-เรนจ์ข้อสอบจริง"]
+      },
+      {
+        range: [8, 8],
+        topic: "ความสัมพันธ์และฟังก์ชัน (Day 8 - ฟังก์ชันประกอบและอินเวอร์ส)",
+        cat: "ฟังก์ชัน",
+        videoId: "E2TgT11PLOk",
+        directUrl: "https://youtu.be/E2TgT11PLOk",
+        desc: "ฟังก์ชันคอมโพสิท (f o g)(x) อินเวอร์สของฟังก์ชัน f⁻¹(x) และการแก้สมการฟังก์ชันแนว A-Level",
+        goals: ["หา (f o g)(x) และตรวจสอบโดเมนของ f o g", "หาฟังก์ชันอินเวอร์สและการสะท้อนข้ามเส้นตรง y = x", "แก้โจทย์ฟังก์ชันคอมโพสิท A-Level"]
+      },
+      {
+        range: [9, 9],
+        topic: "เมทริกซ์ (Day 9 - การดำเนินการและดีเทอร์มิแนนต์)",
+        cat: "เมทริกซ์",
+        videoId: "q3MoiGEV8Oo",
+        directUrl: "https://youtu.be/q3MoiGEV8Oo",
+        desc: "การบวก ลบ และคูณเมทริกซ์ สมบัติการสลับที่ (AB ≠ BA) และการหาดีเทอร์มิแนนต์ (Det) 2x2, 3x3",
+        goals: ["คูณเมทริกซ์ได้อย่างถูกต้องและรวดเร็ว", "หา Det 2x2 และ 3x3 พร้อมสมบัติ Det ที่ออกสอบบ่อย", "ฝึกทำโจทย์เมทริกซ์เบื้องต้น"]
+      },
+      {
+        range: [10, 10],
+        topic: "เมทริกซ์ (Day 10 - เมทริกซ์ผกผันและระบบสมการ)",
+        cat: "เมทริกซ์",
+        videoId: "msFxOSxgLFQ",
+        directUrl: "https://youtu.be/msFxOSxgLFQ",
+        desc: "ไมเนอร์ โคแฟกเตอร์ เมทริกซ์ผูกพัน (Adjoint) เมทริกซ์ผกผัน (A⁻¹) และการแก้ระบบสมการด้วยกฎของคราเมอร์และการดำเนินการตามแถว (Row Operation)",
+        extraVideos: [
+          { label: "วิดีโอ 1: เมทริกซ์ตอน 2", embedUrl: "https://www.youtube-nocookie.com/embed/msFxOSxgLFQ?rel=0", directUrl: "https://youtu.be/msFxOSxgLFQ" },
+          { label: "วิดีโอ 2: ตะลุยโจทย์เมทริกซ์ A-Level", embedUrl: "https://www.youtube-nocookie.com/embed/K8t6G_XQWyE?rel=0", directUrl: "https://youtu.be/K8t6G_XQWyE" }
+        ],
+        goals: ["หาอินเวอร์ส A⁻¹ ด้วยสูตร adj(A)/det(A)", "แก้ระบบสมการเชิงเส้นโดยใช้กฎของคราเมอร์", "ฝึกทำโจทย์เมทริกซ์ A-Level"]
+      },
+      {
+        range: [11, 12],
+        topic: "พักทบทวนบทเรียน (Day 1-10: เซต, ตรรกศาสตร์, จำนวนจริง, ฟังก์ชัน, เมทริกซ์)",
+        cat: "พักทบทวน",
+        videoId: "0t_jjrHbZ1Y",
+        directUrl: "https://youtu.be/0t_jjrHbZ1Y",
+        desc: "วันพักทบทวนเนื้อหา 5 บทแรกที่ได้เรียนมา เก็บตกข้อที่ทำผิด สรุปสูตรและข้อควรระวังเพื่อความแม่นยำ",
+        goals: ["ทบทวนสูตรและข้อสังเกตเรื่องเซต ตรรกศาสตร์ จำนวนจริง ฟังก์ชัน เมทริกซ์", "ทำโจทย์ทบทวน 5-10 ข้อในบทที่รู้สึกยังไม่มั่นใจ", "เตรียมความพร้อมสำหรับบท Expo-Log และเรขาคณิตวิเคราะห์"]
+      },
+      {
+        range: [13, 14],
+        topic: "เอกซ์โพเนนเชียลและลอการิทึม",
+        cat: "Expo-Log",
+        videoId: "a9wJYlBRcNA",
+        directUrl: "https://youtu.be/a9wJYlBRcNA",
+        desc: "สมบัติฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึม การแปลงฐานล็อก การแก้สมการและอสมการ Expo & Log พร้อมเงื่อนไขหลังล็อก > 0",
+        goals: ["จำสมบัติของลอการิทึม 10 ข้อได้อย่างแม่นยำ", "แก้สมการ Expo & Log โดยการเปลี่ยนฐานหรือสมมติตัวแปร", "ตรวจคำตอบเงื่อนไขหลังล็อกและฐานล็อกเสมอ"]
+      },
+      {
+        range: [15, 16],
+        topic: "เรขาคณิตวิเคราะห์",
+        cat: "เรขาคณิตวิเคราะห์",
+        videoId: "Odp6hDXSXZE",
+        directUrl: "https://youtu.be/Odp6hDXSXZE",
+        desc: "ระยะห่างระหว่างจุด จุดกึ่งกลาง ความชัน เส้นขนาน (m₁=m₂) เส้นตั้งฉาก (m₁m₂=-1) ระยะทางจากจุดไปยังเส้นตรง และเส้นตรงคู่ขนาน",
+        goals: ["จำสูตรระยะทางจุดถึงเส้นตรง d = |Ax+By+C| / √(A²+B²)", "หาสมการเส้นตรงที่ขนานหรือตั้งฉากกับเส้นตรงที่กำหนด", "ฝึกทำโจทย์เรขาคณิตวิเคราะห์ A-Level"]
+      },
+      {
+        range: [17, 18],
+        topic: "ภาคตัดกรวย (วงกลม พาราโบลา วงรี ไฮเพอร์โบลา)",
+        cat: "ภาคตัดกรวย",
+        videoId: "jLSYpKhrciQ",
+        directUrl: "https://youtu.be/jLSYpKhrciQ",
+        desc: "รูปมาตรฐานของวงกลม พาราโบลา วงรี และไฮเพอร์โบลา เทคนิคจัดรูปกำลังสองสมบูรณ์ และการหาจุดโฟกัส จุดยอด ความเยื้องศูนย์กลาง",
+        goals: ["จัดรูปสมการทั่วไปให้อยู่ในรูปมาตรฐานของแต่ละรูป", "หาจุดยอด จุดโฟกัส และเส้นกำกับได้อย่างถูกต้อง", "ฝึกวิเคราะห์โจทย์ประยุกต์ภาคตัดกรวย"]
+      },
+      {
+        range: [19, 19],
+        topic: "ฟังก์ชันตรีโกณมิติ (Day 19 - วงกลมหนึ่งหน่วยและสูตรมุม)",
+        cat: "ตรีโกณมิติ",
+        videoId: "U1ZeTJsHmh4",
+        directUrl: "https://youtu.be/U1ZeTJsHmh4",
+        desc: "วงกลมหนึ่งหน่วย ค่าฟังก์ชันตรีโกณในควอดรันต์ต่างๆ สูตรมุมผลบวกผลต่าง sin(A±B), cos(A±B), tan(A±B)",
+        goals: ["จำค่า sin cos tan บนวงกลมหนึ่งหน่วยได้ทันที", "จำสูตรมุมผลบวกผลต่างและสูตรมุมสองเท่า", "ฝึกทำโจทย์ตรีโกณมิติข้อสอบจริง"]
+      },
+      {
+        range: [20, 20],
+        topic: "ฟังก์ชันตรีโกณมิติ (Day 20 - กฎของไซน์ โคไซน์ และสมการตรีโกณ)",
+        cat: "ตรีโกณมิติ",
+        videoId: "O1zq_nA1ef0",
+        directUrl: "https://youtu.be/O1zq_nA1ef0",
+        desc: "กฎของไซน์ (Law of Sines) กฎของโคไซน์ (Law of Cosines) ฟังก์ชันตรีโกณมิติผกผัน (Arc) และการแก้สมการตรีโกณมิติในช่วงที่กำหนด",
+        goals: ["ประยุกต์ใช้กฎของไซน์และโคไซน์กับสามเหลี่ยมใดๆ", "เข้าใจโดเมนและเรนจ์ของฟังก์ชัน Arc", "แก้สมการตรีโกณมิติและตรวจคำตอบในช่วงที่โจทย์กำหนด"]
+      },
+      {
+        range: [21, 21],
+        topic: "เวกเตอร์ในสามมิติ (Day 21 - ระบบพิกัดฉาก 3 มิติและการบวกลบเวกเตอร์)",
+        cat: "เวกเตอร์",
+        videoId: "CrBqbtxB_7o",
+        directUrl: "https://youtu.be/CrBqbtxB_7o",
+        desc: "ระบบพิกัดฉากสามมิติ เวกเตอร์หนึ่งหน่วย i, j, k ขนาดของเวกเตอร์ การบวกลบเวกเตอร์ และการคูณด้วยสเกลาร์",
+        goals: ["หาขนาดของเวกเตอร์ 3 มิติและเวกเตอร์หนึ่งหน่วย", "วาดและหาผลบวกลบของเวกเตอร์ในเชิงเรขาคณิต", "ฝึกทำโจทย์เวกเตอร์เบื้องต้น"]
+      },
+      {
+        range: [22, 22],
+        topic: "เวกเตอร์ในสามมิติ (Day 22 - Dot Product, Cross Product และการประยุกต์)",
+        cat: "เวกเตอร์",
+        videoId: "OK0gJLrjekc",
+        directUrl: "https://youtu.be/OK0gJLrjekc",
+        desc: "ผลคูณเชิงสเกลาร์ (Dot Product: u·v = |u||v|cosθ) ผลคูณเชิงเวกเตอร์ (Cross Product: u×v) และการหาพื้นที่สามเหลี่ยม/ปริมาตรทรงสี่เหลี่ยมด้านขนาน",
+        goals: ["ใช้ Dot Product ตรวจสอบการตั้งฉาก (u·v = 0) และหามุมระหว่างเวกเตอร์", "หา Cross Product โดยใช้ Det 3x3", "คำนวณพื้นที่และปริมาตรด้วยเวกเตอร์"]
+      },
+      {
+        range: [23, 23],
+        topic: "จำนวนเชิงซ้อน (Day 23 - พีชคณิตจำนวนเชิงซ้อนและสังยุค)",
+        cat: "จำนวนเชิงซ้อน",
+        videoId: "EC1zVob8RjM",
+        directUrl: "https://youtu.be/EC1zVob8RjM",
+        desc: "หน่วยจินตภาพ i การบวก ลบ คูณ หารจำนวนเชิงซ้อน สังยุค (Conjugate) ค่าสัมบูรณ์ |z| และการแก้สมการพหุนามที่มีคำตอบเป็นจำนวนเชิงซ้อน",
+        goals: ["ดำเนินการทางพีชคณิต z = a + bi ได้คล่องแคล่ว", "ใช้สมบัติสังยุคและค่าสัมบูรณ์ช่วยแก้โจทย์เร็วขึ้น", "แก้สมการกำลังสองที่มีคำตอบติดค่า i"]
+      },
+      {
+        range: [24, 24],
+        topic: "จำนวนเชิงซ้อน (Day 24 - รูปเชิงขั้วและทฤษฎีบทเดอมัวฟร์)",
+        cat: "จำนวนเชิงซ้อน",
+        videoId: "Z_v7qZph1-s",
+        directUrl: "https://youtu.be/Z_v7qZph1-s",
+        desc: "การแปลงจำนวนเชิงซ้อนให้อยู่ในรูปเชิงขั้ว z = r(cosθ + i sinθ) ทฤษฎีบทเดอมัวฟร์ zⁿ = rⁿ(cos nθ + i sin nθ) และการหารากที่ n",
+        goals: ["แปลงระหว่างรูป a+bi และรูปเชิงขั้ว (Polar Form)", "ใช้ทฤษฎีบทเดอมัวฟร์คำนวณเลขยกกำลังสูงๆ", "หารากที่ n ของจำนวนเชิงซ้อน"]
+      },
+      {
+        range: [25, 26],
+        topic: "แคลคูลัส (ลิมิต ความต่อเนื่อง อนุพันธ์ และปริพันธ์)",
+        cat: "แคลคูลัส",
+        videoId: "9-U1DxHryb0",
+        directUrl: "https://www.youtube.com/live/9-U1DxHryb0",
+        desc: "ติวเข้มแคลคูลัส A-Level ครบวงจร: ลิมิตรูปแบบไม่กำหนด (0/0) อนุพันธ์ กฎลูกโซ่ จุดสูงสุดต่ำสุดสัมพัทธ์ และการอินทิเกรตหาพื้นที่ใต้กราฟ",
+        goals: ["จัดรูปลิมิต 0/0 ด้วยการแยกตัวประกอบหรือสังยุค", "ดิฟฟังก์ชันพหุนามและฟังก์ชันประกอบ (กฎลูกโซ่)", "หาจุดวิกฤต ค่าสูงสุด-ต่ำสุดสัมพัทธ์ และอินทิเกรตหาพื้นที่"]
+      },
+      {
+        range: [27, 28],
+        topic: "พักทบทวนบทเรียน (Day 13-26: Expo-Log, เรขาคณิต, ตรีโกณ, เวกเตอร์, เชิงซ้อน, แคลคูลัส)",
+        cat: "พักทบทวน",
+        videoId: "9-U1DxHryb0",
+        directUrl: "https://www.youtube.com/live/9-U1DxHryb0",
+        desc: "วันพักทบทวนชุดใหญ่ รวมเนื้อหา ม.ปลาย สายคำนวณขั้นสูง สรุปสูตรสำคัญและทำโจทย์ย้อนหลังเสริมความมั่นใจ",
+        goals: ["ทำสรุปสูตร A4 หนึ่งแผ่นสำหรับบท Expo-Log, เรขาคณิต, ตรีโกณ, เวกเตอร์, เชิงซ้อน, แคลคูลัส", "ฝึกทำโจทย์ข้อสอบจริงที่เคยผิดซ้ำ", "เตรียมพร้อมเข้าสู่บทความน่าจะเป็นและสถิติ"]
+      },
+      {
+        range: [29, 30],
+        topic: "หลักการนับเบื้องต้น",
+        cat: "การนับ",
+        videoId: "gBTkp4trJtA",
+        directUrl: "https://youtu.be/gBTkp4trJtA",
+        desc: "กฎการบวก กฎการคูณ แฟกทอเรียล การเรียงสับเปลี่ยนแบบเส้นตรง (P(n,r)) และแบบวงกลม การจัดหมู่ (C(n,r)) พร้อมทฤษฎีบททวินาม",
+        goals: ["แยกแยะการใช้กฎการบวก (งานจบ) และกฎการคูณ (งานต่อเนื่อง)", "คำนวณการเรียงสับเปลี่ยน P(n,r) และการเลือก C(n,r)", "ฝึกแก้โจทย์ปัญหาการนับ A-Level"]
+      },
+      {
+        range: [31, 32],
+        topic: "ความน่าจะเป็น",
+        cat: "ความน่าจะเป็น",
+        videoId: "sf5bR9qR9XU",
+        directUrl: "https://youtu.be/sf5bR9qR9XU",
+        desc: "ปริภูมิตัวอย่าง (Sample Space) เหตุการณ์ (Event) สูตรความน่าจะเป็น P(E) = n(E)/n(S) กฎความน่าจะเป็น และความน่าจะเป็นแบบมีเงื่อนไข",
+        goals: ["หา n(S) และ n(E) โดยใช้เทคนิคการนับได้อย่างถูกต้อง", "ใช้กฎ P(A ∪ B) = P(A) + P(B) - P(A ∩ B)", "แก้โจทย์ความน่าจะเป็นแนวประยุกต์ A-Level"]
+      },
+      {
+        range: [33, 33],
+        topic: "สถิติ (Day 33 - ค่ากลางและการวัดตำแหน่งของข้อมูล)",
+        cat: "สถิติ",
+        videoId: "VKblxmZfJ58",
+        directUrl: "https://www.youtube.com/live/VKblxmZfJ58",
+        desc: "ค่าเฉลี่ยเลขคณิต มัธยฐาน ฐานนิยม ควอร์ไทล์ เปอร์เซ็นไทล์ แผนภาพกล่อง (Box Plot) และการตีความข้อมูล",
+        goals: ["คำนวณค่ากลางทั้งแบบแจกแจงและไม่แจกแจงความถี่", "หาตำแหน่งควอร์ไทล์และเปอร์เซ็นไทล์", "อ่านและแปลความหมายจากแผนภาพกล่อง"]
+      },
+      {
+        range: [34, 34],
+        topic: "สถิติ (Day 34 - การวัดการกระจายและการแจกแจงความน่าจะเป็น)",
+        cat: "สถิติ",
+        videoId: "bGUvZPyeTRM",
+        directUrl: "https://www.youtube.com/live/bGUvZPyeTRM",
+        desc: "ส่วนเบี่ยงเบนมาตรฐาน ความแปรปรวน การแจกแจงปกติ ค่ามาตรฐาน Z-score และการแจกแจงทวินาม",
+        goals: ["คำนวณและเข้าใจความหมายของส่วนเบี่ยงเบนมาตรฐาน", "แปลงคะแนนดิบเป็นค่ามาตรฐาน Z และอ่านตารางพื้นที่ใต้โค้งปกติ", "ฝึกทำโจทย์สถิติข้อสอบจริง 3-5 ข้อ"]
+      },
+      {
+        range: [35, 45],
+        topic: "ทบทวนเนื้อหาภาพรวมและเทคนิคตะลุยโจทย์ A-Level",
+        cat: "ทบทวนภาพรวม",
+        videoId: "YQB3WBKt28Q",
+        directUrl: "https://www.youtube.com/live/YQB3WBKt28Q",
+        desc: "ช่วงเวลาทองแห่งการรวบยอด! สรุปภาพรวมเนื้อหาคณิตศาสตร์ประยุกต์ 1 ครบทุกบท พร้อมเก็งจุดออกสอบ เทคนิคทำข้อสอบ และวิธีบริหารเวลาในสนามสอบจริง",
+        goals: ["เก็บครบทุกจุดที่ข้อสอบชอบออกและจุดหลอกยอดนิยม", "ฝึกทำข้อสอบแบบจับเวลาเสมือนจริง", "ทบทวนข้อผิดพลาดและปิดจุดอ่อนก่อนเข้าสู่ช่วงตะลุยโจทย์เข้มข้น"]
+      },
+      {
+        range: [46, 60],
+        topic: "ตะลุยโจทย์ A-Level คณิตศาสตร์ประยุกต์ 1",
+        cat: "ตะลุยโจทย์ A-Level",
+        playlistId: "PLQxsarUutSDlMVUoo7H8KtOmqScgr4Ewo",
+        directUrl: "https://youtube.com/playlist?list=PLQxsarUutSDlMVUoo7H8KtOmqScgr4Ewo",
+        desc: "15 วันสุดท้ายสู่สนามสอบจริง! ตะลุยโจทย์ข้อสอบจริง A-Level คณิตศาสตร์ประยุกต์ 1 ย้อนหลัง พร้อมวิเคราะห์แนวคิด ลำดับการทำข้อสอบ และเทคนิคตัดช้อยส์เพื่อพิชิตคะแนน 70-80+",
+        goals: ["ฝึกทำข้อสอบจริงปีล่าสุดจับเวลา 90 นาที", "วิเคราะห์เฉลยละเอียดทุกข้อและบันทึกข้อที่ผิด", "เพิ่มความเร็วและความแม่นยำเพื่อเป้าหมายคะแนนสูงสุด"]
+      }
+    ];
+
+    // ฟังก์ชันสร้าง Array of Objects 60 วัน ครบถ้วนทั้งสองแผนตามตารางจริง
+    function generateCurriculum(planType) {
+      const curriculum = [];
+      const scheduleConfig = planType === 'foundation' ? SCHEDULE_CONFIG_FOUNDATION : SCHEDULE_CONFIG_ALEVEL;
+
+      for (let day = 1; day <= 60; day++) {
+        // ค้นหาหัวข้อที่ตรงกับวันปัจจุบัน
+        const item = scheduleConfig.find(entry => day >= entry.range[0] && day <= entry.range[1]) || scheduleConfig[scheduleConfig.length - 1];
+        const dayPadded = String(day).padStart(2, '0');
+        const isMultiDay = item.range[0] !== item.range[1];
+        const rangeLabel = isMultiDay ? ` (Day ${item.range[0]}-${item.range[1]})` : '';
+
+        let embedUrl = "";
+        let directUrl = item.directUrl;
+
+        if (item.playlistId) {
+          embedUrl = `https://www.youtube-nocookie.com/embed/videoseries?list=${item.playlistId}`;
+          if (!directUrl) directUrl = `https://youtube.com/playlist?list=${item.playlistId}`;
+        } else if (item.videoId) {
+          embedUrl = `https://www.youtube-nocookie.com/embed/${item.videoId}?rel=0`;
+          if (!directUrl) directUrl = `https://youtu.be/${item.videoId}`;
+        }
+
+        curriculum.push({
+          day: day,
+          dayLabel: `DAY ${dayPadded}`,
+          title: `วันที่ ${day}: ${item.topic}${rangeLabel}`,
+          category: item.cat,
+          duration: planType === 'alevel' ? "50-60 นาที" : "40-50 นาที",
+          description: item.desc,
+          embedUrl: embedUrl,
+          directUrl: directUrl,
+          extraVideos: item.extraVideos || null,
+          goals: item.goals
+        });
+      }
+
+      return curriculum;
+    }
+
+    // แคชบทเรียนของทั้งสองแผน
+    const curriculumData = {
+      foundation: generateCurriculum('foundation'),
+      alevel: generateCurriculum('alevel')
+    };
+
+    // ====================================================================
+    // การจัดการ LocalStorage (Progress & User Data)
+    // ====================================================================
+    // คีย์เก็บความคืบหน้าแยกตามผู้ใช้ (หลายคนใช้เครื่องเดียวกันจะได้ไม่ปนกัน)
+    function getProgressKey(plan) {
+      const baseKey = plan === 'foundation' ? STORAGE_KEY_FOUNDATION : STORAGE_KEY_ALEVEL;
+      const email = (currentUserEmail || '').toLowerCase().trim();
+      return email ? baseKey + "__" + email : baseKey;
+    }
+
+    // เวอร์ชันเก่าเก็บความคืบหน้ารวมไว้คีย์เดียว: ย้ายให้ผู้ใช้คนแรกที่เข้าใช้หลังอัปเดต
+    function claimLegacyProgress(plan) {
+      const baseKey = plan === 'foundation' ? STORAGE_KEY_FOUNDATION : STORAGE_KEY_ALEVEL;
+      const userKey = getProgressKey(plan);
+      if (userKey === baseKey) return;
+      try {
+        const legacyRaw = localStorage.getItem(baseKey);
+        if (legacyRaw && localStorage.getItem(userKey) === null) {
+          localStorage.setItem(userKey, legacyRaw);
+          localStorage.removeItem(baseKey);
+        }
+      } catch (e) {}
+    }
+
+    function getStoredCompletedDays(plan) {
+      claimLegacyProgress(plan);
+      const key = getProgressKey(plan);
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        console.warn("Error reading localStorage:", err);
+        return [];
+      }
+    }
+
+    function saveCompletedDays(plan, completedDays) {
+      const key = getProgressKey(plan);
+      try {
+        localStorage.setItem(key, JSON.stringify(completedDays));
+      } catch (err) {
+        console.warn("Error saving to localStorage:", err);
+      }
+    }
+
+    function isDayCompleted(plan, dayNumber) {
+      const completed = getStoredCompletedDays(plan);
+      return completed.includes(dayNumber);
+    }
+
+    function toggleDayCompleted(plan, dayNumber, shouldBeCompleted) {
+      let completed = getStoredCompletedDays(plan);
+      if (shouldBeCompleted) {
+        if (!completed.includes(dayNumber)) {
+          completed.push(dayNumber);
+        }
+      } else {
+        completed = completed.filter(d => d !== dayNumber);
+      }
+      saveCompletedDays(plan, completed);
+      return completed;
+    }
+
+    // ====================================================================
+    // การเปลี่ยนหน้า (Screen Transitions with Smooth CSS Classes)
+    // ====================================================================
+    function switchScreen(fromId, toId, onComplete) {
+      const fromEl = document.getElementById(fromId);
+      const toEl = document.getElementById(toId);
+
+      if (!toEl) return;
+
+      if (fromEl && fromEl !== toEl && !fromEl.classList.contains('is-hidden')) {
+        // เริ่มเฟดออกจากหน้าเดิม
+        fromEl.classList.add('fade-out');
+        setTimeout(() => {
+          fromEl.classList.add('is-hidden');
+          fromEl.classList.remove('fade-out');
+
+          // แสดงหน้าใหม่พร้อมเริ่มเฟดเข้า
+          toEl.classList.remove('is-hidden');
+          toEl.classList.add('fade-out');
+          // บังคับ repaint เพื่อให้ transition ทำงาน
+          void toEl.offsetWidth;
+          toEl.classList.remove('fade-out');
+          toEl.classList.add('fade-in');
+
+          if (onComplete) onComplete();
+          // รีเฟรช Lucide icons
+          if (window.lucide) lucide.createIcons();
+        }, 320);
+      } else {
+        // กรณีไม่มีหน้าเดิม หรือเริ่มเปิดหน้าแรก
+        if (fromEl) fromEl.classList.add('is-hidden');
+        toEl.classList.remove('is-hidden');
+        toEl.classList.add('fade-in');
+        if (onComplete) onComplete();
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    // แสดงแจ้งเตือน Toast Message
+    function showToast(message, icon = 'check-circle') {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-message');
+      const toastIcon = document.getElementById('toast-icon');
+
+      if (!toast || !toastText) return;
+
+      toastText.textContent = message;
+      if (toastIcon) toastIcon.setAttribute('data-lucide', icon);
+      if (window.lucide) lucide.createIcons();
+
+      toast.classList.remove('translate-y-12', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-12', 'opacity-0', 'pointer-events-none');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2500);
+    }
+
+    // ====================================================================
+    // การจัดการฐานข้อมูลสมาชิกและโปรไฟล์ผู้ใช้ (Strict Authentication System)
+    // ====================================================================
+    function getAllUsers() {
+      try {
+        const dbRaw = localStorage.getItem(STORAGE_KEY_USERS_DB);
+        if (dbRaw) {
+          const parsed = JSON.parse(dbRaw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch (err) {
+        console.warn("Error reading users db:", err);
+      }
+      return {};
+    }
+
+    // โปรไฟล์โหมดทดลอง (ไม่มีรหัสผ่าน) และลบรหัสผ่าน 1234 ของเวอร์ชันเก่าทิ้ง
+    function ensureDemoProfile() {
+      const users = getAllUsers();
+      const demo = users[DEMO_EMAIL] || {};
+      users[DEMO_EMAIL] = {
+        name: demo.name || 'นักเรียนตัวอย่าง',
+        email: DEMO_EMAIL,
+        grade: demo.grade || 'ม.6 (แผนวิทย์-คณิต)',
+        target: demo.target || 'พิชิตคณิต 1 A-Level ได้ 70+ คะแนน',
+        registeredAt: demo.registeredAt || new Date().toISOString(),
+        source: 'demo'
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY_USERS_DB, JSON.stringify(users));
+        localStorage.setItem(STORAGE_KEY_USER_PROFILE + "_" + DEMO_EMAIL, JSON.stringify(users[DEMO_EMAIL]));
+      } catch (e) {}
+    }
+
+    function isDemoUser() {
+      return currentUserEmail === DEMO_EMAIL;
+    }
+
+    function findUserRecord(email) {
+      if (!email) return null;
+      const cleanEmail = email.toLowerCase().trim();
+      const users = getAllUsers();
+      if (users[cleanEmail]) {
+        return users[cleanEmail];
+      }
+      // ตรวจสอบ Legacy storage key หากมี
+      try {
+        const legacyRaw = localStorage.getItem(STORAGE_KEY_USER_PROFILE + "_" + cleanEmail);
+        if (legacyRaw) {
+          const parsed = JSON.parse(legacyRaw);
+          if (parsed && parsed.email) {
+            users[cleanEmail] = parsed;
+            localStorage.setItem(STORAGE_KEY_USERS_DB, JSON.stringify(users));
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    /**
+     * บันทึกโปรไฟล์ผู้ใช้ลงเครื่อง (ไม่เก็บรหัสผ่านแบบข้อความธรรมดา)
+     * credentials:
+     *   - ไม่ส่งมา = เก็บข้อมูลรหัสผ่านเดิมไว้ตามเดิม
+     *   - {}       = ไม่เก็บรหัสผ่านในเครื่องเลย (บัญชีที่ตรวจรหัสผ่านผ่าน Google Sheets)
+     *   - { passwordHash, passwordSalt, passwordIterations } = รหัสผ่านแบบ hash (โหมดในเครื่อง)
+     */
+    function saveUserRecord(profile, credentials) {
+      if (!profile || !profile.email) return;
+      const cleanEmail = profile.email.toLowerCase().trim();
+      const users = getAllUsers();
+      const existing = users[cleanEmail] || {};
+      const record = {
+        name: profile.name || existing.name || cleanEmail.split('@')[0],
+        email: cleanEmail,
+        grade: profile.grade || existing.grade || 'ผู้เรียนทั่วไป',
+        target: profile.target || existing.target || 'เรียนครบ 60 วัน',
+        registeredAt: profile.registeredAt || existing.registeredAt || new Date().toISOString(),
+        source: profile.source || existing.source || 'local'
+      };
+
+      if (credentials === undefined) {
+        if (existing.passwordHash) {
+          record.passwordHash = existing.passwordHash;
+          record.passwordSalt = existing.passwordSalt;
+          record.passwordIterations = existing.passwordIterations;
+        } else if (existing.password) {
+          // บัญชีจากเวอร์ชันเก่า: จะถูกแปลงเป็น hash อัตโนมัติตอนล็อกอินครั้งถัดไป
+          record.password = existing.password;
+        }
+      } else if (credentials && credentials.passwordHash) {
+        record.passwordHash = credentials.passwordHash;
+        record.passwordSalt = credentials.passwordSalt;
+        record.passwordIterations = credentials.passwordIterations;
+      }
+
+      users[cleanEmail] = record;
+      try {
+        localStorage.setItem(STORAGE_KEY_USERS_DB, JSON.stringify(users));
+        localStorage.setItem(STORAGE_KEY_USER_PROFILE + "_" + cleanEmail, JSON.stringify(record));
+      } catch (e) {
+        console.warn("Could not save user record:", e);
+      }
+    }
+
+    function getUserProfile(email) {
+      const user = findUserRecord(email);
+      if (user) return user;
+      return {
+        name: email ? email.split('@')[0] : 'ผู้เรียน',
+        email: email || '',
+        grade: 'ผู้เรียนทั่วไป',
+        target: 'พัฒนาทักษะคณิตศาสตร์'
+      };
+    }
+
+    function saveUserProfile(profile) {
+      saveUserRecord(profile);
+    }
+
+    // ====================================================================
+    // รหัสผ่านโหมดในเครื่อง (LocalStorage): PBKDF2-SHA256 + salt สุ่มต่อบัญชี
+    // ====================================================================
+    function bytesToBase64(bytes) {
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary);
+    }
+
+    function base64ToBytes(b64) {
+      const binary = atob(b64);
+      const out = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+      return out;
+    }
+
+    function constantTimeEqual(a, b) {
+      a = String(a || '');
+      b = String(b || '');
+      if (a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      return diff === 0;
+    }
+
+    async function deriveLocalPasswordHash(password, saltB64, iterations) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('WebCrypto is not available (ต้องเปิดเว็บผ่าน https)');
+      }
+      const keyMaterial = await crypto.subtle.importKey(
+        'raw', new TextEncoder().encode(String(password)), 'PBKDF2', false, ['deriveBits']
+      );
+      const bits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', hash: 'SHA-256', salt: base64ToBytes(saltB64), iterations: iterations },
+        keyMaterial,
+        256
+      );
+      return bytesToBase64(new Uint8Array(bits));
+    }
+
+    async function createLocalPasswordRecord(password) {
+      const saltB64 = bytesToBase64(crypto.getRandomValues(new Uint8Array(16)));
+      return {
+        passwordHash: await deriveLocalPasswordHash(password, saltB64, LOCAL_PBKDF2_ITERATIONS),
+        passwordSalt: saltB64,
+        passwordIterations: LOCAL_PBKDF2_ITERATIONS
+      };
+    }
+
+    async function verifyLocalPassword(record, password) {
+      if (record && record.passwordHash && record.passwordSalt) {
+        const actual = await deriveLocalPasswordHash(
+          password, record.passwordSalt, record.passwordIterations || LOCAL_PBKDF2_ITERATIONS
+        );
+        return { ok: constantTimeEqual(actual, record.passwordHash), legacy: false };
+      }
+      if (record && record.password) {
+        return { ok: constantTimeEqual(String(record.password), String(password)), legacy: true };
+      }
+      return { ok: false, legacy: false };
+    }
+
+    // ====================================================================
+    // โหมดทดลอง: เข้าใช้งานได้ทันทีโดยไม่ใช้รหัสผ่าน (ไม่ส่งข้อมูลเข้า Google Sheets)
+    // ====================================================================
+    function enterDemoMode() {
+      ensureDemoProfile();
+      setSessionToken('');
+      const profile = getUserProfile(DEMO_EMAIL);
+      currentUserEmail = DEMO_EMAIL;
+      currentUserProfile = profile;
+      try {
+        localStorage.setItem(STORAGE_KEY_USER_EMAIL, DEMO_EMAIL);
+      } catch (e) {}
+      const errorMsg = document.getElementById('email-error-msg');
+      if (errorMsg) errorMsg.classList.add('hidden');
+      showToast('เข้าใช้งานโหมดทดลองแล้ว 🎓');
+      goToPlanSelectionScreen();
+    }
+    window.enterDemoMode = enterDemoMode;
+
+    // อัปเดตสถานะการเชื่อมต่อฐานข้อมูลบนหน้าจอ
+    function updateDbStatusBadge(isConnected) {
+      const webAppUrl = getActiveWebAppUrl();
+      const hasUrl = webAppUrl && !webAppUrl.includes("ใส่ลิงก์_Apps_Script_ที่นี่") && webAppUrl.startsWith("https://script.google.com/macros/s/");
+      const status = isConnected !== undefined ? isConnected : (hasUrl && localStorage.getItem('math_60day_sheets_status') === 'connected');
+
+      // บนหน้าจอเข้าสู่ระบบ
+      const dot = document.getElementById('db-status-dot');
+      const text = document.getElementById('db-status-text');
+      if (dot && text) {
+        if (status) {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]';
+          text.innerHTML = 'ฐานข้อมูล: <strong class="text-emerald-300">Google Sheets</strong> (เชื่อมต่อแล้ว 🟢)';
+        } else if (hasUrl) {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400';
+          text.innerHTML = 'ฐานข้อมูล: <strong class="text-sky-300">Google Sheets</strong> (บันทึก URL แล้ว)';
+        } else {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+          text.innerHTML = 'ฐานข้อมูล: <strong class="text-slate-200">LocalStorage</strong> (ในเครื่อง)';
+        }
+      }
+
+      // ในกล่อง Modal
+      const modalBadge = document.getElementById('sheets-badge-modal');
+      if (modalBadge) {
+        if (status) {
+          modalBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-medium';
+          modalBadge.textContent = '🟢 เชื่อมต่อแล้ว';
+        } else if (hasUrl) {
+          modalBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 font-medium';
+          modalBadge.textContent = '🔵 ตั้งค่า URL แล้ว';
+        } else {
+          modalBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+          modalBadge.textContent = 'ยังไม่ได้เชื่อมต่อ';
+        }
+      }
+
+      updateSyncHint();
+    }
+    window.updateDbStatusBadge = updateDbStatusBadge;
+
+    // ข้อความใต้หลอดความคืบหน้า บอกตามจริงว่าข้อมูลเก็บไว้ที่ไหน
+    function updateSyncHint() {
+      const hint = document.getElementById('sync-hint-text');
+      if (!hint) return;
+      if (isDemoUser()) {
+        hint.textContent = 'โหมดทดลอง: ความคืบหน้าเก็บไว้ในเบราว์เซอร์นี้เท่านั้น';
+      } else if (isSheetsConfigured()) {
+        hint.textContent = 'บันทึกในเครื่องแล้ว กด "ซิงค์รายงานเข้า Google Sheets" ในหน้ารายงานเพื่อส่งเข้าสเปรดชีต';
+      } else {
+        hint.textContent = 'ความคืบหน้าบันทึกไว้ในเบราว์เซอร์นี้';
+      }
+    }
+
+    // ====================================================================
+    // การสลับแท็บ Login / Register (Dual Auth Mode)
+    // ====================================================================
+    function switchAuthTab(mode) {
+      const tabLogin = document.getElementById('tab-btn-login');
+      const tabRegister = document.getElementById('tab-btn-register');
+      const formLogin = document.getElementById('form-login');
+      const formRegister = document.getElementById('form-register');
+      const loginError = document.getElementById('email-error-msg');
+      const regError = document.getElementById('reg-error-msg');
+
+      if (loginError) loginError.classList.add('hidden');
+      if (regError) regError.classList.add('hidden');
+
+      const activeClasses = ['bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/30'];
+      const inactiveClasses = ['text-slate-400', 'hover:text-white'];
+
+      if (mode === 'register') {
+        if (tabRegister) {
+          tabRegister.classList.add(...activeClasses);
+          tabRegister.classList.remove(...inactiveClasses);
+        }
+        if (tabLogin) {
+          tabLogin.classList.remove(...activeClasses);
+          tabLogin.classList.add(...inactiveClasses);
+        }
+        if (formLogin) formLogin.classList.add('hidden');
+        if (formRegister) {
+          formRegister.classList.remove('hidden');
+          const nameInput = document.getElementById('input-reg-name');
+          if (nameInput) setTimeout(() => nameInput.focus(), 100);
+        }
+      } else {
+        if (tabLogin) {
+          tabLogin.classList.add(...activeClasses);
+          tabLogin.classList.remove(...inactiveClasses);
+        }
+        if (tabRegister) {
+          tabRegister.classList.remove(...activeClasses);
+          tabRegister.classList.add(...inactiveClasses);
+        }
+        if (formRegister) formRegister.classList.add('hidden');
+        if (formLogin) {
+          formLogin.classList.remove('hidden');
+          const emailInput = document.getElementById('input-email');
+          if (emailInput) setTimeout(() => emailInput.focus(), 100);
+        }
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+    window.switchAuthTab = switchAuthTab;
+
+    // สลับการแสดง/ซ่อนรหัสผ่าน
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      if (btn) {
+        btn.innerHTML = isPassword 
+          ? '<i data-lucide="eye-off" class="w-4 h-4"></i>' 
+          : '<i data-lucide="eye" class="w-4 h-4"></i>';
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+    window.togglePasswordVisibility = togglePasswordVisibility;
+
+    // ====================================================================
+    // การส่งข้อมูลไปยัง Google Sheets และการทดสอบเชื่อมต่อ
+    // ====================================================================
+    async function testGoogleSheetsConnection() {
+      const input = document.getElementById('input-webapp-url');
+      const resultBox = document.getElementById('sheets-test-result');
+      const testBtn = document.getElementById('btn-test-connection');
+      const testBtnText = document.getElementById('btn-test-connection-text');
+
+      const url = input ? input.value.trim() : (getActiveWebAppUrl() || '');
+      if (!url || url.includes('ใส่ลิงก์_Apps_Script_ที่นี่') || !url.startsWith('https://script.google.com/macros/s/')) {
+        if (resultBox) {
+          resultBox.className = 'mt-2 p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-2';
+          resultBox.innerHTML = '<i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5 text-amber-400"></i><div><strong>ยังไม่ได้ระบุ Web App URL:</strong> กรุณาวาง URL ที่ขึ้นต้นด้วย <code>https://script.google.com/macros/s/.../exec</code> ก่อนกดทดสอบ</div>';
+          resultBox.classList.remove('hidden');
+          if (window.lucide) lucide.createIcons();
+        }
+        return;
+      }
+
+      if (testBtn) testBtn.disabled = true;
+      if (testBtnText) testBtnText.textContent = 'กำลังทดสอบ...';
+      if (resultBox) {
+        resultBox.className = 'mt-2 p-3 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs flex items-center gap-2.5';
+        resultBox.innerHTML = '<div class="w-4 h-4 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin shrink-0"></div><span>กำลังส่งสัญญาณทดสอบไปยัง Google Sheets Web App...</span>';
+        resultBox.classList.remove('hidden');
+      }
+
+      const startTime = Date.now();
+      try {
+        const pingUrl = url + (url.includes('?') ? '&' : '?') + 'action=ping&_t=' + Date.now();
+        const response = await fetch(pingUrl, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const elapsed = Date.now() - startTime;
+
+        if (response.ok) {
+          const data = await response.json().catch(() => null);
+          const sheetTitle = data && data.spreadsheetName ? ` "${data.spreadsheetName}"` : '';
+          secureBackendCheckedUrl = '';
+          if (!data || data.passwordStorage !== 'salted-hash') {
+            if (resultBox) {
+              resultBox.className = 'mt-2 p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs flex items-start gap-2.5';
+              resultBox.innerHTML = `<i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><div><strong class="text-white text-sm">⚠️ เชื่อมต่อได้ แต่ Code.gs เป็นเวอร์ชันเก่า</strong><br><span class="text-amber-200/90 mt-1 block leading-relaxed">เวอร์ชันนี้เก็บรหัสผ่านไม่ปลอดภัย กรุณาคัดลอกโค้ดด้านล่างไปวางแทนของเดิม แล้วกด Deploy &gt; Manage deployments &gt; New version ก่อนให้ผู้ใช้สมัครหรือล็อกอิน</span></div>`;
+              if (window.lucide) lucide.createIcons();
+            }
+            localStorage.setItem(STORAGE_KEY_CUSTOM_SHEETS_URL, url);
+            localStorage.removeItem('math_60day_sheets_status');
+            updateDbStatusBadge(false);
+            return;
+          }
+          if (resultBox) {
+            resultBox.className = 'mt-2 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs flex items-start gap-2.5';
+            resultBox.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><div><strong class="text-white text-sm">🟢 เชื่อมต่อสำเร็จสมบูรณ์!</strong><br>สเปรดชีต Google Sheets ตอบรับแล้ว${sheetTitle} (ความเร็ว: ${elapsed}ms)<br><span class="text-emerald-300/80 text-[11px] mt-1 block">ระบบพร้อมจัดเก็บข้อมูลสมาชิกและรายงานความคืบหน้าเข้าสเปรดชีตทันที</span></div>`;
+            if (window.lucide) lucide.createIcons();
+          }
+          localStorage.setItem(STORAGE_KEY_CUSTOM_SHEETS_URL, url);
+          localStorage.setItem('math_60day_sheets_status', 'connected');
+          updateDbStatusBadge(true);
+          showToast('เชื่อมต่อ Google Sheets สำเร็จเรียบร้อย! 📊', 'check-circle');
+        } else {
+          throw new Error(`HTTP ${response.status}`);
+        }
+      } catch (err) {
+        console.warn("Connection test error:", err);
+        if (resultBox) {
+          resultBox.className = 'mt-2 p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2.5';
+          resultBox.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i><div><strong class="text-white text-sm">⚠️ ยังไม่สามารถติดต่อ Google Sheets ได้</strong><br><span class="text-slate-300 mt-1 block leading-relaxed">คำแนะนำในการแก้ไข:<br>1. ตรวจสอบว่าได้คัดลอกโค้ด <code>Code.gs</code> ล่าสุด (ที่มีฟังก์ชัน <code>doGet</code> และ <code>doPost</code>) ไปวางใน Apps Script หรือยัง<br>2. ตอนกด Deploy เลือก <strong>"ผู้มีสิทธิ์เข้าถึง: ทุกคน (Anyone)"</strong> หรือยัง<br>3. หากเคย Deploy แล้ว ให้กด <strong>Deploy &gt; Manage deployments &gt; ดินสอ &gt; New version</strong> เพื่ออัปเดตเวอร์ชันใหม่</span></div>`;
+          if (window.lucide) lucide.createIcons();
+        }
+        localStorage.removeItem('math_60day_sheets_status');
+        updateDbStatusBadge(false);
+      } finally {
+        if (testBtn) testBtn.disabled = false;
+        if (testBtnText) testBtnText.textContent = 'ทดสอบเชื่อมต่อ';
+      }
+    }
+    window.testGoogleSheetsConnection = testGoogleSheetsConnection;
+
+    // ====================================================================
+    // คุยกับ Google Apps Script แบบอ่านคำตอบได้ (ไม่ส่งรหัสผ่านไปกับลิงก์)
+    // ====================================================================
+    async function callAppsScript(payload) {
+      if (!isSheetsConfigured()) {
+        return { status: 'skipped', code: 'NOT_CONFIGURED' };
+      }
+      try {
+        // ใช้ Content-Type text/plain เพื่อไม่ให้เบราว์เซอร์ส่ง CORS preflight (Apps Script ไม่รองรับ)
+        const response = await fetch(getActiveWebAppUrl(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow'
+        });
+        const text = await response.text();
+        try {
+          return JSON.parse(text);
+        } catch (parseError) {
+          return { status: 'error', code: 'BAD_RESPONSE', message: 'Google Sheets ตอบกลับผิดรูปแบบ กรุณาตรวจสอบ URL และการ Deploy ใน "ตั้งค่า Sheets"' };
+        }
+      } catch (error) {
+        console.warn("Apps Script request failed:", error);
+        return { status: 'error', code: 'NETWORK_ERROR', message: 'เชื่อมต่อ Google Sheets ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่' };
+      }
+    }
+
+    // ก่อนส่งรหัสผ่าน ตรวจว่า Code.gs เป็นเวอร์ชันที่เก็บรหัสผ่านแบบ hash แล้ว
+    let secureBackendCheckedUrl = '';
+    async function ensureSecureBackend() {
+      const url = getActiveWebAppUrl();
+      if (secureBackendCheckedUrl === url) return { ok: true };
+      try {
+        const pingUrl = url + (url.includes('?') ? '&' : '?') + 'action=ping&_t=' + Date.now();
+        const response = await fetch(pingUrl, { method: 'GET', redirect: 'follow' });
+        const data = await response.json().catch(() => null);
+        if (data && data.status === 'success' && data.passwordStorage === 'salted-hash') {
+          secureBackendCheckedUrl = url;
+          return { ok: true, apiVersion: data.apiVersion };
+        }
+        return {
+          ok: false,
+          message: 'Code.gs ใน Google Sheets ยังเป็นเวอร์ชันเก่าที่เก็บรหัสผ่านไม่ปลอดภัย กรุณาคัดลอกโค้ดใหม่จาก "ตั้งค่า Sheets" ไปวางแล้ว Deploy ใหม่ก่อน'
+        };
+      } catch (error) {
+        return { ok: false, message: 'เชื่อมต่อ Google Sheets ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตหรือ URL ใน "ตั้งค่า Sheets"' };
+      }
+    }
+
+    // แปลง error จากเซิร์ฟเวอร์เป็นข้อความที่ผู้ใช้อ่านเข้าใจ
+    function authErrorMessage(result) {
+      if (!result) return 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง';
+      switch (result.code) {
+        case 'INVALID_CREDENTIALS':
+          return '❌ อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบแล้วลองใหม่';
+        case 'EMAIL_EXISTS':
+          return '⚠️ อีเมลนี้ถูกลงทะเบียนไว้แล้ว กรุณาสลับไปที่แท็บ "เข้าสู่ระบบ"';
+        default:
+          return result.message || 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง';
+      }
+    }
+
+    // ส่งข้อมูลการใช้งาน/รายงานเข้า Google Sheets (แนบ token ยืนยันตัวตนทุกครั้ง)
+    async function sendDataToGoogleSheets(payload) {
+      if (!isSheetsConfigured()) {
+        console.info("ℹ️ ยังไม่ได้ตั้งค่า Google Apps Script Web App URL (บันทึกลง LocalStorage ในเครื่องเป็นหลัก)");
+        return { status: 'skipped', code: 'NOT_CONFIGURED' };
+      }
+      if (isDemoUser()) {
+        return { status: 'skipped', code: 'DEMO_MODE' };
+      }
+
+      const token = getSessionToken();
+      const fullPayload = {
+        ...payload,
+        timestamp: new Date().toISOString(),
+        userAgent: navigator.userAgent
+      };
+      if (token) fullPayload.token = token;
+
+      const result = await callAppsScript(fullPayload);
+      if (result && result.status === 'error' && result.code === 'UNAUTHORIZED') {
+        handleSessionExpired();
+      } else if (result && result.status === 'success') {
+        console.log("✅ ซิงก์ข้อมูลไปยัง Google Sheets เรียบร้อย:", payload.action || 'sync');
+      }
+      return result;
+    }
+
+    // token หมดอายุหรือไม่ถูกต้อง: ให้ออกจากระบบแล้วล็อกอินใหม่
+    function handleSessionExpired() {
+      setSessionToken('');
+      if (!currentUserEmail) return;
+      performLogout('เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่อีกครั้ง 🔒');
+    }
+
+    // ====================================================================
+    // จัดการ Login & Authentication Verification (Strict Mode)
+    // ====================================================================
+    function isValidEmail(email) {
+      // ตรงกับกติกาฝั่งเซิร์ฟเวอร์ (กันการแอบใส่สูตรลง Google Sheets)
+      const value = String(email || '').toLowerCase().trim();
+      if (value.length > 254) return false;
+      return /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(value);
+    }
+
+    async function handleLoginSubmit(event) {
+      if (event) event.preventDefault();
+
+      const emailInput = document.getElementById('input-email');
+      const passwordInput = document.getElementById('input-login-password');
+      const errorMsg = document.getElementById('email-error-msg');
+      const errorText = document.getElementById('email-error-text');
+      const submitBtn = document.getElementById('btn-login-submit');
+      const submitText = document.getElementById('btn-login-text');
+
+      const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+      const password = passwordInput ? passwordInput.value : '';
+
+      const showErr = (msg) => {
+        if (errorMsg && errorText) {
+          errorMsg.classList.remove('hidden');
+          errorText.textContent = msg;
+        }
+      };
+      const hideErr = () => {
+        if (errorMsg) errorMsg.classList.add('hidden');
+      };
+      const resetBtn = () => {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitText) submitText.textContent = 'เข้าสู่ระบบเพื่อเริ่มเรียน';
+      };
+      const failWrongPassword = (msg) => {
+        showErr(msg);
+        if (passwordInput) {
+          passwordInput.value = '';
+          passwordInput.focus();
+        }
+        resetBtn();
+      };
+
+      // 1. ตรวจสอบว่ากรอกข้อมูลครบถ้วนหรือไม่
+      if (!email) {
+        showErr('กรุณากรอกอีเมลของคุณ');
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      if (!isValidEmail(email)) {
+        showErr('รูปแบบอีเมลไม่ถูกต้อง (ตัวอย่าง: student@example.com)');
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      if (!password) {
+        showErr('กรุณากรอกรหัสผ่านของคุณ');
+        if (passwordInput) passwordInput.focus();
+        return;
+      }
+
+      if (email === DEMO_EMAIL) {
+        showErr('บัญชีนี้เป็นโหมดทดลอง กรุณากดปุ่ม "เข้าโหมดทดลอง" แทน');
+        return;
+      }
+
+      hideErr();
+
+      // แสดงสถานะกำลังตรวจสอบข้อมูล
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitText) submitText.textContent = 'กำลังตรวจสอบสิทธิ์...';
+
+      let user = null;
+
+      if (isSheetsConfigured()) {
+        // 2A. โหมด Google Sheets: ตรวจรหัสผ่านที่เซิร์ฟเวอร์เท่านั้น (ส่งแบบ POST ไม่ติดไปกับลิงก์)
+        const backend = await ensureSecureBackend();
+        if (!backend.ok) {
+          showErr(backend.message);
+          resetBtn();
+          return;
+        }
+
+        const result = await callAppsScript({
+          action: 'login_auth',
+          email: email,
+          password: password,
+          plan: localStorage.getItem(STORAGE_KEY_SELECTED_PLAN) || 'None',
+          userAgent: navigator.userAgent
+        });
+
+        if (!result || result.status !== 'success' || !result.user) {
+          failWrongPassword(authErrorMessage(result));
+          return;
+        }
+
+        setSessionToken(result.token || '');
+        user = {
+          name: result.user.name || email.split('@')[0],
+          email: email,
+          grade: result.user.grade,
+          target: result.user.target,
+          source: 'sheets'
+        };
+        // เก็บเฉพาะโปรไฟล์ไว้แสดงผล ไม่เก็บรหัสผ่านในเครื่อง
+        saveUserRecord(user, {});
+      } else {
+        // 2B. โหมดในเครื่อง (LocalStorage): ตรวจรหัสผ่านแบบ hash
+        user = findUserRecord(email);
+        if (!user || user.source === 'demo') {
+          showErr('❌ ไม่พบบัญชีผู้ใช้นี้ในเครื่องนี้ กรุณาตรวจสอบอีเมล หรือคลิกแท็บ "สมัครสมาชิกใหม่" ด้านบน');
+          if (emailInput) emailInput.focus();
+          resetBtn();
+          return;
+        }
+
+        let check;
+        try {
+          check = await verifyLocalPassword(user, password);
+        } catch (err) {
+          console.warn("Password check error:", err);
+          showErr('เบราว์เซอร์นี้ตรวจสอบรหัสผ่านไม่ได้ กรุณาเปิดเว็บผ่านลิงก์ https');
+          resetBtn();
+          return;
+        }
+
+        if (!check.ok) {
+          failWrongPassword('❌ อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบแล้วลองใหม่');
+          return;
+        }
+
+        // บัญชีจากเวอร์ชันเก่าที่เก็บรหัสผ่านตรง ๆ: แปลงเป็น hash ทันที
+        if (check.legacy) {
+          try {
+            saveUserRecord(user, await createLocalPasswordRecord(password));
+          } catch (err) {
+            console.warn("Could not upgrade legacy password:", err);
+          }
+        }
+        setSessionToken('');
+      }
+
+      // 3. ข้อมูลถูกต้องทั้งหมด -> เข้าสู่ระบบสำเร็จ
+      currentUserEmail = email;
+      currentUserProfile = getUserProfile(email);
+      localStorage.setItem(STORAGE_KEY_USER_EMAIL, email);
+      if (passwordInput) passwordInput.value = '';
+
+      showToast(`เข้าสู่ระบบสำเร็จ! ยินดีต้อนรับคุณ ${currentUserProfile.name}`);
+      setTimeout(() => {
+        resetBtn();
+        goToPlanSelectionScreen();
+      }, 350);
+    }
+    window.handleLoginSubmit = handleLoginSubmit;
+
+    // ====================================================================
+    // จัดการ สมัครสมาชิกใหม่ (Register Handler with Strict Duplicate Check)
+    // ====================================================================
+    async function handleRegisterSubmit(event) {
+      if (event) event.preventDefault();
+
+      const nameInput = document.getElementById('input-reg-name');
+      const emailInput = document.getElementById('input-reg-email');
+      const passInput = document.getElementById('input-reg-password');
+      const confirmInput = document.getElementById('input-reg-confirm');
+      const gradeInput = document.getElementById('input-reg-grade');
+      const targetInput = document.getElementById('input-reg-target');
+
+      const errorBox = document.getElementById('reg-error-msg');
+      const errorText = document.getElementById('reg-error-text');
+      const submitBtn = document.getElementById('btn-register-submit');
+      const submitText = document.getElementById('btn-reg-text');
+
+      const name = nameInput ? nameInput.value.trim() : '';
+      const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+      const password = passInput ? passInput.value : '';
+      const confirm = confirmInput ? confirmInput.value : '';
+      const grade = gradeInput ? gradeInput.value.trim() : '';
+      const target = targetInput ? targetInput.value.trim() : '';
+
+      const showRegErr = (msg) => {
+        if (errorBox && errorText) {
+          errorBox.classList.remove('hidden');
+          errorText.textContent = msg;
+        }
+      };
+      const hideRegErr = () => {
+        if (errorBox) errorBox.classList.add('hidden');
+      };
+      const resetRegBtn = () => {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitText) submitText.textContent = 'สมัครสมาชิกและเริ่มต้นเรียน';
+      };
+
+      // ตรวจสอบความถูกต้องของข้อมูล
+      if (!name) {
+        showRegErr('กรุณากรอกชื่อ-นามสกุล หรือชื่อเล่น');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      if (!email || !isValidEmail(email)) {
+        showRegErr('กรุณากรอกอีเมลที่ถูกต้อง (ตัวอย่าง: student@example.com)');
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      if (email === DEMO_EMAIL) {
+        showRegErr('อีเมลนี้สงวนไว้สำหรับโหมดทดลอง กรุณาใช้อีเมลอื่น');
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      if (!password || password.length < MIN_PASSWORD_LENGTH) {
+        showRegErr('รหัสผ่านต้องมีความยาวอย่างน้อย ' + MIN_PASSWORD_LENGTH + ' ตัวอักษร');
+        if (passInput) passInput.focus();
+        return;
+      }
+
+      if (password.length > MAX_PASSWORD_LENGTH) {
+        showRegErr('รหัสผ่านยาวเกินกำหนด');
+        if (passInput) passInput.focus();
+        return;
+      }
+
+      if (password !== confirm) {
+        showRegErr('รหัสผ่านยืนยันไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง');
+        if (confirmInput) confirmInput.focus();
+        return;
+      }
+
+      // โหมดในเครื่อง: ตรวจว่าอีเมลนี้มีอยู่ในเครื่องแล้วหรือไม่ (โหมด Sheets ให้เซิร์ฟเวอร์ตรวจ)
+      if (!isSheetsConfigured() && findUserRecord(email)) {
+        showRegErr('⚠️ อีเมลนี้ถูกลงทะเบียนไว้แล้ว กรุณาสลับไปที่แท็บ "เข้าสู่ระบบ" เพื่อลงชื่อเข้าใช้');
+        return;
+      }
+
+      hideRegErr();
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitText) submitText.textContent = 'กำลังลงทะเบียนสมาชิก...';
+
+      let profile = null;
+
+      if (isSheetsConfigured()) {
+        const backend = await ensureSecureBackend();
+        if (!backend.ok) {
+          showRegErr(backend.message);
+          resetRegBtn();
+          return;
+        }
+
+        const result = await callAppsScript({
+          action: 'register',
+          name: name,
+          email: email,
+          password: password,
+          grade: grade,
+          target: target
+        });
+
+        if (!result || result.status !== 'success' || !result.user) {
+          showRegErr(authErrorMessage(result));
+          resetRegBtn();
+          return;
+        }
+
+        setSessionToken(result.token || '');
+        profile = {
+          name: result.user.name || name,
+          email: email,
+          grade: result.user.grade || grade,
+          target: result.user.target || target,
+          registeredAt: new Date().toISOString(),
+          source: 'sheets'
+        };
+        saveUserRecord(profile, {});
+      } else {
+        let credentials;
+        try {
+          credentials = await createLocalPasswordRecord(password);
+        } catch (err) {
+          console.warn("Could not hash password:", err);
+          showRegErr('เบราว์เซอร์นี้เข้ารหัสรหัสผ่านไม่ได้ กรุณาเปิดเว็บผ่านลิงก์ https');
+          resetRegBtn();
+          return;
+        }
+        profile = {
+          name: name,
+          email: email,
+          grade: grade || 'ผู้เรียนทั่วไป',
+          target: target || 'เรียนครบ 60 วัน',
+          registeredAt: new Date().toISOString(),
+          source: 'local'
+        };
+        saveUserRecord(profile, credentials);
+        setSessionToken('');
+      }
+
+      currentUserEmail = email;
+      currentUserProfile = getUserProfile(email);
+      localStorage.setItem(STORAGE_KEY_USER_EMAIL, email);
+      if (passInput) passInput.value = '';
+      if (confirmInput) confirmInput.value = '';
+
+      setTimeout(() => {
+        resetRegBtn();
+        showToast(`🎉 ยินดีต้อนรับคุณ ${profile.name} สมัครสมาชิกสำเร็จ!`, 'sparkles');
+        goToPlanSelectionScreen();
+      }, 400);
+    }
+    window.handleRegisterSubmit = handleRegisterSubmit;
+
+    // ====================================================================
+    // จัดการการออกจากระบบ (Logout System พร้อม In-App Confirmation Modal)
+    // ====================================================================
+    function handleLogout() {
+      openLogoutModal();
+    }
+
+    function openLogoutModal() {
+      const modal = document.getElementById('modal-logout-confirm');
+      if (modal) {
+        modal.classList.remove('is-hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function closeLogoutModal() {
+      const modal = document.getElementById('modal-logout-confirm');
+      if (modal) {
+        modal.classList.add('is-hidden');
+      }
+    }
+
+    function performLogout(message) {
+      // 1. ปิด Modals ทั้งหมด
+      closeLogoutModal();
+      closeDayModal();
+      closeLearningReportModal();
+      closeGoogleSheetsSetupModal();
+
+      // 2. ลบ session ผู้ใช้ token และแผนที่เลือกไว้ (ประวัติการเรียนยังคงถูกเก็บไว้อย่างปลอดภัย)
+      localStorage.removeItem(STORAGE_KEY_USER_EMAIL);
+      localStorage.removeItem(STORAGE_KEY_SELECTED_PLAN);
+      setSessionToken('');
+      currentUserEmail = "";
+      currentUserProfile = null;
+
+      const emailInput = document.getElementById('input-email');
+      if (emailInput) {
+        emailInput.value = "";
+      }
+      const errorMsg = document.getElementById('email-error-msg');
+      if (errorMsg) {
+        errorMsg.classList.add('hidden');
+      }
+
+      // 3. ปิดทุกหน้าจอแล้วสลับกลับมาที่หน้าเข้าสู่ระบบ (screen-login)
+      const allScreens = document.querySelectorAll('.screen-view');
+      allScreens.forEach(s => {
+        if (s.id !== 'screen-login') {
+          s.classList.add('is-hidden');
+          s.classList.remove('fade-out', 'fade-in');
+        }
+      });
+      const loginScreen = document.getElementById('screen-login');
+      if (loginScreen) {
+        loginScreen.classList.remove('is-hidden');
+        loginScreen.classList.add('fade-in');
+        switchAuthTab('login');
+        setTimeout(() => {
+          if (emailInput) emailInput.focus();
+        }, 150);
+      }
+
+      if (window.lucide) lucide.createIcons();
+      showToast(typeof message === 'string' && message ? message : 'ออกจากระบบเรียบร้อยแล้ว', 'log-out');
+    }
+
+    // กำหนดให้เรียกใช้งานผ่าน window ได้ทุกที่
+    window.handleLogout = handleLogout;
+    window.openLogoutModal = openLogoutModal;
+    window.closeLogoutModal = closeLogoutModal;
+    window.performLogout = performLogout;
+
+    // ====================================================================
+    // จัดการหน้า Plan Selection
+    // ====================================================================
+    function goToPlanSelectionScreen() {
+      // อัปเดตชื่อและอีเมลแสดงผล
+      const profile = getUserProfile(currentUserEmail);
+      const displayName = document.getElementById('user-display-name');
+      const displayEmail = document.getElementById('user-display-email');
+      
+      if (displayName) {
+        displayName.textContent = profile && profile.name ? profile.name : (currentUserEmail ? currentUserEmail.split('@')[0] : "ผู้เรียน");
+      }
+      if (displayEmail) {
+        displayEmail.textContent = currentUserEmail || "student@example.com";
+      }
+
+      // อัปเดต badge สรุปความคืบหน้าของแต่ละแผนบนการ์ด
+      const foundationCompleted = getStoredCompletedDays('foundation').length;
+      const alevelCompleted = getStoredCompletedDays('alevel').length;
+
+      const badgeF = document.getElementById('plan-foundation-progress-badge');
+      if (badgeF) {
+        badgeF.textContent = foundationCompleted > 0 
+          ? `เรียนแล้ว ${foundationCompleted}/60 วัน (${Math.round(foundationCompleted/60*100)}%)` 
+          : '60 บทเรียนครบถ้วน';
+      }
+
+      const badgeA = document.getElementById('plan-alevel-progress-badge');
+      if (badgeA) {
+        badgeA.textContent = alevelCompleted > 0 
+          ? `ฝึกแล้ว ${alevelCompleted}/60 วัน (${Math.round(alevelCompleted/60*100)}%)` 
+          : '60 ชุดโจทย์ข้อสอบ';
+      }
+
+      const activeScreen = document.querySelector('.screen-view:not(.is-hidden)');
+      const currentScreenId = activeScreen ? activeScreen.id : 'screen-login';
+      switchScreen(currentScreenId, 'screen-plan-select');
+    }
+
+    function selectPlan(plan) {
+      currentPlan = plan;
+      localStorage.setItem(STORAGE_KEY_SELECTED_PLAN, plan);
+
+      // ส่งข้อมูลแผนที่เลือกไปยัง Google Sheets เพิ่มเติม
+      if (currentUserEmail) {
+        const profile = getUserProfile(currentUserEmail);
+        sendDataToGoogleSheets({
+          action: 'login',
+          name: profile ? profile.name : currentUserEmail.split('@')[0],
+          email: currentUserEmail,
+          plan: plan === 'foundation' ? 'แผนปูพื้นฐานคณิตศาสตร์ (60 วัน)' : 'แผนเตรียมสอบ A-Level (60 วัน)'
+        });
+      }
+
+      // สลับเข้าสู่หน้า Dashboard ปฏิทิน
+      switchScreen('screen-plan-select', 'screen-dashboard', () => {
+        renderDashboard();
+      });
+
+      const planName = plan === 'foundation' ? 'แผนปูพื้นฐานคณิตศาสตร์' : 'แผนเตรียมสอบ A-Level';
+      showToast(`เข้าสู่ ${planName}`);
+    }
+
+    function handleChangePlan() {
+      // สลับกลับไปหน้าเลือกแผน
+      switchScreen('screen-dashboard', 'screen-plan-select', () => {
+        goToPlanSelectionScreen();
+      });
+    }
+
+    // ====================================================================
+    // จัดการหน้า Dashboard ปฏิทิน 60 วัน
+    // ====================================================================
+    function renderDashboard() {
+      updateSyncHint();
+
+      // อัปเดตหัวข้อแผน และข้อมูลผู้เรียน
+      const profile = getUserProfile(currentUserEmail);
+      const titleEl = document.getElementById('dashboard-plan-title');
+      const nameEl = document.getElementById('dashboard-user-name');
+      const emailEl = document.getElementById('dashboard-user-email');
+
+      if (titleEl) {
+        titleEl.textContent = currentPlan === 'foundation'
+          ? 'แผนปูพื้นฐานคณิตศาสตร์ (60 วัน)'
+          : 'แผนเตรียมสอบ A-Level (60 วัน)';
+      }
+      if (nameEl) {
+        nameEl.textContent = profile && profile.name ? profile.name : (currentUserEmail ? currentUserEmail.split('@')[0] : 'ผู้เรียน');
+      }
+      if (emailEl) {
+        emailEl.textContent = currentUserEmail || 'student@example.com';
+      }
+
+      updateProgressStats();
+      renderCalendarGrid();
+    }
+
+    function updateProgressStats() {
+      const completedDays = getStoredCompletedDays(currentPlan);
+      const total = 60;
+      const count = completedDays.length;
+      const percent = Math.round((count / total) * 100);
+
+      const statCount = document.getElementById('stat-completed-days');
+      const statPercent = document.getElementById('stat-percentage');
+      const progressBar = document.getElementById('progress-bar-fill');
+      const filterCompleted = document.getElementById('filter-count-completed');
+      const filterPending = document.getElementById('filter-count-pending');
+
+      if (statCount) statCount.textContent = count;
+      if (statPercent) statPercent.textContent = `(${percent}%)`;
+      if (progressBar) progressBar.style.width = `${percent}%`;
+      if (filterCompleted) filterCompleted.textContent = count;
+      if (filterPending) filterPending.textContent = total - count;
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+
+      // ปรับแต่งปุ่ม Filter
+      const btnAll = document.getElementById('filter-btn-all');
+      const btnComp = document.getElementById('filter-btn-completed');
+      const btnPend = document.getElementById('filter-btn-pending');
+
+      const activeClasses = ['bg-indigo-600', 'text-white'];
+      const inactiveClasses = ['text-slate-400', 'hover:text-white'];
+
+      [btnAll, btnComp, btnPend].forEach(btn => {
+        if (!btn) return;
+        btn.classList.remove(...activeClasses);
+        btn.classList.add(...inactiveClasses);
+      });
+
+      if (filter === 'all' && btnAll) {
+        btnAll.classList.add(...activeClasses);
+        btnAll.classList.remove(...inactiveClasses);
+      } else if (filter === 'completed' && btnComp) {
+        btnComp.classList.add(...activeClasses);
+        btnComp.classList.remove(...inactiveClasses);
+      } else if (filter === 'pending' && btnPend) {
+        btnPend.classList.add(...activeClasses);
+        btnPend.classList.remove(...inactiveClasses);
+      }
+
+      renderCalendarGrid();
+    }
+
+    function renderCalendarGrid() {
+      const grid = document.getElementById('calendar-grid');
+      const emptyState = document.getElementById('filter-empty-state');
+      if (!grid) return;
+
+      const days = curriculumData[currentPlan] || [];
+      const completedDays = getStoredCompletedDays(currentPlan);
+
+      grid.innerHTML = '';
+      let visibleCount = 0;
+
+      days.forEach(item => {
+        const isDone = completedDays.includes(item.day);
+
+        // ตรวจสอบ Filter
+        if (currentFilter === 'completed' && !isDone) return;
+        if (currentFilter === 'pending' && isDone) return;
+
+        visibleCount++;
+
+        const card = document.createElement('div');
+        card.id = `day-card-${item.day}`;
+        card.className = `group relative rounded-2xl p-4 transition-all duration-300 cursor-pointer border flex flex-col justify-between select-none ${
+          isDone
+            ? 'bg-slate-900/60 border-emerald-500/30 hover:border-emerald-500/60 hover:shadow-lg hover:shadow-emerald-950/30'
+            : 'bg-slate-900/40 border-slate-800 hover:border-indigo-500/50 hover:bg-slate-900/80 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-950/40'
+        }`;
+
+        card.onclick = () => openDayModal(item.day);
+
+        card.innerHTML = `
+          <div>
+            <!-- Card Header: Day and Status Badge -->
+            <div class="flex items-center justify-between gap-1.5 mb-2.5">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-lg whitespace-nowrap shrink-0 ${
+                isDone 
+                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' 
+                  : 'bg-indigo-500/15 text-indigo-300 border border-indigo-500/20'
+              }">
+                DAY ${String(item.day).padStart(2, '0')}
+              </span>
+
+              ${
+                isDone
+                  ? `<span class="inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-medium text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-800/40">
+                      <i data-lucide="check" class="w-3 h-3"></i> เรียนจบแล้ว
+                    </span>`
+                  : `<span class="text-[11px] text-slate-500 font-normal">
+                      ยังไม่เรียน
+                    </span>`
+              }
+            </div>
+
+            <!-- Category -->
+            <span class="inline-block text-[11px] text-slate-400 font-light mb-1">
+              ${item.category}
+            </span>
+
+            <!-- Lesson Title -->
+            <h4 class="text-xs sm:text-sm font-semibold text-slate-100 group-hover:text-indigo-300 transition duration-150 line-clamp-2 leading-snug">
+              ${item.title.replace(/^วันที่ \d+: /, '')}
+            </h4>
+          </div>
+
+          <!-- Card Bottom Action Indicator -->
+          <div class="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-400">
+            <span class="flex items-center gap-1">
+              <i data-lucide="play-circle" class="w-3.5 h-3.5 text-indigo-400 group-hover:scale-110 transition"></i>
+              ${item.duration}
+            </span>
+            <span class="text-indigo-400 group-hover:translate-x-0.5 transition duration-150">
+              คลิกดูวิดีโอ &rarr;
+            </span>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      if (emptyState) {
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ====================================================================
+    // จัดการหน้าต่าง Pop-up Modal (รายละเอียดบทเรียน & YouTube Embed)
+    // ====================================================================
+    function openDayModal(dayNumber) {
+      const days = curriculumData[currentPlan] || [];
+      const item = days.find(d => d.day === dayNumber);
+      if (!item) return;
+
+      currentViewingDay = dayNumber;
+
+      const modal = document.getElementById('modal-day');
+      const badge = document.getElementById('modal-day-badge');
+      const category = document.getElementById('modal-category-badge');
+      const title = document.getElementById('modal-title');
+      const desc = document.getElementById('modal-description');
+      const iframe = document.getElementById('modal-youtube-iframe');
+      const directLink = document.getElementById('modal-youtube-direct-link');
+      const topicsList = document.getElementById('modal-topics-list');
+      const checkbox = document.getElementById('modal-checkbox-completed');
+      const statusBadge = document.getElementById('modal-status-badge');
+      const checkboxLabel = document.getElementById('modal-checkbox-label');
+      const btnNext = document.getElementById('modal-btn-next-day');
+
+      if (badge) badge.textContent = `DAY ${String(item.day).padStart(2, '0')}`;
+      if (category) category.textContent = item.category;
+      if (title) title.textContent = item.title;
+      if (desc) desc.textContent = item.description;
+      if (directLink) directLink.href = item.directUrl;
+
+      // เซต iframe source
+      if (iframe) {
+        iframe.src = item.embedUrl;
+      }
+
+      // แสดงปุ่มเลือกวิดีโอเพิ่มเติม (หากมีหลายคลิป/เพลย์ลิสต์ในวันนี้)
+      const extraVideosContainer = document.getElementById('modal-extra-videos-container');
+      const extraVideosList = document.getElementById('modal-extra-videos-list');
+      if (extraVideosContainer && extraVideosList) {
+        if (item.extraVideos && item.extraVideos.length > 0) {
+          extraVideosContainer.classList.remove('hidden');
+          extraVideosList.innerHTML = item.extraVideos.map((vid, idx) => {
+            const isFirst = idx === 0;
+            return `
+              <button
+                type="button"
+                onclick="switchModalVideo('${vid.embedUrl}', '${vid.directUrl}', this)"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+                  isFirst
+                    ? 'bg-indigo-600 text-white border-indigo-400 shadow-sm'
+                    : 'bg-slate-800/90 text-slate-300 border-slate-700 hover:bg-slate-700 hover:text-white'
+                }"
+              >
+                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+                <span>${vid.label}</span>
+              </button>
+            `;
+          }).join('');
+        } else {
+          extraVideosContainer.classList.add('hidden');
+          extraVideosList.innerHTML = '';
+        }
+      }
+
+      // เซตเป้าหมายการเรียนรู้
+      if (topicsList) {
+        topicsList.innerHTML = item.goals.map(g => `<li>${g}</li>`).join('');
+      }
+
+      // เซตสถานะ Checkbox "เรียนจบแล้ว"
+      const isDone = isDayCompleted(currentPlan, dayNumber);
+      if (checkbox) checkbox.checked = isDone;
+      if (statusBadge) {
+        if (isDone) statusBadge.classList.remove('hidden');
+        else statusBadge.classList.add('hidden');
+      }
+      if (checkboxLabel) {
+        checkboxLabel.textContent = isDone ? 'เรียนจบแล้ว (คลิกเพื่อยกเลิก)' : 'ทำเครื่องหมายว่า "เรียนจบแล้ว"';
+      }
+
+      // จัดการปุ่ม "วันถัดไป"
+      if (btnNext) {
+        if (dayNumber >= 60) {
+          btnNext.classList.add('hidden');
+        } else {
+          btnNext.classList.remove('hidden');
+        }
+      }
+
+      // แสดง Modal
+      if (modal) {
+        modal.classList.remove('is-hidden');
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ฟังก์ชันสลับวิดีโอเมื่อมีหลายคลิปในวันเดียวกัน
+    window.switchModalVideo = function(embedUrl, directUrl, btnEl) {
+      const iframe = document.getElementById('modal-youtube-iframe');
+      const directLink = document.getElementById('modal-youtube-direct-link');
+      if (iframe) iframe.src = embedUrl;
+      if (directLink) directLink.href = directUrl;
+
+      // ปรับแต่งสีปุ่มที่ถูกเลือก
+      const allButtons = document.querySelectorAll('#modal-extra-videos-list button');
+      allButtons.forEach(b => {
+        b.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer bg-slate-800/90 text-slate-300 border-slate-700 hover:bg-slate-700 hover:text-white';
+      });
+      if (btnEl) {
+        btnEl.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer bg-indigo-600 text-white border-indigo-400 shadow-sm';
+      }
+      if (window.lucide) lucide.createIcons();
+    };
+
+    function closeDayModal() {
+      const modal = document.getElementById('modal-day');
+      const iframe = document.getElementById('modal-youtube-iframe');
+
+      if (modal) {
+        modal.classList.add('is-hidden');
+      }
+
+      // หยุดเล่นวิดีโอเมื่อปิด modal
+      if (iframe) {
+        iframe.src = "";
+      }
+
+      currentViewingDay = null;
+    }
+
+    function handleToggleCompleteCurrentDay(isChecked) {
+      if (currentViewingDay === null) return;
+
+      toggleDayCompleted(currentPlan, currentViewingDay, isChecked);
+
+      const statusBadge = document.getElementById('modal-status-badge');
+      const checkboxLabel = document.getElementById('modal-checkbox-label');
+
+      if (statusBadge) {
+        if (isChecked) statusBadge.classList.remove('hidden');
+        else statusBadge.classList.add('hidden');
+      }
+      if (checkboxLabel) {
+        checkboxLabel.textContent = isChecked ? 'เรียนจบแล้ว (คลิกเพื่อยกเลิก)' : 'ทำเครื่องหมายว่า "เรียนจบแล้ว"';
+      }
+
+      // อัปเดต Dashboard ทันที
+      updateProgressStats();
+      renderCalendarGrid();
+
+      if (isChecked) {
+        showToast(`บันทึก Day ${currentViewingDay} เรียนจบแล้ว! 🎉`, 'sparkles');
+      } else {
+        showToast(`ยกเลิกสถานะ Day ${currentViewingDay}`);
+      }
+    }
+
+    function handleNextDayFromModal() {
+      if (currentViewingDay !== null && currentViewingDay < 60) {
+        openDayModal(currentViewingDay + 1);
+      }
+    }
+
+    // ====================================================================
+    // การจัดการรายงานผลการเรียนรู้ 60 วัน (Learning Progress Report Logic)
+    // ====================================================================
+    function openLearningReportModal() {
+      renderLearningReport();
+      const modal = document.getElementById('modal-learning-report');
+      if (modal) {
+        modal.classList.remove('is-hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function closeLearningReportModal() {
+      const modal = document.getElementById('modal-learning-report');
+      if (modal) {
+        modal.classList.add('is-hidden');
+      }
+    }
+
+    function renderLearningReport() {
+      const profile = getUserProfile(currentUserEmail);
+      const completedDays = getStoredCompletedDays(currentPlan);
+      const totalDays = 60;
+      const count = completedDays.length;
+      const percent = Math.round((count / totalDays) * 100);
+      const hours = (count * 0.8).toFixed(1);
+      const remaining = totalDays - count;
+
+      // 1. อัปเดตข้อมูลนักเรียนในรายงาน
+      const nameEl = document.getElementById('report-profile-name');
+      const emailEl = document.getElementById('report-profile-email');
+      const gradeEl = document.getElementById('report-profile-grade');
+      const planEl = document.getElementById('report-profile-plan');
+      const dateEl = document.getElementById('report-date-text');
+
+      if (nameEl) nameEl.textContent = profile && profile.name ? profile.name : (currentUserEmail ? currentUserEmail.split('@')[0] : "ผู้เรียน");
+      if (emailEl) emailEl.textContent = currentUserEmail || "student@example.com";
+      if (gradeEl) gradeEl.textContent = profile && profile.grade ? profile.grade : "ผู้เรียนทั่วไป";
+      if (planEl) {
+        planEl.textContent = currentPlan === 'foundation' 
+          ? 'แผนปูพื้นฐานคณิตศาสตร์ (60 วัน)' 
+          : 'แผนเตรียมสอบ A-Level (60 วัน)';
+      }
+      if (dateEl) {
+        const now = new Date();
+        const thMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+        dateEl.textContent = `วันที่: ${now.getDate()} ${thMonths[now.getMonth()]} ${now.getFullYear() + 543}`;
+      }
+
+      // 2. อัปเดตตัวเลข 4 Key Metrics
+      const statDays = document.getElementById('report-stat-days');
+      const statPercent = document.getElementById('report-stat-percent');
+      const statHours = document.getElementById('report-stat-hours');
+      const statRemaining = document.getElementById('report-stat-remaining');
+
+      if (statDays) statDays.textContent = count;
+      if (statPercent) statPercent.textContent = `${percent}%`;
+      if (statHours) statHours.textContent = hours;
+      if (statRemaining) statRemaining.textContent = remaining;
+
+      // 3. อัปเดต Overall Progress Bar
+      const progressLabel = document.getElementById('report-progress-label');
+      const progressBar = document.getElementById('report-progress-bar');
+      if (progressLabel) progressLabel.textContent = `${percent}% (${count} จาก 60 วัน)`;
+      if (progressBar) progressBar.style.width = `${percent}%`;
+
+      // 4. คำนวณ Category Breakdown
+      const currentLessons = curriculumData[currentPlan] || [];
+      const categoryMap = {};
+
+      currentLessons.forEach(lesson => {
+        const cat = lesson.category || 'เนื้อหาทั่วไป';
+        if (!categoryMap[cat]) {
+          categoryMap[cat] = { total: 0, completed: 0 };
+        }
+        categoryMap[cat].total += 1;
+        if (completedDays.includes(lesson.day)) {
+          categoryMap[cat].completed += 1;
+        }
+      });
+
+      const categoryListEl = document.getElementById('report-category-list');
+      if (categoryListEl) {
+        let catHtml = '';
+        Object.keys(categoryMap).forEach(cat => {
+          const item = categoryMap[cat];
+          const catPercent = Math.round((item.completed / item.total) * 100);
+          const isDone = item.completed === item.total;
+
+          catHtml += `
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-medium text-slate-200 truncate pr-2">${cat}</span>
+                <span class="font-mono ${isDone ? 'text-emerald-400 font-bold' : 'text-slate-400'}">
+                  ${item.completed}/${item.total} วัน (${catPercent}%)
+                </span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div 
+                  class="h-full ${isDone ? 'bg-emerald-500' : 'bg-indigo-500'} rounded-full transition-all duration-300"
+                  style="width: ${catPercent}%"
+                ></div>
+              </div>
+            </div>
+          `;
+        });
+        categoryListEl.innerHTML = catHtml;
+      }
+
+      // 5. สรุปตารางสถานะ 60 วัน (Day 1 - 60 visual chips)
+      const daysGridEl = document.getElementById('report-days-grid');
+      if (daysGridEl) {
+        let gridHtml = '';
+        for (let i = 1; i <= 60; i++) {
+          const isDone = completedDays.includes(i);
+          const dayPad = String(i).padStart(2, '0');
+          if (isDone) {
+            gridHtml += `
+              <div class="py-1.5 px-1 rounded-lg bg-emerald-600/90 text-white font-bold border border-emerald-500 flex items-center justify-center gap-0.5 shadow-xs" title="Day ${i}: เรียนจบแล้ว">
+                <span>D${dayPad}</span>
+                <i data-lucide="check" class="w-2.5 h-2.5 stroke-[3]"></i>
+              </div>
+            `;
+          } else {
+            gridHtml += `
+              <div class="py-1.5 px-1 rounded-lg bg-slate-900/90 text-slate-400 border border-slate-800/80 hover:border-slate-700" title="Day ${i}: ยังไม่เรียน">
+                <span>D${dayPad}</span>
+              </div>
+            `;
+          }
+        }
+        daysGridEl.innerHTML = gridHtml;
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ซิงค์รายงานความคืบหน้าเข้า Google Sheets ทันที
+    async function syncReportToGoogleSheetsNow() {
+      const btn = document.getElementById('btn-sync-report-sheets');
+      const btnText = document.getElementById('btn-sync-report-text');
+      const completedDays = getStoredCompletedDays(currentPlan);
+      const profile = getUserProfile(currentUserEmail);
+
+      if (isDemoUser()) {
+        showToast("โหมดทดลองไม่ซิงก์เข้า Google Sheets กรุณาสมัครสมาชิกก่อน", "info");
+        return;
+      }
+
+      if (!isSheetsConfigured()) {
+        showToast("กรุณาคลิก 'ตั้งค่า Google Sheets' เพื่อใส่ URL Web App ก่อนซิงค์", "sheet");
+        openGoogleSheetsSetupModal();
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      if (btnText) btnText.textContent = "กำลังส่งข้อมูลเข้า Sheets...";
+
+      const payload = {
+        action: 'report_progress',
+        name: profile ? profile.name : currentUserEmail.split('@')[0],
+        email: currentUserEmail,
+        plan: currentPlan === 'foundation' ? 'แผนปูพื้นฐานคณิตศาสตร์ (60 วัน)' : 'แผนเตรียมสอบ A-Level (60 วัน)',
+        completedCount: completedDays.length,
+        percentage: Math.round((completedDays.length / 60) * 100),
+        completedDaysList: completedDays.sort((a, b) => a - b).join(', '),
+        lastActive: new Date().toISOString()
+      };
+
+      const result = await sendDataToGoogleSheets(payload);
+
+      setTimeout(() => {
+        if (btn) btn.disabled = false;
+        if (btnText) btnText.textContent = "ซิงค์รายงานเข้า Google Sheets";
+
+        if (result && result.status === 'success') {
+          showToast("ซิงค์รายงานผลเข้า Google Sheets สำเร็จ! 📊", "check-circle");
+        } else if (result && result.code === 'UNAUTHORIZED') {
+          // handleSessionExpired() พาไปหน้าเข้าสู่ระบบแล้ว
+        } else {
+          showToast((result && result.message) || "ซิงก์ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง", "alert-circle");
+        }
+      }, 500);
+    }
+
+    // ====================================================================
+    // การจัดการ Google Sheets Setup Modal & URL Customization
+    // ====================================================================
+    function openGoogleSheetsSetupModal() {
+      const input = document.getElementById('input-webapp-url');
+      const currentUrl = localStorage.getItem(STORAGE_KEY_CUSTOM_SHEETS_URL) || "";
+      if (input) {
+        input.value = currentUrl;
+      }
+
+      const modal = document.getElementById('modal-sheets-setup');
+      if (modal) {
+        modal.classList.remove('is-hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function closeGoogleSheetsSetupModal() {
+      const modal = document.getElementById('modal-sheets-setup');
+      if (modal) {
+        modal.classList.add('is-hidden');
+      }
+    }
+
+    function saveCustomWebAppUrl() {
+      const input = document.getElementById('input-webapp-url');
+      if (!input) return;
+
+      const url = input.value.trim();
+      if (!url) {
+        localStorage.removeItem(STORAGE_KEY_CUSTOM_SHEETS_URL);
+        localStorage.removeItem('math_60day_sheets_status');
+        updateDbStatusBadge(false);
+        showToast("รีเซ็ต URL การเชื่อมต่อแล้ว");
+        closeGoogleSheetsSetupModal();
+        return;
+      }
+
+      if (!url.startsWith("https://script.google.com/macros/s/")) {
+        showToast("กรุณาใส่ Web App URL ของ Google Apps Script ที่ถูกต้อง");
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEY_CUSTOM_SHEETS_URL, url);
+      secureBackendCheckedUrl = '';
+      updateDbStatusBadge();
+      showToast("บันทึก Google Web App URL สำเร็จ! 🟢", "check-circle");
+      closeGoogleSheetsSetupModal();
+    }
+
+    function copyAppsScriptCode() {
+      const codeBlock = document.getElementById('code-gs-block');
+      const btnText = document.getElementById('btn-copy-script-text');
+      if (!codeBlock) return;
+
+      const text = codeBlock.textContent || codeBlock.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        if (btnText) btnText.textContent = "คัดลอกเรียบร้อยแล้ว!";
+        showToast("คัดลอกโค้ด Code.gs ลงคลิปบอร์ดแล้ว! 📋");
+        setTimeout(() => {
+          if (btnText) btnText.textContent = "คัดลอกโค้ด";
+        }, 2000);
+      }).catch(() => {
+        showToast("ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาลากคลุมและคัดลอกเอง");
+      });
+    }
+
+    // ผูกฟังก์ชันเข้ากับ window object
+    window.openLearningReportModal = openLearningReportModal;
+    window.closeLearningReportModal = closeLearningReportModal;
+    window.renderLearningReport = renderLearningReport;
+    window.syncReportToGoogleSheetsNow = syncReportToGoogleSheetsNow;
+    window.openGoogleSheetsSetupModal = openGoogleSheetsSetupModal;
+    window.closeGoogleSheetsSetupModal = closeGoogleSheetsSetupModal;
+    window.saveCustomWebAppUrl = saveCustomWebAppUrl;
+    window.copyAppsScriptCode = copyAppsScriptCode;
+
+    // ปิด Modal เมื่อกดปุ่ม Esc หรือคลิกนอกการ์ด Modal
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('modal-day');
+        if (modal && !modal.classList.contains('is-hidden')) {
+          closeDayModal();
+        }
+        const logoutModal = document.getElementById('modal-logout-confirm');
+        if (logoutModal && !logoutModal.classList.contains('is-hidden')) {
+          closeLogoutModal();
+        }
+        const reportModal = document.getElementById('modal-learning-report');
+        if (reportModal && !reportModal.classList.contains('is-hidden')) {
+          closeLearningReportModal();
+        }
+        const sheetsModal = document.getElementById('modal-sheets-setup');
+        if (sheetsModal && !sheetsModal.classList.contains('is-hidden')) {
+          closeGoogleSheetsSetupModal();
+        }
+      }
+    });
+
+    document.getElementById('modal-day')?.addEventListener('click', (e) => {
+      if (e.target.id === 'modal-day') {
+        closeDayModal();
+      }
+    });
+
+    document.getElementById('modal-logout-confirm')?.addEventListener('click', (e) => {
+      if (e.target.id === 'modal-logout-confirm') {
+        closeLogoutModal();
+      }
+    });
+
+    document.getElementById('modal-learning-report')?.addEventListener('click', (e) => {
+      if (e.target.id === 'modal-learning-report') {
+        closeLearningReportModal();
+      }
+    });
+
+    document.getElementById('modal-sheets-setup')?.addEventListener('click', (e) => {
+      if (e.target.id === 'modal-sheets-setup') {
+        closeGoogleSheetsSetupModal();
+      }
+    });
+
+    // ====================================================================
+    // INITIALIZATION เมื่อโหลดหน้าเว็บ (Loading Screen 2 วินาที & Auto-login)
+    // ====================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // โหลด Lucide Icons ครั้งแรก
+      if (window.lucide) lucide.createIcons();
+
+      // เตรียมฐานข้อมูลผู้ใช้เริ่มต้น และแสดงสถานะการเชื่อมต่อ
+      ensureDemoProfile();
+      updateDbStatusBadge();
+
+      // สั่งขยาย Loading bar
+      setTimeout(() => {
+        const loadingBar = document.getElementById('loading-bar-inner');
+        if (loadingBar) loadingBar.style.width = '100%';
+      }, 50);
+
+      // โหลดสถานะผู้ใช้จาก LocalStorage (ถ้าเคยล็อกอินแล้ว)
+      const savedEmail = localStorage.getItem(STORAGE_KEY_USER_EMAIL);
+      const savedPlan = localStorage.getItem(STORAGE_KEY_SELECTED_PLAN);
+
+      // หน่วงเวลาหน้า Loading Screen ประมาณ 2 วินาที แล้วค่อยๆ เฟดออก
+      setTimeout(() => {
+        const loadingScreen = document.getElementById('screen-loading');
+
+        if (savedEmail && isValidEmail(savedEmail)) {
+          currentUserEmail = savedEmail;
+          const emailInput = document.getElementById('input-email');
+          if (emailInput) emailInput.value = savedEmail;
+
+          if (savedPlan && (savedPlan === 'foundation' || savedPlan === 'alevel')) {
+            currentPlan = savedPlan;
+            // ผู้ใช้เคยล็อกอินและเลือกแผนแล้ว -> ไปที่ Dashboard ทันที
+            switchScreen('screen-loading', 'screen-dashboard', () => {
+              renderDashboard();
+            });
+          } else {
+            // เคยล็อกอินแล้วแต่ยังไม่เลือกแผน -> ไปหน้าเลือกแผน
+            switchScreen('screen-loading', 'screen-plan-select', () => {
+              goToPlanSelectionScreen();
+            });
+          }
+        } else {
+          // ยังไม่เคยล็อกอิน -> ไปหน้า Login Screen
+          switchScreen('screen-loading', 'screen-login');
+        }
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
+
+

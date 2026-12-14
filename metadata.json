@@ -1,0 +1,6 @@
+{
+  "name": "ปฏิทินการเรียนรู้ 60 วัน",
+  "description": "เว็บแอปพลิเคชันปฏิทินการเรียนรู้ 60 วัน แผนปูพื้นฐานคณิตศาสตร์และเตรียมสอบ A-Level พร้อมวิดีโอและระบบติดตามความคืบหน้า",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
